@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#ffffff">
+<title>動詞の空間イメージ</title>
+<meta name="claude:search" content="ロシア語の動詞を、接頭辞の道筋と語根の動き方を重ねた動く図で学ぶ日本語の学習ツール。約1,440語の動詞を接頭辞・語根・アスペクト（完了体と不完了体）で見られ、場面から動詞を組み立てる画面、似た意味の動詞の比較、派生名詞・分詞・例文、クイズ、検索がある。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 明快な理科の図解、静かで正確。
+   IDEA: 文法書の「空間スキーマ図」——箱・線・点で前置詞を描く言語学の図。
+   PICTURE: 接頭辞ごとに、橙の点（動くもの）が藍の箱（基準物）に対してどう動くかを動かす。
+   COLOUR and TYPE: 白地と灰色の基準物、動くものだけ橙 #e8590c の一色。Onest（キリル）＋Noto Sans JP。
+   LAYOUT: 上にタブ、接頭辞の図のタイル格子 → 選ぶと大きな図と動詞の一覧。 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e4e4e4,#2c2c2c);--lm:light-dark(#3a3a3a,#c8c8c8);--lmf:light-dark(#f3f3f3,#1e1e1e);--tr:#e8590c;--trd:light-dark(#a8400a,#ffa36b);--card:light-dark(#f7f7f7,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Onest","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+[lang=ru],.ru{font-family:"Onest",system-ui,sans-serif}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0;text-wrap:balance;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tr);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}table.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}</style>
+</head>
+<body>
+<style>
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+header p{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.tabs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.howto{margin-top:12px;max-width:760px}.howto summary{cursor:pointer;font-weight:600;min-height:36px}.howto ul{margin:6px 0 0;padding-left:20px;color:var(--ink)}.howto li{margin:4px 0;font-size:15px}
+.foot{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.search{position:relative;margin-top:16px;max-width:620px}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 44px 11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.search button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--mute)}
+#sres{margin-top:12px}#sres .vlist{margin-top:8px}
+.openb{justify-self:start;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px;min-height:36px}
+main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
+</style>
+<header>
+  <h1>動詞の空間イメージ</h1>
+  <p>ロシア語の動詞は「接頭辞＝どこへ動くか」と「語根＝どう動くか」の組み合わせです。灰色の形が接頭辞の基準になる物と道筋、橙の姿が語根の動き方（歩く・運ぶ・置く・握る…）。よく使う動詞約1,440語を、派生した名詞、分詞・副動詞、例文、似た意味の動詞との違いと一緒に見られます。</p>
+  <details class="howto"><summary>使い方</summary>
+    <ul>
+      <li><b>接頭辞で見る</b>：в-, вы-, при-, за- など21の接頭辞の像。за- や с- のように像がいくつもある接頭辞は、動詞ごとに合う像を当てています。</li>
+      <li><b>語根で見る</b>：同じ語根（-ход-, -став-, -лож- …）に接頭辞を付け替えると、動きの向きだけが変わる様子を並べます。</li>
+      <li><b>場面から言う</b>：話すときの順に、①何がどう動くか → ②どこへ（接頭辞と前置詞・格） → ③出来事をどう見るか（完了体・不完了体） → ④文の形、を選んで動詞を組み立てます。</li>
+      <li><b>似た意味を比べる</b>：日本語にすると同じになる動詞の違いを、解説・比較表・図で見比べます。</li>
+      <li><b>図から当てる</b>：接頭辞の道筋、語根、アスペクトを当てる練習。</li>
+      <li>動詞名の下線をタップすると、その語根の一覧に移ります。検索はキリル文字のほか、ローマ字（prijti）や英字配列のまま（ghbqnb）でも探せます。</li>
+      <li><b>完</b>（完了体）は点が到達して止まり輪が広がる＝1回の完結、<b>不完</b>（不完了体）は止まらず流れ続ける＝過程・くり返し、と動きで描き分けています。</li>
+    </ul>
+  </details>
+  <div class="legend" id="legend"></div>
+  <div class="search"><input id="q" type="search" placeholder="検索：ロシア語・日本語・ローマ字（prijti）・英字配列（ghbqnb）" autocomplete="off" aria-label="動詞を検索"><button id="qx" aria-label="検索を消す" hidden>×</button></div>
+  <div id="sres" hidden></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="pfx" aria-selected="true">接頭辞で見る</button>
+    <button role="tab" data-t="root" aria-selected="false">語根で見る</button>
+    <button role="tab" data-t="build" aria-selected="false">場面から言う</button>
+    <button role="tab" data-t="cmp" aria-selected="false">似た意味を比べる</button>
+    <button role="tab" data-t="quiz" aria-selected="false">図から当てる</button>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 10px 12px;cursor:pointer;text-align:left}
+.tile[aria-pressed=true]{border-color:var(--tr);box-shadow:0 0 0 2px var(--tr) inset}
+.tile svg{width:100%;height:auto;display:block}
+.tile b{font-size:20px;display:block;margin-top:4px}
+.tile small{color:var(--mute);font-size:13px;line-height:1.35;display:block}
+.tile i{font-style:normal;color:var(--mute);font-size:13px}
+.detail{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;margin:22px 0 10px;padding:20px;border-radius:18px;background:var(--lmf)}
+.detail svg{width:100%;height:auto;background:var(--bg);border-radius:14px}
+.big{font-size:44px;font-weight:800;line-height:1}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.chain span{background:var(--bg);border-radius:8px;padding:4px 10px;font-size:15px}
+.chain em{font-style:normal;color:var(--tr);font-weight:700}
+@media(max-width:700px){.detail{grid-template-columns:1fr}}
+</style>
+<main>
+<section id="pfx" role="tabpanel">
+  <div class="grid" id="pgrid"></div>
+  <div id="pdet"></div>
+  <div id="plist"></div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.filters button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.v{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.v .w{font-size:20px;font-weight:600}
+.v .w small{font-size:13px;color:var(--mute);font-weight:400}
+.dec{display:flex;flex-wrap:wrap;gap:4px;font-size:14px}
+.dec span{border-radius:6px;padding:1px 7px;background:var(--lmf)}
+.dec .pp{background:var(--tr);color:#fff}
+.v .core{font-size:14px}
+.v .ex{font-size:14px;color:var(--mute)}
+.v .ex [lang=ru]{color:var(--ink)}
+.asp{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.asp figure{margin:0;background:var(--card);border-radius:10px;padding:4px 4px 6px}.asp svg{width:100%;height:auto;display:block}
+.asp figcaption{font-size:14px;padding:0 4px}
+.ab{display:inline-block;border-radius:6px;padding:0 6px;font-size:12px;line-height:20px;font-weight:700}
+.ab.pf{background:var(--tr);color:#fff}.ab.ipf{border:1.5px dashed var(--tr);color:var(--tr)}
+.dec .sn{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.senses{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.senses button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px;cursor:pointer;text-align:left;display:grid;gap:2px;min-height:44px}
+.senses button[aria-pressed=true]{border-color:var(--tr);box-shadow:0 0 0 2px var(--tr) inset}
+.senses svg{width:100%;height:auto}.senses b{font-size:14px}.senses small{color:var(--mute);font-size:13px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:10px;margin-top:14px}
+.legend figure{margin:0}.legend svg{width:100%;height:auto;background:var(--card);border-radius:12px}.legend figcaption{font-size:14px;color:var(--mute)}
+.rel{font-size:14px}.rel summary{cursor:pointer;color:var(--ink);padding:4px 0;min-height:32px}.rel ul{margin:2px 0 4px;padding-left:18px}.rel small{color:var(--mute)}
+.mini{display:flex;gap:12px;align-items:center}
+.mini svg{width:112px;flex:none;background:var(--card);border-radius:10px}
+</style>
+<section id="root" role="tabpanel" hidden>
+  <p style="color:var(--mute);margin:0 0 10px">同じ語根に接頭辞を付け替えると、動きの向きだけが変わります。語根を選んでください。</p>
+  <div class="filters" id="rbtn"></div>
+  <div id="rhead"></div>
+  <div class="vlist" id="rlist"></div>
+</section>
+
+<style>
+.rchip{display:inline-flex;align-items:center;gap:4px}.rchip svg{width:24px;height:24px}
+.rhead{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:center;margin:6px 0 16px;padding:16px;border-radius:18px;background:var(--lmf)}
+.rhead svg{width:100%;height:auto;background:var(--bg);border-radius:14px}
+.bstage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start;margin:14px 0}
+.bstage>svg{width:100%;height:auto;background:var(--lmf);border-radius:18px}
+.eq{font-size:clamp(26px,5vw,38px);font-weight:800;line-height:1.15}
+.eq .pp{color:var(--tr)}
+.step{border-top:1px solid var(--line);padding:14px 0 6px}
+.step h3{margin:0 0 10px;font-size:18px;display:flex;gap:10px;align-items:center}
+.step h3 span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px}
+.grp{margin:4px 0 2px;color:var(--mute);font-size:13px}
+.opts{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px}
+.opts>button{flex:0 0 150px;scroll-snap-align:start}
+.eqs{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.6fr);gap:6px;align-items:center}
+.eqs figure{margin:0;text-align:center}.eqs svg{width:100%;height:auto;background:var(--card);border-radius:10px;display:block}
+.eqs figcaption{font-size:13px;color:var(--mute);line-height:1.3;margin-top:3px}.eqs figcaption b{color:var(--ink);font-weight:600}
+.eqs .op{font-size:22px;color:var(--mute);font-weight:700}
+.eqs .res svg{background:var(--lmf)}.eqs .res figcaption{font-size:15px}
+@media(max-width:700px){.eqs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}.eqs .op.eq2{display:none}.eqs .res{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:10px;align-items:center;text-align:left}}
+.opts button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 8px 8px;cursor:pointer;text-align:left;display:grid;gap:2px;min-height:44px;font-size:14px}
+.opts button[aria-pressed=true]{border-color:var(--tr);box-shadow:0 0 0 2px var(--tr) inset}
+.opts svg{width:100%;height:auto}.opts .ab{justify-self:start}.opts small{color:var(--mute);font-size:13px}
+.why{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.form{font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.15}
+.frame{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:15px;margin-top:6px}
+@media(max-width:700px){.rhead,.bstage{grid-template-columns:1fr}}
+</style>
+<section id="build" role="tabpanel" hidden>
+  <p style="color:var(--mute);margin:0 0 6px">話すときの順番で選んでいきます。①何がどう動くか → ②どこへ → ③出来事をどう見るか → ④文の形。</p>
+  <div class="eqs" id="beq"></div>
+  <div class="step"><h3><span>1</span>何が、どう動く？（語根）</h3><div id="b1"></div></div>
+  <div class="step"><h3><span>2</span>基準の物に対して、どこへ？（接頭辞と前置詞）</h3><div id="b2"></div></div>
+  <div class="step"><h3><span>3</span>その出来事を、どう見る？（アスペクト）</h3><div id="b3"></div></div>
+  <div class="step"><h3><span>4</span>文の形にする</h3><div id="b4"></div></div>
+</section>
+<style>
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.cv{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:5px;align-content:start}
+.cv>svg{width:100%;height:auto;background:var(--lmf);border-radius:10px}
+.cv .w{font-size:22px;font-weight:600}.cv .tag{font-size:15px;border-left:3px solid var(--tr);padding-left:8px}
+.glist{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity}
+.glist button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:14px;scroll-snap-align:start}
+.glist button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cmpbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.cmpbar input{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0;flex:1 1 220px}
+.cmpbar .seg{display:flex;gap:6px}.cmpbar .seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}
+.cmpbar .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gx{margin:10px 0 12px;padding:12px 16px;border-left:4px solid var(--tr);background:var(--card);border-radius:0 12px 12px 0;font-size:16px;line-height:1.7}
+.ct{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.ct th,.ct td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}.ct th{color:var(--mute);font-weight:600;white-space:nowrap}
+.rlink{font:inherit;color:inherit;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--tr);text-decoration-thickness:2px;text-underline-offset:3px}
+.tv{display:flex;gap:8px;align-items:center}.tv svg{width:84px;flex:none;background:var(--card);border-radius:8px}
+.cmpl{justify-self:start;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0;min-height:32px}
+</style>
+<section id="cmp" role="tabpanel" hidden>
+  <p style="color:var(--mute);margin:0 0 6px">日本語にすると同じ意味になる動詞を並べて、像の違いを見比べます。上の解説で違いの要点を、表で動き方・道筋・前置詞と格を、図で動きの違いを確かめられます。</p>
+  <div class="cmpbar"><input id="gq" type="search" placeholder="グループを絞り込む（例：置く、行く、取る）" aria-label="グループを絞り込む"><div class="seg" id="ga"><button data-a="" aria-pressed="true">そのまま</button><button data-a="不完" aria-pressed="false">不完で</button><button data-a="完" aria-pressed="false">完で</button></div></div>
+  <div class="glist" id="glist"></div>
+  <div id="gview"></div>
+</section>
+<style>
+.quiz{max-width:760px}
+.qcard{border-radius:18px;background:var(--lmf);padding:22px}
+.qw{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.1}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.qopts button{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px;cursor:pointer;min-height:44px;font-size:18px}
+.qopts button svg{width:100%;height:auto;display:block}
+.qopts button.ok{border-color:#16a34a}.qopts button.ng{border-color:#dc2626;opacity:.7}
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qbar .seg{display:flex;gap:6px}
+.qbar .seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}
+.qbar .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.qans{margin-top:14px}
+.next{margin-top:14px;border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer}
+</style>
+<section id="quiz" role="tabpanel" hidden>
+  <div class="quiz">
+    <div class="qbar">
+      <div class="seg" id="qmode"><button data-m="a" aria-pressed="true">動詞 → 図</button><button data-m="b" aria-pressed="false">図 → 動詞</button><button data-m="c" aria-pressed="false">完 か 不完 か</button></div>
+      <span id="qscore" style="color:var(--mute)"></span>
+    </div>
+    <div class="qcard" id="qcard"></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <p>語の分解、像の割り当て、例文、解説は学習用にまとめたもので、誤りが含まれる可能性があります。活用形・分詞は形態素解析辞書（pymorphy3／OpenCorpora、CC BY-SA）から、語の頻度は wordfreq（CC BY-SA 4.0）をもとに選んでいます。</p>
+</footer>
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=[
+ ["в","中へ入る","外→内","取り込む・加わる","ввести 導入する／вступить 加入する／вложить 投資する"],
+ ["вы","中から外へ","内→外","外に現れる・最後までやり抜く","выйти 出る／выразить 表す／выдержать 持ちこたえる"],
+ ["из","中から外へ（文語）","源→外","源から引き出す・尽くす","изучить 研究し尽くす／исполнить 実行する／избрать 選び出す"],
+ ["при","やって来てくっつく","遠く→ここに到着","付け加える・くっつく・少しだけ","прийти 着く／приложить 添付する／привыкнуть 慣れる"],
+ ["у","離れ去る","ここ→遠くへ","取り除く／しっかり収める","уйти 去る／убрать 片付ける／уложить きちんと収める"],
+ ["от","表面から離れる","くっついた所→少し離れる","離す・返す・断る","отойти 離れる／отдать 返す／отказаться 断る"],
+ ["до","境界まで届く","手前→ちょうど境目","達成する・最後までやる","дойти たどり着く／доказать 証明する／договориться 合意する"],
+ ["за","向こう側へ回り込む","手前→物の陰","ちょっと寄る・閉じる・始める","зайти 立ち寄る／закрыть 閉める／заболеть 病気になる"],
+ ["пере","越えて向こう側へ","こちら岸→向こう岸","移す・やり直す・度を越す","перейти 渡る／перевести 訳す／переделать やり直す"],
+ ["про","通り抜ける","入口→出口→その先","全期間・見逃す・通しでやる","пройти 通り過ぎる／прожить 生き抜く／пропустить 逃す"],
+ ["под","下へ・下から近づく","離れた所→すぐ下","下支え・こっそり・前もって","подойти 近づく／поддержать 支える／подготовить 下準備する"],
+ ["об","ぐるりと回る","周りを一周","全体に及ぶ・迂回する・出し抜く","обойти 回り込む／обсудить 話し合う／обмануть だます"],
+ ["о","周り全体を覆う","表面を包む","全体をその状態にする","окружить 取り囲む／оценить 評価する／освободить 解放する"],
+ ["с","上から下へ・一点に寄せる","上→下／四方→一点","下ろす・集める・行って戻る","сойти 降りる／собрать 集める／сходить 行ってくる"],
+ ["раз","ばらばらに四方へ","一点→四方","分ける・ほどく・隅々まで","разойтись 散る／разбить 打ち砕く／разобраться 理解する"],
+ ["на","上に載る・積み上げる","上から→表面に","表面に当たる・たっぷり","наступить 踏む／нанести 加える／набрать 集める"],
+ ["по","表面に触れて少し動く","着地→ひとしきり","始める・少し・1回","пойти 歩き出す／поговорить 少し話す／попросить 頼む"],
+ ["воз","上へ","下→上","起こる・再び立てる","возникнуть 生じる／восстановить 復元する／возглавить 率いる"],
+ ["вз","上へ（勢いよく）","下→上","持ち上げる・はね上がる","взлететь 飛び立つ／взвесить 量る／взбить 泡立てる"],
+ ["пред","前に置く","ものの正面に","前もって・差し出す","предложить 提案する／представить 想像する／предупредить 警告する"],
+ ["пре","限界を越える","柵の上を越えて遠くへ","別物に変える・超過する","превратить 変える／превышать 超える／прекратить やめさせる"],
+ ["0","接頭辞なし（語根だけ）","その場で動く","語根の動きそのもの","идти 行く／ставить 立てる／держать 握る"]
+];
+const PI=Object.fromEntries(P.map((p,i)=>[p[0],i]));
+// 図：viewBox 200x120。藍＝基準物（接頭辞）、橙＝動くもの（語根の動き方）
+const D="2.6s";
+const ground=`<line x1="10" y1="104" x2="190" y2="104" stroke="var(--line)" stroke-width="2"/>`;
+const flag=x=>`<line x1="${x}" y1="34" x2="${x}" y2="104" stroke="var(--lm)" stroke-width="4"/><path d="M${x} 34 L${x+26} 42 L${x} 50Z" fill="var(--lm)"/>`;
+const fd=(v,k)=>`<animate attributeName="opacity" dur="${D}" repeatCount="indefinite" values="${v}" keyTimes="${k}"/>`;
+// 接頭辞：基準物 lm、動く道筋 path（上に乗る語根の像がこの道を動く）
+const house=(x,door)=>`<path d="M${x} 104 V60 L${x+35} 34 L${x+70} 60 V104" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3" stroke-linejoin="round"/>`+(door==="l"?`<rect x="${x-2}" y="70" width="6" height="34" fill="var(--bg)"/>`:door==="r"?`<rect x="${x+66}" y="70" width="6" height="34" fill="var(--bg)"/>`:`<rect x="${x+27}" y="76" width="16" height="28" rx="2" fill="var(--bg)" stroke="var(--lm)" stroke-width="2"/>`);
+const PX={
+ "в":{lm:ground+house(112,"l"),path:"M14,92 L146,92"},
+ "вы":{lm:ground+house(18,"r"),path:"M52,92 L186,92"},
+ "из":{lm:`<path d="M30 40 Q30 100 64 100 Q98 100 98 40" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/><path d="M24 40 H104" stroke="var(--lm)" stroke-width="3" stroke-linecap="round"/>`,path:"M64,78 Q70,20 176,30",fade:["0;1;1;0","0;.12;.7;1"]},
+ "при":{lm:ground+house(128),path:"M14,92 L150,92"},
+ "у":{lm:ground+house(6),path:"M52,92 L190,92",fade:["1;1;0;0","0;.55;.7;1"]},
+ "от":{lm:ground+`<rect x="34" y="40" width="44" height="64" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/><path d="M34 61 H78 M34 82 H78 M56 40 V61 M45 61 V82 M67 61 V82 M56 82 V104" stroke="var(--lm)" stroke-width="1.5"/>`,path:"M88,88 L162,88"},
+ "до":{lm:ground+`<rect x="148" y="30" width="8" height="74" fill="var(--lm)"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${i%2?152:148}" y="${30+i*8.2}" width="4" height="8.2" fill="var(--bg)"/>`).join("")}`,path:"M14,92 L138,92"},
+ "за":{lm:ground+`<rect x="106" y="16" width="52" height="88" rx="6" fill="var(--lm)"/><path d="M106 40 H158" stroke="var(--bg)" stroke-width="2" opacity=".35"/>`,path:"M14,90 L132,90",behind:1},
+ "пере":{lm:`<path d="M6 82 H72 L80 104 M194 82 H128 L120 104" fill="none" stroke="var(--lm)" stroke-width="3" stroke-linejoin="round"/><rect x="80" y="88" width="40" height="18" fill="var(--lmf)"/><path d="M80 94 q5 -4 10 0 t10 0 t10 0 t10 0" fill="none" stroke="var(--lm)" stroke-width="2"/>`,path:"M36,72 Q100,-14 164,72"},
+ "про":{lm:ground+`<path d="M64 104 V60 A36 36 0 0 1 136 60 V104" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/><path d="M78 104 V64 A22 22 0 0 1 122 64 V104" fill="var(--bg)" stroke="var(--lm)" stroke-width="2"/>`,path:"M10,92 L192,92"},
+ "под":{lm:ground+`<rect x="76" y="40" width="96" height="9" rx="3" fill="var(--lm)"/><path d="M84 49 V104 M164 49 V104" stroke="var(--lm)" stroke-width="4"/>`,path:"M14,92 L124,92"},
+ "об":{lm:`<circle cx="100" cy="60" r="20" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/><circle cx="100" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>`,path:"M100,16 A44,44 0 1,1 99.9,16",loop:1},
+ "о":{lm:`<circle cx="100" cy="60" r="24" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/><circle cx="100" cy="60" r="38" fill="none" stroke="var(--tr)" stroke-width="4" stroke-linecap="round" stroke-dasharray="239" stroke-dashoffset="239" opacity=".45"><animate attributeName="stroke-dashoffset" dur="${D}" repeatCount="indefinite" values="239;0;0" keyTimes="0;.7;1"/></circle>`,path:"M100,22 A38,38 0 1,1 99.9,22"},
+ "с":{lm:ground+`<path d="M20 104 V50 H92 L132 104Z" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3" stroke-linejoin="round"/>`,path:"M40,38 L88,38 Q120,50 150,92"},
+ "раз":{lm:`<circle cx="100" cy="60" r="9" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/>${[[165,22],[35,22],[35,98],[165,98]].map(([x,y])=>`<path d="M100 60 L${x} ${y}" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 4"/>`).join("")}`,multi:["M100,60 L165,22","M100,60 L35,22","M100,60 L35,98","M100,60 L165,98"]},
+ "на":{lm:`<rect x="40" y="84" width="120" height="10" rx="3" fill="var(--lm)"/><path d="M52 94 V110 M148 94 V110" stroke="var(--lm)" stroke-width="4"/>`,path:"M100,8 L100,70"},
+ "по":{lm:`<rect x="14" y="90" width="172" height="10" rx="3" fill="var(--lm)"/>`,path:"M36,22 L50,76 L120,76"},
+ "воз":{lm:ground+`<path d="M100 104 V16" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/><path d="M92 24 L100 12 L108 24" fill="none" stroke="var(--lm)" stroke-width="3"/>`,path:"M100,90 L100,28"},
+ "вз":{lm:ground+`<path d="M56 104 Q100 6 146 16" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5" fill="none"/>`,path:"M56,90 Q100,8 144,20"},
+ "пред":{lm:ground+`<circle cx="166" cy="40" r="11" fill="var(--lm)"/><path d="M156 104 V64 Q156 54 166 54 Q176 54 176 64 V104Z" fill="var(--lm)"/><path d="M152 38 L136 34 M152 44 L136 48" stroke="var(--lm)" stroke-width="2"/>`,path:"M26,20 Q96,8 116,88"},
+ "0":{lm:ground,path:"M70,88 L130,88"},
+ "пре":{lm:ground+`<path d="M86 104 V62 M114 104 V62" stroke="var(--lm)" stroke-width="4"/><rect x="80" y="56" width="40" height="8" rx="2" fill="var(--lm)"/>`,path:"M14,92 Q100,-34 190,92"}
+};
+
+// 接頭辞の下位イメージ（動詞ごとに当てはめる）
+const box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/>`;
+const target=(x,y)=>`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="var(--lm)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--lm)" stroke-width="2"/>`;
+const SX={
+ "за.stop":{lab:"ついでに立ち寄る",sp:"道の途中で中に入り、また出てくる",ab:"ちょっと寄る・ついでに届ける",lm:ground+`<path d="M78 104 V52 H128 V104" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/><rect x="95" y="74" width="16" height="30" fill="var(--bg)"/>`,path:"M18,92 L92,92 L103,82 L114,92 L186,92"},
+ "за.close":{lab:"閉じる・ふさぐ",sp:"開いたすき間に入り込んでふさぐ",ab:"閉める・禁じる・終える・守る",lm:`<rect x="60" y="20" width="20" height="80" fill="var(--lm)"/><rect x="120" y="20" width="20" height="80" fill="var(--lm)"/><path d="M80 60 H120" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>`,path:"M100,8 L100,60"},
+ "за.start":{lab:"始まり",sp:"スタートの線から動き出す",ab:"〜し始める・始動させる",lm:ground+`<line x1="58" y1="54" x2="58" y2="104" stroke="var(--lm)" stroke-width="4"/><path d="M52 50 L58 42 L64 50" fill="var(--lm)"/>`,path:"M64,90 L186,90",fade:["0;1;1;.2","0;.08;.6;1"]},
+ "за.get":{lab:"手に入れる・とらえる",sp:"向こうから来たものを手元にとらえる",ab:"獲得する・記録する・覚え込む",lm:`<path d="M60 30 Q24 30 24 60 Q24 90 60 90" fill="none" stroke="var(--lm)" stroke-width="6" stroke-linecap="round"/>`,path:"M182,60 L46,60"},
+ "у.fit":{lab:"しっかり収める",sp:"ぴったりの場所にカチッと収まる",ab:"据える・保つ・間に合う・行き届く",lm:`<path d="M70 50 V96 H130 V50" fill="var(--lmf)" stroke="var(--lm)" stroke-width="4"/>`,path:"M100,10 L100,80"},
+ "с.together":{lab:"一つに寄せ集める",sp:"あちこちから一点に集まる",ab:"集める・組み立てる・合わせる・合意する",lm:`<circle cx="100" cy="60" r="18" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3" stroke-dasharray="5 4"/>`,multi:["M24,24 L94,56","M176,24 L106,56","M100,110 L100,66"]},
+ "с.trip":{lab:"行って戻ってくる",sp:"目的地まで行き、もとの場所に帰る",ab:"（ちょっと）行ってくる",lm:ground+flag(150)+`<circle cx="36" cy="96" r="6" fill="none" stroke="var(--lm)" stroke-width="2"/>`,path:"M36,90 L140,90 L36,90",trip:1},
+ "с.done":{lab:"やり遂げる（完了）",sp:"的のど真ん中に到達して終わる",ab:"動作をやり終える",lm:target(150,60),path:"M24,60 L150,60"},
+ "по.start":{lab:"動き出す",sp:"出発してその先へ進んでいく",ab:"出発する・〜し始める",lm:ground+`<line x1="42" y1="54" x2="42" y2="104" stroke="var(--lm)" stroke-width="4"/>`,path:"M48,90 L188,90",fade:["1;1;1;0","0;.2;.7;1"]},
+ "по.bit":{lab:"少しだけ・ひとしきり",sp:"表面の上を、ほんの少しだけ動く",ab:"ちょっと〜する・しばらく〜する",lm:`<rect x="20" y="94" width="160" height="12" rx="3" fill="var(--lm)"/><path d="M76 84 V76 M124 84 V76 M76 80 H124" stroke="var(--lm)" stroke-width="2"/>`,path:"M76,86 L124,86"},
+ "по.done":{lab:"1回やり終える（完了）",sp:"的に到達して終わる",ab:"（1回の行為を）する・してしまう",lm:target(150,60),path:"M24,60 L150,60"},
+ "на.find":{lab:"行き当たる",sp:"進んでいく先で、何かにぶつかる",ab:"見つける・向ける",lm:ground+`<path d="M150 72 L162 88 L150 104 L138 88Z" fill="var(--lm)"/>`,path:"M18,92 L130,92"},
+ "на.full":{lab:"いっぱいに満たす",sp:"入れ物の中に、上から次々と積み重なる",ab:"たっぷり〜する・集める・身につける",lm:`<path d="M60 30 V100 H140 V30" fill="var(--lmf)" stroke="var(--lm)" stroke-width="4"/>`,multi:["M100,4 L100,88","M88,4 L88,72","M112,4 L112,56"],stagger:1},
+ "от.back":{lab:"返す・はね返す",sp:"壁に当たって、こちらへ戻る",ab:"返す・応える・映す",lm:`<rect x="150" y="20" width="14" height="84" fill="var(--lm)"/>`,path:"M30,62 L140,62 L60,62"},
+ "от.refuse":{lab:"断る・取り消す",sp:"近づいたものを押し返して切り離す",ab:"断る・取り消す・拒む",lm:`<rect x="40" y="20" width="14" height="84" fill="var(--lm)"/><path d="M70 40 L90 60 M90 40 L70 60" stroke="var(--lm)" stroke-width="4"/>`,path:"M64,80 L180,80",fade:["1;1;0;0","0;.6;.75;1"]},
+ "про.past":{lab:"通り過ぎてしまう",sp:"目印の前を止まらずに通り過ぎる",ab:"逃す・失う・手放す",lm:ground+flag(100),path:"M18,92 L188,92",fade:["1;1;0;0","0;.6;.75;1"]},
+ "про.span":{lab:"最初から最後まで通す",sp:"期間の線を、端から端までたどる",ab:"（ある期間を）過ごす・通しで〜する",lm:`<line x1="30" y1="76" x2="170" y2="76" stroke="var(--lm)" stroke-width="4"/>${[30,65,100,135,170].map(x=>`<line x1="${x}" y1="68" x2="${x}" y2="84" stroke="var(--lm)" stroke-width="3"/>`).join("")}`,path:"M30,60 L170,60"},
+ "пере.again":{lab:"やり直す・作り替える",sp:"一度進んでから、もう一度最初からたどる",ab:"やり直す・考え直す・並べ替える",lm:`<path d="M50 88 H150 A22 22 0 0 0 150 44 H60" fill="none" stroke="var(--lm)" stroke-width="3" stroke-dasharray="6 5"/><path d="M66 38 L56 44 L66 50" fill="none" stroke="var(--lm)" stroke-width="3"/>`,path:"M50,88 L150,88 A22,22 0 0,0 150,44 L60,44"},
+ "пере.exceed":{lab:"上回る・くぐり抜ける",sp:"高い壁よりさらに上を越えていく",ab:"上回る・（つらいことを）耐え抜く",lm:ground+`<rect x="90" y="34" width="20" height="70" fill="var(--lm)"/>`,path:"M24,96 Q100,-40 176,96"},
+ "под.under":{lab:"下に入れる・下から支える",sp:"物の真下に入り込んで支える",ab:"下に置く・支える・裏づける・（〜を）被る",lm:ground+`<rect x="60" y="34" width="80" height="16" rx="3" fill="var(--lm)"/>`,path:"M20,96 L100,96 L100,60"},
+ "под.up":{lab:"下から上へ持ち上げる",sp:"下のものを、上へ持ち上げる",ab:"上げる・拾う",lm:ground+`<path d="M100 98 V18" stroke="var(--lm)" stroke-width="2" stroke-dasharray="4 5"/><path d="M84 100 Q100 112 116 100" fill="none" stroke="var(--lm)" stroke-width="4"/>`,path:"M100,92 L100,26"},
+ "под.secret":{lab:"こっそり・下準備",sp:"見張りの目より下を、そっと通る",ab:"こっそり〜する・前もって用意する",lm:`<line x1="10" y1="60" x2="190" y2="60" stroke="var(--lm)" stroke-width="3"/><path d="M84 32 Q100 20 116 32 Q100 44 84 32Z" fill="none" stroke="var(--lm)" stroke-width="3"/><circle cx="100" cy="32" r="4" fill="var(--lm)"/>`,path:"M18,90 L182,90"},
+ "об.cover":{lab:"全体を包む・あまねく",sp:"物の周りを、ぐるりと包み込む",ab:"全体に及ぶ・話し合う・説明し尽くす",lm:`<circle cx="100" cy="60" r="24" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/>`,path:"M100,22 A38,38 0 1,1 99.9,22",ring:1},
+ "об.outwit":{lab:"出し抜く",sp:"前のものを回り込んで追い越す",ab:"出し抜く・打ち負かす",lm:ground+`<circle r="8" fill="var(--lm)"><animateMotion dur="${D}" repeatCount="indefinite" path="M60,92 L120,92"/></circle>`,path:"M20,92 Q90,40 170,92"},
+ "о.stay":{lab:"その場にとどめる",sp:"動いてきて、ある場所で止まる・置いていく",ab:"残す・止める・とどまる",lm:ground+`<path d="M110 104 V70" stroke="var(--lm)" stroke-width="4"/><rect x="98" y="58" width="24" height="16" rx="3" fill="var(--lm)"/>`,path:"M20,92 L96,92"},
+ "раз.break":{lab:"打ち砕く",sp:"一つのかたまりが、ばらばらに砕ける",ab:"壊す・突然起こる",lm:`<path d="M80 40 H120 V80 H80Z M88 40 L100 60 L92 80 M100 60 L120 66" fill="none" stroke="var(--lm)" stroke-width="3" stroke-dasharray="5 4"/>`,multi:["M100,60 L150,24","M100,60 L50,24","M100,60 L46,100","M100,60 L156,100"]},
+ "раз.solve":{lab:"ほどいて明らかにする",sp:"からまった線をほどいてまっすぐにする",ab:"解決する・理解する・開発する",lm:`<path d="M20 60 C50 10 60 110 90 60 S130 10 140 60 L182 60" fill="none" stroke="var(--lm)" stroke-width="3" stroke-dasharray="5 4"/>`,path:"M20,60 C50,10 60,110 90,60 S130,10 140,60 L182,60"},
+ "вы.through":{lab:"最後までやり抜く",sp:"長い道のりを、ゴールまで出きる",ab:"やり遂げる・耐え抜く・育ちきる",lm:`<rect x="20" y="70" width="150" height="14" rx="3" fill="var(--lmf)" stroke="var(--lm)" stroke-width="2"/>`+flag(172),path:"M24,62 L164,62"},
+ "при.attach":{lab:"くっつける・付け加える",sp:"物の横にぴたりとくっつく",ab:"添える・加わる・慣れる・取りかかる",lm:box(124,40,54,64)+`<path d="M104 30 V44 M97 37 H111" stroke="var(--lm)" stroke-width="3"/>`,path:"M20,72 L116,72"},
+ "при.bit":{lab:"少しだけ",sp:"ほんの少しだけ、近づく・動く",ab:"ちょっと〜する",lm:ground+box(110,56,60,48),path:"M70,92 L100,92"},
+ "воз.back":{lab:"返す・逆らう・もう一度",sp:"上がってから、また戻ってくる",ab:"戻る・反論する・復元する",lm:ground+`<path d="M86 30 A20 20 0 1 1 86 70" fill="none" stroke="var(--lm)" stroke-width="3" stroke-dasharray="5 4"/>`,path:"M60,92 L100,30 L140,92"}
+};
+Object.entries(SX).forEach(([k,x])=>{if(x)PX[k]=x;});
+const senseOf=v=>v.sn||v.pf[0];
+
+// 語根：動くものの姿と動き方（中心 0,0、±14 ほど）
+const T='fill="var(--tr)"', S='stroke="var(--tr)" stroke-width="3" stroke-linecap="round" fill="none"', K='stroke="var(--trd)" stroke-width="2" stroke-linecap="round" fill="none"';
+const sw=(sp,a=25,cx=0,cy=3)=>`<animateTransform attributeName="transform" type="rotate" values="-${a} ${cx} ${cy};${a} ${cx} ${cy};-${a} ${cx} ${cy}" dur="${sp}" repeatCount="indefinite"/>`;
+const spin=(sp,r=1)=>`<animateTransform attributeName="transform" type="rotate" values="0;${360*r}" dur="${sp}" repeatCount="indefinite"/>`;
+const man=(sp=".6s",lean=0)=>`<g transform="rotate(${lean})"><circle cy="-13" r="4.2" ${T}/><line y1="-8.5" y2="3" ${S}/><line y1="-5" x2="-6" y2="1" ${S}>${sw(sp,30,0,-5).replace("-30 0 -5;30 0 -5;-30","30 0 -5;-30 0 -5;30")}</line><line y1="-5" x2="6" y2="1" ${S}>${sw(sp,30,0,-5)}</line><line y1="3" x2="-5" y2="13" ${S}>${sw(sp)}</line><line y1="3" x2="5" y2="13" ${S}>${sw(sp,25).replace("-25 0 3;25 0 3;-25","25 0 3;-25 0 3;25")}</line></g>`;
+const car=(box="")=>`<path d="M-14 3 V-4 Q-14 -6 -12 -6 H-7 L-3 -12 H6 L10 -6 H12 Q14 -6 14 -4 V3Z" ${T}/><path d="M-2 -10 H5 L8 -6 H-4Z" fill="var(--bg)" opacity=".8"/><circle cx="-7" cy="4" r="3.6" fill="var(--trd)"/><circle cx="7" cy="4" r="3.6" fill="var(--trd)"/>${box}`;
+const eye=`<path d="M-12 0 Q0 -10 12 0 Q0 10 -12 0Z" ${S}/><circle r="3.5" ${T}/>`;
+const voice=(n=3)=>`<circle cx="-8" r="4" ${T}/>`+[0,1,2].slice(0,n).map(i=>`<path d="M${-2+i*5} -${5+i*2} Q${2+i*5} 0 ${-2+i*5} ${5+i*2}" ${S}><animate attributeName="opacity" values="0;1;0" dur="1s" begin="${i*.2}s" repeatCount="indefinite"/></path>`).join("");
+const burst=`<path d="M0-13 L3-4 L12-6 L5 1 L10 10 L1 5 L-6 12 L-4 2 L-13 -2 L-4 -4Z" ${T}><animateTransform attributeName="transform" type="scale" values=".7;1.1;.7" dur=".5s" repeatCount="indefinite"/></path>`;
+const R={
+ "ход":man(),"бег":`<path d="M-24 -6 H-14 M-26 2 H-15 M-23 10 H-13" ${K}/>`+man(".25s",14),
+ "ех":car(),"вез":car(`<rect x="-6" y="-21" width="12" height="9" ${K}/>`),
+ "нес":man(".7s")+`<rect x="4" y="-12" width="11" height="10" rx="1.5" ${T}/><path d="M4 -7 H15" stroke="var(--bg)" stroke-width="1.5"/>`,
+ "вед":`<g transform="translate(6,0)">${man(".7s")}</g><g transform="translate(-9,3) scale(.7)">${man(".7s")}</g><line x1="-4" y1="-1" x2="3" y2="-3" ${K}/>`,
+ "лет":`<path d="M-14 0 Q-7 -10 0 0 Q7 -10 14 0" ${S} stroke-width="3.5"><animate attributeName="d" values="M-13 0 Q-6 -9 0 0 Q6 -9 13 0;M-13 -2 Q-6 7 0 0 Q6 7 13 -2;M-13 0 Q-6 -9 0 0 Q6 -9 13 0" dur=".45s" repeatCount="indefinite"/></path><circle r="3" ${T}/>`,
+ "плы":`<circle cy="-3" r="6" ${T}/><path d="M-14 6 q3.5 -4 7 0 t7 0 t7 0 t7 0" ${K}><animateTransform attributeName="transform" type="translate" values="-3 0;3 0;-3 0" dur="1s" repeatCount="indefinite"/></path>`,
+ "лез":`<circle cy="-12" r="4" ${T}/><line y1="-8" y2="3" ${S}/><line y1="-6" x2="-6" y2="-15" ${S}>${sw(".5s",15,0,-6)}</line><line y1="-6" x2="6" y2="-15" ${S}/><line y1="3" x2="-5" y2="13" ${S}/><line y1="3" x2="5" y2="13" ${S}/>`,
+ "гон":`<circle cx="6" r="6" ${T}/><circle cx="-12" r="4.5" fill="var(--trd)"><animate attributeName="cx" values="-14;-9;-14" dur=".6s" repeatCount="indefinite"/></circle>`,
+ "таск":man(".9s",-12)+`<line x1="-4" y1="-2" x2="-17" y2="8" ${K}/><rect x="-26" y="5" width="10" height="8" ${K}/>`,
+ "кат":`<g>${spin("1s")}<circle r="9" ${T}/><line x1="-9" x2="9" stroke="var(--bg)" stroke-width="2.5"/><line y1="-9" y2="9" stroke="var(--bg)" stroke-width="2.5"/></g>`,
+ "став":`<path d="M-4 -16 H4 V-11 Q8 -8 8 -2 V10 H-8 V-2 Q-8 -8 -4 -11Z" ${T}/><line x1="-11" y1="11" x2="11" y2="11" stroke="var(--trd)" stroke-width="2"/>`,
+ "стан":`<rect x="-5" y="-16" width="10" height="26" rx="2" ${T}/><line x1="11" y1="-14" x2="11" y2="10" stroke="var(--trd)" stroke-width="4"/>`,
+ "лож":`<rect x="-15" y="1" width="30" height="9" rx="1.5" ${T}/><line x1="-15" y1="5.5" x2="15" y2="5.5" stroke="var(--bg)" stroke-width="1.5"/><line x1="-17" y1="11" x2="17" y2="11" stroke="var(--trd)" stroke-width="2"/>`,
+ "сад":`<path d="M-10 -14 V10 M-10 2 H8 V12" stroke="var(--trd)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="-11" r="3.6" ${T}/><path d="M0 -7 V0 H8 V8" ${S}/>`,
+ "вес":`<path d="M0 -34 V-24 Q0 -20 -3 -20" stroke="var(--trd)" stroke-width="2" fill="none"/><g>${sw("1.4s",10,0,-24)}<path d="M0 -20 L-10 -8 M0 -20 L10 -8" stroke="var(--trd)" stroke-width="1.5"/><rect x="-12" y="-8" width="24" height="17" rx="2" ${T}/><rect x="-8" y="-4" width="16" height="9" fill="var(--bg)" opacity=".7"/></g>`,
+ "да":`<rect x="-8" y="-7" width="16" height="14" rx="2" ${T}/><line y1="-7" y2="7" stroke="var(--bg)" stroke-width="2.5"/><path d="M-5 -11 Q0 -6 0 -7 Q0 -6 5 -11" ${K}/>`,
+ "каз":eye+`<path d="M13 0 H22" ${K}/>`,"смотр":eye,"гляд":eye,"зр":eye,
+ "держ":`<circle r="5.5" ${T}/><path d="M7 -10 Q-12 -10 -12 0 Q-12 10 7 10" stroke="var(--trd)" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+ "врат":`<g>${spin("1.2s")}<path d="M0 -10 A10 10 0 1 1 -9 4" ${S}/><path d="M-13 1 L-9 6 L-4 2" ${S}/></g>`,
+ "пад":`<circle r="6" ${T}/><path d="M-5 -16 V-10 M0 -20 V-11 M5 -16 V-10" ${K}/>`,
+ "ступ":`<ellipse cy="3" rx="5" ry="8" ${T}/><circle cx="-3" cy="-9" r="1.8" ${T}/><circle cx="1" cy="-10" r="1.8" ${T}/><circle cx="5" cy="-8" r="1.8" ${T}/>`,
+ "бр":`<circle cx="5" r="5" ${T}/><path d="M-12 -9 Q-2 -12 2 -7 M-12 0 H-3 M-12 9 Q-2 12 2 7" ${K}><animateTransform attributeName="transform" type="translate" values="-4 0;1 0;-4 0" dur="1s" repeatCount="indefinite"/></path>`,
+ "пуст":`<path d="M-14 -8 L-6 -4 M-14 0 H-5 M-14 8 L-6 4" ${K}/><circle cx="4" r="5" ${T}><animate attributeName="cx" values="0;12;0" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/></circle>`,
+ "мен":`<path d="M-12 -4 H10 L6 -8 M12 4 H-10 L-6 8" ${S}/>`,
+ "твёрд":`<rect x="-10" y="-10" width="20" height="20" ${T}/><path d="M-10 0 L0 -10 M-10 10 L10 -10 M0 10 L10 0" stroke="var(--trd)" stroke-width="2"/>`,
+ "раз":burst,"би":burst,
+ "влек":`<circle cx="6" r="6" ${T}/><path d="M0 0 Q-10 -6 -22 0" ${K}/>`,
+ "сыл":`<path d="M-12 -8 L13 0 L-12 8 L-6 0Z" ${T}/>`,
+ "кры":`<circle cy="4" r="5" ${T}/><path d="M-13 9 Q-13 -12 0 -12 Q13 -12 13 9Z" stroke="var(--trd)" stroke-width="2.5" fill="none"/>`,
+ "рез":`<path d="M-13 10 L10 -10" stroke="var(--tr)" stroke-width="5" stroke-linecap="round"/><path d="M-6 -12 L-6 12" stroke="var(--trd)" stroke-width="1.5" stroke-dasharray="3 3"/>`,
+ "ли":`<path d="M0 -13 Q9 0 0 8 Q-9 0 0 -13Z" ${T}/><circle cx="7" cy="12" r="2" ${T}/><circle cx="-6" cy="13" r="1.6" ${T}/>`,
+ "пи":`<path d="M-8 -8 H8 L6 10 H-6Z" ${T}/><path d="M8 -4 Q14 -2 8 4" ${K}/>`,
+ "жив":`<path d="M0 12 V-4" ${S}/><path d="M0 -2 Q-12 -6 -10 -14 Q0 -12 0 -2 M0 2 Q12 -2 11 -10 Q2 -9 0 2" ${T}><animateTransform attributeName="transform" type="scale" values=".85;1.05;.85" dur="1.4s" repeatCount="indefinite"/></path>`,
+ "дых":`<path d="M-10 -8 q4 -4 8 0 t8 0 M-12 0 q4 -4 8 0 t8 0 t6 0 M-10 8 q4 -4 8 0 t8 0" ${S}><animate attributeName="opacity" values=".3;1;.3" dur="1.4s" repeatCount="indefinite"/></path>`,
+ "ясн":`<circle r="6" ${T}/><g ${S}>${spin("4s")}<path d="M0 -10 V-15 M0 10 V15 M-10 0 H-15 M10 0 H15 M7 -7 L11 -11 M-7 7 L-11 11 M7 7 L11 11 M-7 -7 L-11 -11"/></g>`,
+ "полн":`<path d="M-9 -10 V10 H9 V-10" stroke="var(--trd)" stroke-width="2.5" fill="none"/><rect x="-7" width="14" y="0" height="8" ${T}><animate attributeName="y" values="8;-8;-8" keyTimes="0;.7;1" dur="${D}" repeatCount="indefinite"/><animate attributeName="height" values="0;16;16" keyTimes="0;.7;1" dur="${D}" repeatCount="indefinite"/></rect>`,
+ "ключ":`<circle cx="-7" r="5" ${S}/><path d="M-2 0 H13 M9 0 V5 M13 0 V5" ${S}/>`,
+ "глас":voice(),"зва":voice(3),"говор":voice(2),"прос":voice(2),"ответ":voice(2),
+ "слыш":`<path d="M4 -10 Q-8 -10 -8 0 Q-8 6 -2 8 Q2 9 2 13" ${S}/><path d="M10 -6 Q13 0 10 6" ${K}><animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite"/></path>`,
+ "пис":`<path d="M-10 10 L8 -8 L12 -4 L-6 14Z" ${T}/><path d="M-14 14 q4 -3 8 0" ${K}/>`,
+ "чит":`<path d="M0 -6 Q-8 -10 -14 -8 V8 Q-8 6 0 10 Q8 6 14 8 V-8 Q8 -10 0 -6Z M0 -6 V10" ${S}/>`,"уч":`<path d="M0 -6 Q-8 -10 -14 -8 V8 Q-8 6 0 10 Q8 6 14 8 V-8 Q8 -10 0 -6Z M0 -6 V10" ${S}/>`,
+ "зна":`<circle cy="-3" r="8" ${T}/><rect x="-4" y="5" width="8" height="6" fill="var(--trd)"/>`,
+ "помн":`<path d="M-10 4 Q-15 -4 -7 -8 Q-4 -15 4 -11 Q13 -12 12 -3 Q16 5 6 6 Q2 11 -4 7 Q-10 10 -10 4Z" ${T}/><circle cx="-12" cy="12" r="2" ${T}/>`,"дум":`<path d="M-10 4 Q-15 -4 -7 -8 Q-4 -15 4 -11 Q13 -12 12 -3 Q16 5 6 6 Q2 11 -4 7 Q-10 10 -10 4Z" ${T}/><circle cx="-12" cy="12" r="2" ${T}/>`,
+ "вер":`<circle r="11" ${T}/><path d="M-5 0 L-1 5 L6 -5" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ "верш":`<path d="M-14 10 L0 -12 L14 10Z" ${T}/><circle cy="-12" r="3" fill="var(--trd)"/>`,
+ "кон":`<line x1="-8" y1="-14" x2="-8" y2="12" stroke="var(--trd)" stroke-width="2.5"/><rect x="-8" y="-14" width="18" height="12" ${T}/><rect x="-2" y="-14" width="6" height="6" fill="var(--bg)"/><rect x="4" y="-8" width="6" height="6" fill="var(--bg)"/>`,
+ "чин":`<path d="M-8 -11 L12 0 L-8 11Z" ${T}/>`,
+ "един":`<circle cx="-5" r="7" ${S}><animate attributeName="cx" values="-7;0;0" keyTimes="0;.7;1" dur="${D}" repeatCount="indefinite"/></circle><circle cx="5" r="7" ${S}><animate attributeName="cx" values="7;0;0" keyTimes="0;.7;1" dur="${D}" repeatCount="indefinite"/></circle>`,
+ "круг":`<circle r="10" ${S}/>`,
+ "дел":`<path d="M-1 -11 A11 11 0 0 0 -1 11Z" ${T}><animateTransform attributeName="transform" type="translate" values="0 0;-4 0;0 0" dur="1.2s" repeatCount="indefinite"/></path><path d="M1 -11 A11 11 0 0 1 1 11Z" ${T}><animateTransform attributeName="transform" type="translate" values="0 0;4 0;0 0" dur="1.2s" repeatCount="indefinite"/></path>`,
+ "жд":`<path d="M-8 -12 H8 L0 0 L8 12 H-8 L0 0Z" ${S}/>`,
+ "знач":`<path d="M-6 -12 H10 L6 -6 L10 0 H-6" ${T}/><line x1="-6" y1="-12" x2="-6" y2="12" stroke="var(--trd)" stroke-width="2.5"/>`,"мет":`<path d="M-6 -12 H10 L6 -6 L10 0 H-6" ${T}/><line x1="-6" y1="-12" x2="-6" y2="12" stroke="var(--trd)" stroke-width="2.5"/>`,
+ "ник":`<path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" ${T}><animateTransform attributeName="transform" type="scale" values="0;1.1;1" keyTimes="0;.5;1" dur="1.3s" repeatCount="indefinite"/></path>`,
+ "яв":`<path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" ${T}><animateTransform attributeName="transform" type="scale" values="0;1.1;1" keyTimes="0;.5;1" dur="1.3s" repeatCount="indefinite"/></path>`,
+ "работ":`<g>${spin("3s")}<circle r="7" ${T}/><path d="M0 -12 V-7 M0 7 V12 M-12 0 H-7 M7 0 H12 M-8.5 -8.5 L-5 -5 M8.5 8.5 L5 5 M-8.5 8.5 L-5 5 M8.5 -8.5 L5 -5" stroke="var(--tr)" stroke-width="4"/><circle r="2.5" fill="var(--bg)"/></g>`,
+ "щит":`<path d="M0 -13 L11 -8 Q11 6 0 13 Q-11 6 -11 -8Z" ${T}/>`,"пас":`<path d="M0 -13 L11 -8 Q11 6 0 13 Q-11 6 -11 -8Z" ${T}/>`,
+ "стиг":`<circle r="11" ${S}/><circle r="6" ${S}/><circle r="2" ${T}/>`,
+ "обрет":`<circle cx="-3" cy="-3" r="7" ${S}/><line x1="2" y1="2" x2="11" y2="11" stroke="var(--tr)" stroke-width="4" stroke-linecap="round"/>`,
+ "вяз":`<path d="M-12 4 Q-4 -12 4 0 Q10 10 -2 6 Q-8 2 12 -6" ${S}/>`,"яз":`<path d="M-12 4 Q-4 -12 4 0 Q10 10 -2 6 Q-8 2 12 -6" ${S}/>`,
+ "верг":`<circle cx="6" cy="-4" r="6" ${T}/><path d="M-18 10 Q-8 -2 0 -4" ${K} stroke-dasharray="3 3"/>`,
+ "мест":`<path d="M0 12 Q-10 0 -10 -4 A10 10 0 1 1 10 -4 Q10 0 0 12Z" ${T}/><circle cy="-4" r="3.5" fill="var(--bg)"/>`,
+ "стро":`<rect x="-13" y="2" width="12" height="7" ${T}/><rect x="1" y="2" width="12" height="7" ${T}/><rect x="-6" y="-7" width="12" height="7" ${T}/>`,
+ "прав":`<path d="M-13 0 H11 M5 -6 L12 0 L5 6" ${S}/>`,
+ "игр":`<rect x="-9" y="-9" width="18" height="18" rx="4" ${T}>${spin("2s")}</rect>`,
+ "раст":`<path d="M0 12 V-4" ${S}/><path d="M0 -2 Q-12 -6 -10 -14 Q0 -12 0 -2" ${T}/>`,
+ "крат":`<path d="M-12 0 H12" ${S}/><path d="M-12 -6 V6 M12 -6 V6" ${K}><animateTransform attributeName="transform" type="scale" values="1 1;.5 1;1 1" dur="1.4s" repeatCount="indefinite"/></path>`,
+ "выс":`<path d="M-8 6 L0 -10 L8 6" ${S}/>`,"шир":`<path d="M-14 0 H14 M-9 -5 L-14 0 L-9 5 M9 -5 L14 0 L9 5" ${S}/>`,
+ "кин":`<circle cx="8" cy="-6" r="5.5" ${T}/><path d="M-14 10 Q-8 -2 2 -5" ${K} stroke-dasharray="3 3"/><path d="M-14 4 L-8 10" ${S}/>`,
+ "хват":`<circle cx="6" r="5.5" ${T}/><path d="M-14 -10 Q2 -14 6 -6 M-14 10 Q2 14 6 6" stroke="var(--trd)" stroke-width="3" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="-6 0;0 0;0 0;-6 0" keyTimes="0;.3;.7;1" dur="1.2s" repeatCount="indefinite"/></path>`,
+ "хран":`<rect x="-12" y="-6" width="24" height="17" rx="2" ${T}/><path d="M-14 -6 H14 L11 -12 H-11Z" fill="var(--trd)"/><rect x="-3" y="-1" width="6" height="5" fill="var(--bg)"/>`,
+ "лом":`<path d="M-15 -2 H-2 L1 -6 L-1 2 L2 -1 H15 V4 H2 L-1 6 L1 0 L-2 4 H-15Z" ${T}><animateTransform attributeName="transform" type="rotate" values="0;6;0" dur=".8s" repeatCount="indefinite"/></path>`,
+ "полз":`<path d="M-15 6 Q-10 -2 -5 6 Q0 -2 5 6 Q10 -2 14 4" ${S} stroke-width="4"><animate attributeName="d" values="M-15 6 Q-10 -2 -5 6 Q0 -2 5 6 Q10 -2 14 4;M-15 6 Q-10 2 -5 4 Q0 -4 5 4 Q10 2 14 4;M-15 6 Q-10 -2 -5 6 Q0 -2 5 6 Q10 -2 14 4" dur=".9s" repeatCount="indefinite"/></path><circle cx="14" cy="3" r="3" ${T}/>`,
+ "луч":`<circle cx="-10" r="4" ${T}/><path d="M-5 0 H12" stroke="var(--tr)" stroke-width="3" stroke-dasharray="4 3"/><path d="M14 -6 V6" stroke="var(--trd)" stroke-width="3"/>`,
+ "цен":`<circle r="11" ${T}/><circle r="7.5" fill="none" stroke="var(--bg)" stroke-width="1.5"/><path d="M-2 -4 H2 Q4 -4 4 -1 Q4 2 1 2 H-2 M-2 -5 V5 M-4 3 H2" stroke="var(--bg)" stroke-width="1.6" fill="none"/>`,
+ "ряд":`<rect x="-15" y="-4" width="7" height="12" ${T}/><rect x="-4" y="-4" width="7" height="12" ${T}/><rect x="7" y="-4" width="7" height="12" ${T}/><line x1="-17" y1="9" x2="16" y2="9" stroke="var(--trd)" stroke-width="2"/>`,
+ "звон":`<path d="M-9 6 Q-9 -10 0 -10 Q9 -10 9 6 H-11 Z" ${T}><animateTransform attributeName="transform" type="rotate" values="-12 0 -10;12 0 -10;-12 0 -10" dur=".6s" repeatCount="indefinite"/></path><circle cy="9" r="2.5" fill="var(--trd)"/>`,
+ "след":`<ellipse cx="-8" cy="6" rx="3.5" ry="5.5" ${T}/><ellipse cx="6" cy="-4" rx="3.5" ry="5.5" ${T} opacity=".6"/><path d="M12 -12 L16 -8" ${K}/>`,
+ "чув":`<path d="M0 11 C-14 1 -10 -11 0 -5 C10 -11 14 1 0 11Z" ${T}><animateTransform attributeName="transform" type="scale" values=".85;1.05;.85" dur="1s" repeatCount="indefinite"/></path>`,
+ "дрож":`<rect x="-6" y="-11" width="12" height="20" rx="4" ${T}><animateTransform attributeName="transform" type="translate" values="-2 0;2 0;-2 0" dur=".15s" repeatCount="indefinite"/></rect><path d="M-12 -6 V4 M12 -6 V4" ${K}/>`,
+ "пот":`<path d="M-12 -2 H12 V6 Q12 11 6 11 H-6 Q-12 11 -12 6Z" ${T}/><path d="M-15 -2 H15" stroke="var(--trd)" stroke-width="2.5"/><path d="M-5 -6 q2 -3 0 -6 M2 -6 q2 -3 0 -6" ${K}><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" repeatCount="indefinite"/></path>`,
+ "откр":`<rect x="-12" y="-2" width="24" height="13" rx="2" ${T}/><path d="M-12 -2 L-14 -12 L10 -15 L12 -2" fill="var(--trd)"><animateTransform attributeName="transform" type="rotate" values="0 -12 -2;-25 -12 -2;0 -12 -2" dur="1.4s" repeatCount="indefinite"/></path>`,
+ "мыть":`<path d="M0 -13 Q7 -3 0 2 Q-7 -3 0 -13Z" ${T}/><circle cx="-8" cy="8" r="3" ${S} stroke-width="2"/><circle cx="6" cy="9" r="2.4" ${S} stroke-width="2"/><circle cx="0" cy="11" r="1.8" ${S} stroke-width="2"/>`,
+ "сон":`<rect x="-14" y="4" width="28" height="7" rx="2" ${T}/><circle cx="-9" cy="0" r="4" ${T}/><path d="M2 -12 H8 L2 -6 H8 M10 -16 H14 L10 -12 H14" ${K}/>`,
+ "смех":`<circle r="11" ${T}/><path d="M-5 2 Q0 8 5 2" stroke="var(--bg)" stroke-width="2.2" fill="none"/><path d="M-6 -4 q2 -2 4 0 M2 -4 q2 -2 4 0" stroke="var(--bg)" stroke-width="2" fill="none"/>`,
+ "плач":`<circle r="11" ${T}/><path d="M-5 6 Q0 1 5 6" stroke="var(--bg)" stroke-width="2.2" fill="none"/><path d="M-5 -2 q-1 4 0 6" stroke="var(--bg)" stroke-width="2"><animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite"/></path>`,
+ "огонь":`<path d="M0 12 Q-11 6 -6 -4 Q-4 2 -1 0 Q-4 -8 3 -13 Q2 -5 8 -1 Q12 8 0 12Z" ${T}><animateTransform attributeName="transform" type="scale" values="1 1;.92 1.08;1 1" dur=".5s" repeatCount="indefinite"/></path>`,
+ "act":`<path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" ${T}/>`,
+ "кон2":""
+};
+const ALIAS={"й":"ход","я":"ня","ня":"бр","стреч":"гон","бы":"круг","сут":"круг","общ":"един","готов":"вер","спе":"бег","хот":"зна","проб":"обрет","пыт":"обрет","реш":"дел","суд":"мен","вол":"пуст","крад":"бр","ес":"пи","почит":"верш","предел":"кон","гранич":"кон","простр":"шир","руш":"раз","лёгк":"воз","чез":"ник","ви":"кат","воев":"раз","треб":"зва","служ":"да","слад":"чув","слав":"ясн","слаб":"пуст","плат":"да","долг":"шир","нуд":"влек","прет":"стан","глав":"верш","польз":"бр","ст":"прав","вин":"знач","браз":"стро","люб":"жив","де":"лож","сн":"лож","вык":"круг","мир":"пад","игр":"игр","счит":"чит","ум":"зна","стар":"жд","род":"жив","страд":"чув","велич":"шир","вид":"смотр","печ":"вер","трат":"да","втор":"врат","мер":"шир","кас":"держ","свят":"ясн","нрав":"чув","организ":"стро","прош":"прос","ещ":"глас","встреч":"гон","арест":"держ","бор":"раз","план":"пис","лад":"держ","пе":"глас","блюд":"смотр","снов":"стро","ни":"ник","куп":"цен","знаком":"един","тер":"пуст","сме":"смех","стрем":"прав","плак":"плач","крич":"глас","мечт":"помн","свобод":"пуст","сет":"ход","пособ":"да","чувств":"чув","бол":"плач","гор":"огонь","нужд":"влек","скук":"сон","стрел":"кин","ран":"рез","контрол":"смотр","здрав":"чув","влад":"держ","молч":"сон","жен":"чув","лиш":"пуст","горд":"верш","лыб":"смех","регистр":"пис","гроз":"раз","кур":"дых","доб":"полн","терп":"твёрд","важ":"цен","меш":"мен","спеш":"бег","быв":"круг","сещ":"ход","жал":"глас","рук":"держ","хит":"бр","бед":"глас","форм":"стро","обещ":"глас","хран":"хран","сущ":"круг"};
+const rg=rk=>R[rk]||R[ALIAS[rk]]||"";
+const KW=[[/置|入れ|載せ/,"лож"],[/言|話|呼|叫|歌|語|頼|尋|答|告|伝|約束|祈|唱|挨拶|謝/,"глас"],[/考|思|想|悟|理解|判断|決め/,"дум"],[/覚え|思い出|忘/,"помн"],[/知|分か|学|習|教/,"зна"],[/見|眺|観|気づ|覗|探/,"смотр"],[/聞|聴/,"слыш"],[/書|記|描|署名/,"пис"],[/読|数え|計算/,"чит"],[/笑|ほほえ/,"смех"],[/泣|悲|嘆/,"плач"],[/愛|好|恋|喜|怒|恐|怖|驚|恥|嫌|憎|心配|楽しむ|感じ|悩|苦し/,"чув"],[/食|飲|噛|味/,"пи"],[/料理|煮|焼|炒|茹|揚|蒸|沸/,"пот"],[/洗|掃除|拭|磨|濯/,"мыть"],[/眠|寝|休/,"сон"],[/燃|火|光|輝|照/,"огонь"],[/震|揺|ふる|まばた|うなず|身震|びくっ/,"дрож"],[/開け|開く|開/,"откр"],[/閉|鍵/,"ключ"],[/作|建|組|造|生産/,"стро"],[/切|割|刻|削/,"рез"],[/打|叩|殴|蹴|撃/,"би"],[/投|撃つ|射/,"кин"],[/つかむ|握|持/,"держ"],[/取|拾|受け取/,"бр"],[/与|渡|贈|払|売/,"да"],[/買|稼|得/,"цен"],[/引|引っ張|導/,"влек"],[/押/,"влек"],[/回|曲が|ねじ|巻/,"врат"],[/落|倒|転/,"пад"],[/生|育|咲|伸び/,"жив"],[/死|亡/,"пад"],[/変|替/,"мен"],[/始/,"чин"],[/終|やめ|止め|止ま/,"кон"],[/働|仕事|勤/,"работ"],[/待/,"жд"],[/守|保/,"щит"],[/戦|争|闘/,"раз"],[/遊|演/,"игр"],[/注|こぼ|濡/,"ли"],[/走|急/,"бег"],[/飛/,"лет"],[/泳|浮/,"плы"],[/這/,"полз"],[/登|昇/,"лез"],[/歩|行|来|通/,"ход"],[/運|届/,"нес"],[/置|入れ/,"лож"],[/座/,"сад"],[/掛|吊/,"вес"],[/立/,"став"],[/鳴|響|音/,"звон"],[/呼吸|息/,"дых"],[/信/,"вер"],[/測|量/,"шир"]];
+const iconFor=v=>{for(const [re,k] of KW) if(re.test(v.j||"")) return k; return "act";};
+const glyph=rk=>rg(rk)||`<circle r="7" ${T}/>`;
+function endOf(path){const n=path.match(/-?[\d.]+/g).map(Number);return [n[n.length-2],n[n.length-1]];}
+function compose(p,rk,asp){
+  const x=PX[p]; if(!x) return `<svg viewBox="0 0 200 120"></svg>`;
+  const g=glyph(rk), ipf=asp==="不完", pf=asp==="完", dur=ipf?"3.4s":D;
+  const kt=d=>(x.loop||x.trip||ipf)?"":`keyPoints="0;0;1;1" keyTimes="0;${d||0};.65;1" calcMode="linear"`;
+  const fdx=x.fade?`<animate attributeName="opacity" dur="${dur}" repeatCount="indefinite" values="${x.fade[0]}" keyTimes="${x.fade[1]}"/>`:"";
+  const trail=path=>ipf?`<path d="${path}" fill="none" stroke="var(--tr)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".6"/>`:"";
+  const mark=path=>{if(!pf||x.loop)return "";const [ex,ey]=endOf(path);return `<circle cx="${ex}" cy="${ey}" r="0" fill="none" stroke="var(--tr)" stroke-width="3"><animate attributeName="r" values="0;0;17;17" keyTimes="0;.62;.82;1" dur="${D}" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.62;.66;.9;1" dur="${D}" repeatCount="indefinite"/></circle>`;};
+  const guide=path=>(x.loop||ipf)?"":`<path d="${path}" fill="none" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="3 4" marker-end="url(#ah)"/>`;
+  const mover=(path,d)=>guide(path)+trail(path)+`<g><g transform="scale(1.3)">${g}</g><animateMotion dur="${dur}" repeatCount="indefinite" path="${path}" ${kt(d)}/>${fdx}</g>`+mark(path);
+  let ms=x.multi?x.multi.map((m,i)=>mover(m,x.stagger?i*.15:0)).join(""):mover(x.path);
+  if(p==="на") ms+=`<g opacity=".5"><g transform="scale(1.3)">${g}</g><animateMotion dur="${dur}" repeatCount="indefinite" path="M136,10 L136,80" keyPoints="0;0;1;1" keyTimes="0;.3;.85;1" calcMode="linear"/></g>`;
+  const ring=x.ring?`<circle cx="100" cy="60" r="38" fill="none" stroke="var(--tr)" stroke-width="4" stroke-dasharray="239" stroke-dashoffset="239" opacity=".45"><animate attributeName="stroke-dashoffset" dur="${dur}" repeatCount="indefinite" values="239;0;0" keyTimes="0;.7;1"/></circle>`:"";
+  return `<svg viewBox="0 0 200 120" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="var(--mute)" stroke-width="1.8"/></marker></defs>${x.behind?ms+x.lm:x.lm+ring+ms}</svg>`;
+}
+function portrait(rk){return `<svg viewBox="0 0 200 120" aria-hidden="true">${ground}<g transform="translate(100,74) scale(2.4)">${glyph(rk)}</g></svg>`;}
+const svg=p=>compose(p,null);
+
+// 接頭辞ごとの動詞
+V.forEach(v=>{if(!v.pf.length)v.pf=["0"];v.gk=(v.rk&&rg(v.rk))?v.rk:iconFor(v);if(!PX[v.pf[0]])v.pf=["0"];});
+const byP={};V.forEach(v=>{const p=v.pf[0];(byP[p]??=[]).push(v);});
+const rl=(v,word)=>v.rk&&byR[v.rk]?`<button class="rlink" data-root="${esc(v.rk)}" title="語根 -${esc(v.rk)}- の一覧へ">${esc(word||v.w)}</button>`:`<b>${esc(word||v.w)}</b>`;
+const sensesOf=p=>[p,...Object.keys(SX).filter(k=>k.startsWith(p+"."))];
+const sLab=k=>SX[k]?SX[k].lab:(P[PI[k]]||[])[1]||"";
+const decoHTML=v=>(v.pf[0]==="0"&&!(v.r||v.rk))?"":`<div class="dec">${v.pf.filter(p=>p!=="0").map(p=>`<span class="pp" lang="ru">${esc(p)}-</span>`).join("")}<span><span lang="ru">${esc(v.r||v.rk)}-</span> ${esc(v.rg||v.rkg||"")}</span>${v.sn?`<span class="sn">${esc(sLab(v.sn))}</span>`:""}</div>`;
+const aOrder=v=>{const A=[[v.w,v.a]];if(v.q)A.push([v.q,v.qa]);return A.sort((x,y)=>(x[1]==="不完"?0:1)-(y[1]==="不完"?0:1));};
+const aspHTML=v=>`<div class="asp">${aOrder(v).map(([w,a])=>`<figure>${compose(senseOf(v),v.gk,a)}<figcaption><b class="ab ${a==="完"?"pf":"ipf"}">${esc(a||"?")}</b> <span lang="ru">${esc(w)}</span></figcaption></figure>`).join("")}</div>`;
+const vHTML=v=>`<div class="v">${aspHTML(v)}<div class="w" lang="ru">${rl(v)} ${v.p&&v.p!==v.w?`<small>${esc(v.p)}</small>`:""}</div><div>${esc(v.j)}</div>${decoHTML(v)}${v.c?`<div class="core">＝${esc(v.c)}</div>`:""}${v.er?`<div class="ex"><span lang="ru">${esc(v.er)}</span><br>${esc(v.ej||"")}</div>`:v.x?`<div class="ex" lang="ru">${esc(v.x)}</div>`:""}${(GOF[v.w]||[]).map(i=>`<button class="cmpl" data-grp="${i}">似た意味と比べる：${esc(GR[i].l.replace("形が似ている：","形が似ている "))} →</button>`).join("")}${relHTML(v)}</div>`;
+function relHTML(v){
+  let h="";
+  const N=(v.d||[]).filter(d=>d.pos==="名詞"), O=(v.d||[]).filter(d=>d.pos!=="名詞");
+  if(N.length) h+=`<details class="rel" open><summary>派生した名詞（${N.length}）</summary><ul>${N.map(d=>`<li><span lang="ru">${esc(d.w)}</span> ${esc(d.j)}</li>`).join("")}</ul></details>`;
+  if(O.length) h+=`<details class="rel"><summary>仲間の形容詞・副詞（${O.length}）</summary><ul>${O.map(d=>`<li><span lang="ru">${esc(d.w)}</span> <small>${esc(d.pos)}</small> ${esc(d.j)}</li>`).join("")}</ul></details>`;
+  if(v.f&&v.f.length) h+=`<details class="rel"><summary>分詞・副動詞（${v.f.length}）</summary><ul>${v.f.map(d=>`<li><span lang="ru">${esc(d.w)}</span> <small>${esc(d.pos)}</small></li>`).join("")}</ul></details>`;
+  return h;
+}
+let lim=36;
+// 接頭辞タブ
+let curP=null,curS=null,curR=null;
+function drawP(){
+  $("#pgrid").innerHTML=P.map(([p,a])=>{const n=sensesOf(p).length;return `<button class="tile" data-p="${p}" aria-pressed="${p===curP}">${svg(p)}<b lang="ru">${p==="0"?"なし":p+"-"}</b><small>${esc(a)}</small><i>${(byP[p]||[]).length}語${n>1?`・イメージ${n}つ`:""}</i></button>`;}).join("");
+  if(!curP){$("#pdet").innerHTML=`<p style="color:var(--mute);margin-top:18px">図を選ぶと、その接頭辞の空間イメージがどう抽象的な意味に広がるかと、カードにある動詞の一覧が出ます。за- や с- のように像がいくつもある接頭辞は、動詞ごとに合う像を当てています。</p>`;$("#plist").innerHTML="";return;}
+  const p=curP, L=byP[p]||[], SS=sensesOf(p);
+  const sk=curS||p, info=SX[sk]?[sk,SX[sk].lab,SX[sk].sp,SX[sk].ab,""]:P[PI[p]];
+  const inS=v=>!curS||senseOf(v)===curS;
+  const LS=L.filter(inS), roots=[...new Set(LS.map(v=>v.rk))];
+  $("#pdet").innerHTML=`<div class="detail">${compose(sk,null,"完")}<div><div class="big" lang="ru">${p==="0"?"—":p+"-"}</div><h2 style="margin-top:6px">${esc(info[1])}</h2><div class="chain"><span>空間：${esc(info[2])}</span><em>→</em><span>抽象：${esc(info[3])}</span></div>${info[4]?`<p style="margin:0;font-size:15px">例：<span lang="ru">${esc(info[4])}</span></p>`:""}</div></div>`
+   +(SS.length>1?`<h2 style="font-size:18px;margin:16px 0 8px">${esc(p)}- の像（動詞ごとに当てはめています）</h2><div class="senses" id="ps"><button data-s="" aria-pressed="${!curS}"><b>すべて</b><small>${L.length}語</small></button>${SS.map(k=>`<button data-s="${esc(k)}" aria-pressed="${curS===k}">${compose(k,null)}<b>${esc(sLab(k))}</b><small>${L.filter(v=>senseOf(v)===k).length}語</small></button>`).join("")}</div>`:"")
+   +`<div class="filters" id="pf"><button data-r="" aria-pressed="${!curR}">語根：すべて（${LS.length}）</button>${roots.map(r=>{const n=LS.filter(v=>v.rk===r).length;const g=(LS.find(v=>v.rk===r)||{}).rkg||"";return `<button data-r="${esc(r)}" aria-pressed="${curR===r}"><span lang="ru">-${esc(r||"?")}-</span> ${esc(g)}（${n}）</button>`;}).join("")}</div>`;
+  const LL=LS.filter(v=>!curR||v.rk===curR);
+  $("#plist").innerHTML=`<div class="vlist">${LL.slice(0,lim).map(vHTML).join("")}</div>`+(LL.length>lim?`<button class="next" id="more">さらに表示（残り${LL.length-lim}）</button>`:"");
+}
+$("#pgrid").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;curP=b.dataset.p===curP?null:b.dataset.p;curS=null;curR=null;lim=36;drawP();if(curP)$("#pdet").scrollIntoView({behavior:"smooth",block:"start"});});
+$("#pdet").addEventListener("click",e=>{const s_=e.target.closest("#ps button");if(s_){curS=s_.dataset.s||null;curR=null;lim=36;drawP();return;}const b=e.target.closest("#pf button");if(!b)return;curR=b.dataset.r||null;lim=36;drawP();});
+$("#plist").addEventListener("click",e=>{if(e.target.closest("#more")){lim+=36;drawP();}});
+// 語根タブ
+const byR={};V.forEach(v=>{if(v.rk)(byR[v.rk]??=[]).push(v);});
+const RK=Object.keys(byR).filter(r=>byR[r].length>=3).sort((a,b)=>byR[b].length-byR[a].length);
+let selR=RK[0];
+function drawR(){
+  $("#rbtn").innerHTML=(RK.includes(selR)?RK:[selR,...RK]).map(r=>`<button data-r="${esc(r)}" aria-pressed="${r===selR}" class="rchip"><svg viewBox="-16 -16 32 32" aria-hidden="true">${glyph(r)}</svg><span lang="ru">-${esc(r)}-</span> ${esc(byR[r][0].rkg||byR[r][0].rg||"")}</button>`).join("");
+  const L=byR[selR].slice().sort((a,b)=>(PI[a.pf[0]]??99)-(PI[b.pf[0]]??99));
+  $("#rhead").innerHTML=`<div class="rhead">${portrait(selR)}<div><h2><span lang="ru">-${esc(selR)}-</span>＝${esc(L[0].rkg||L[0].rg||"")}</h2><p style="margin:6px 0 0;color:var(--mute)">これが語根の「動き方」です。下では、同じ動き方が接頭辞ごとに違う道筋をたどります（${L.length}語）。</p></div></div>`;
+  $("#rlist").innerHTML=L.slice(0,60).map(vHTML).join("");
+}
+$("#rbtn").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;selR=b.dataset.r;drawR();});
+// 練習
+let mode="a",score=[0,0],q=null;
+const pick=(arr,n)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);};
+function newQ(){
+  if(mode==="a"){
+    const v=pick(V.filter(v=>v.pf[0]!=="0"&&PX[v.pf[0]]),1)[0], ps=pick(P.map(p=>p[0]).filter(p=>p!=="0"&&p!==v.pf[0]&&PX[p]),3).concat(v.pf[0]);
+    q={v,opts:pick(ps,4),ans:v.pf[0],done:false};
+  }else if(mode==="b"){
+    const r=pick(RK,1)[0], L=byR[r].filter((v,i,a)=>a.findIndex(x=>x.pf[0]===v.pf[0])===i);
+    if(L.length<2) return newQ();
+    const o=pick(L,Math.min(4,L.length)), v=o[0];
+    q={v,opts:pick(o,o.length).map(x=>x.w),ans:v.w,done:false};
+  }else{
+    const v=pick(V.filter(v=>v.q&&v.a&&v.qa&&v.a!==v.qa),1)[0], useQ=Math.random()<.5;
+    q={v,word:useQ?v.q:v.w,opts:["不完","完"],ans:useQ?v.qa:v.a,done:false};
+  }
+  drawQ();
+}
+function drawQ(){
+  const v=q.v;
+  $("#qscore").textContent=`${score[0]} / ${score[1]} 問正解`;
+  let head;
+  if(mode==="a") head=`<div class="qw" lang="ru">${esc(v.w)}</div><div style="margin-top:4px">${esc(v.j)}</div><p style="color:var(--mute);margin:10px 0 0">語根の動き（${esc(v.rkg||v.rg||"")}）がどの道筋をたどる？</p>`;
+  else if(mode==="b") head=`<div style="display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:16px;align-items:center">${compose(senseOf(v),v.gk,v.a)}<div><div>語根 <b lang="ru">-${esc(v.rk)}-</b>（${esc(v.rkg||v.rg||"")}）がこの向きに動くと…</div><div style="margin-top:6px;font-size:20px">${esc(v.j)}</div></div></div>`;
+  else head=`<div class="qw" lang="ru">${esc(q.word)}</div><div style="margin-top:4px">${esc(v.j)}</div><p style="color:var(--mute);margin:10px 0 0">完了体（1回の完結）？ 不完了体（過程・くり返し）？</p>`;
+  const opts=q.opts.map(o=>{let cl="";if(q.done){if(o===q.ans)cl="ok";else if(o===q.pick)cl="ng";}
+    const inner=mode==="a"?compose(o===v.pf[0]?senseOf(v):o,v.gk,v.a)+(q.done?`<span lang="ru">${esc(o)}-</span>`:""):mode==="b"?`<span lang="ru">${esc(o)}</span>`:`<b class="ab ${o==="完"?"pf":"ipf"}">${o}</b> ${o==="完"?"完了体":"不完了体"}`;
+    return `<button data-o="${esc(o)}" class="${cl}">${inner}</button>`;}).join("");
+  const note=mode==="a"?`<p style="margin:10px 0 0">${esc(v.pf[0])}-：${esc(sLab(senseOf(v)))}</p>`:mode==="c"?`<p style="margin:10px 0 0">完＝点が到達して止まり、輪が広がる（1回の完結した出来事）。不完＝点が止まらずに流れ続け、道筋が点線で残る（過程・くり返し・一般的な事実）。</p>`:"";
+  const ans=q.done?`<div class="qans">${vHTML(v)}${note}<button class="next" id="qnext">次へ</button></div>`:"";
+  $("#qcard").innerHTML=head+`<div class="qopts">${opts}</div>`+ans;
+}
+$("#qcard").addEventListener("click",e=>{
+  if(e.target.closest("#qnext")){newQ();return;}
+  const b=e.target.closest(".qopts button");if(!b||q.done)return;
+  q.pick=b.dataset.o;q.done=true;score[1]++;if(q.pick===q.ans)score[0]++;drawQ();
+});
+$("#qmode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;document.querySelectorAll("#qmode button").forEach(x=>x.setAttribute("aria-pressed",x===b));newQ();});
+// 組み立て（場面から言う）
+const FRAME={"в":"в＋対格（〜の中へ）","вы":"из＋生格（〜から外へ）","из":"из＋生格（〜から）","при":"в/на＋対格・к＋与格（〜に着く）","у":"из/с/от＋生格（〜から去る）","у.fit":"в/на＋対格（〜にきちんと）","от":"от＋生格（〜から離れて）","от.back":"＋与格／対格（〜に返す）","от.refuse":"от＋生格（〜を断る）","до":"до＋生格（〜まで）","за":"за＋対格（〜の陰へ）・в＋対格（〜の奥へ）","за.stop":"в/на＋対格・к＋与格（〜に寄る）","за.close":"＋対格（〜を閉じる）","за.start":"（〜し始める）","за.get":"＋対格（〜を手に入れる）","пере":"через＋対格／＋対格（〜を越えて）","пере.again":"＋対格（〜をやり直す）","пере.exceed":"＋対格（〜を上回る・耐え抜く）","про":"через＋対格（〜を通り抜けて）","про.past":"мимо＋生格（〜のそばを通り過ぎて）","про.span":"＋対格（期間）（〜の間ずっと）","под":"к＋与格（〜に近寄る）","под.under":"под＋対格（〜の下へ）","под.up":"с＋生格→на＋対格（〜から上へ）","под.secret":"（こっそり・前もって）","об":"вокруг＋生格／＋対格（〜をぐるりと）","об.cover":"＋対格（〜全体を）","об.outwit":"＋対格（〜を出し抜く）","о":"＋対格（〜を包む・その状態に）","о.stay":"в/на＋前置格（〜に残る・止まる）","с":"с＋生格（〜から下へ）","с.together":"с＋造格（〜と）・в＋対格（一つに）","с.trip":"в/на＋対格・за＋造格（〜へ行ってくる）","с.done":"＋対格","раз":"по＋与格（〜へ散らばる）","раз.break":"＋対格（〜を砕く）","раз.solve":"в＋前置格（〜を解き明かす）","на":"на＋対格（〜の上に）","на.find":"на＋対格（〜に行き当たる）","на.full":"＋生格／対格（〜をたっぷり）","по":"по＋与格（〜の表面を）","по.start":"в/на＋対格（〜へ向けて出発）","по.bit":"（しばらく）","по.done":"＋対格","воз":"на＋対格（〜の上へ）","воз.back":"в/на＋対格（〜へ戻る）","вз":"на＋対格（〜の上へ）","пред":"＋与格＋対格（〜に…を差し出す）","пре":"в＋対格（〜に変わる）","0":"—"};
+const RG=[["移動する（行く・運ぶ）",["ход","ех","бег","лет","плы","лез","нес","вез","вед","таск","гон","кат"]],["置く・姿勢",["став","лож","сад","вес"]],["手の動き",["держ","бр","ня","да","пуст","врат","би","раз","кры","рез","ли","влек"]]];
+const SC=[
+ {a:"完",t:"具体的な1回をやり遂げる",d:"結果が残る（もう着いた・置いてある）",f:"pa",why:"1回の具体的な完遂 → 完了体。過去形なら「〜した（結果がある）」、未来形なら「〜してしまう」。"},
+ {a:"完",t:"命令：具体的にお願いする",d:"「〜してください」（この1回を）",f:"ip",why:"命令でも、具体的な1回の行為を頼むときは完了体。"},
+ {a:"不完",t:"いま進んでいる・過程",d:"「〜しているところ」",f:"pr",why:"結果ではなく過程を見ている → 不完了体。"},
+ {a:"不完",t:"くり返し・習慣",d:"「いつも〜する」",f:"pr",why:"何度もくり返す・習慣 → 不完了体。"},
+ {a:"不完",t:"したかどうかを確かめるだけ",d:"「〜したことある？」",f:"pa",why:"行為があったかどうか（有無の確認）だけが問題 → 不完了体。"},
+ {a:"不完",t:"行って戻ってきた（結果が消えた）",d:"「来たけど、もう帰った」",f:"pa",why:"往復・結果が取り消されている → 不完了体（Он приходил＝来ていた）。"},
+ {a:"不完",t:"焦点が動詞以外",d:"「いつ・どこで・誰が〜したか」",f:"pa",why:"行為自体は前提で、いつ・誰が・どうやってに焦点 → 不完了体。"},
+ {a:"不完",t:"命令：促す・勧める／〜しないで",d:"「どうぞ〜して」「〜するな」",f:"ip",why:"当然すべき行為を促す・勧める、否定の命令 → 不完了体。"}
+];
+PX["asp"]={lm:ground,path:"M30,90 L170,90"};
+const MDS=[{t:"一方向に向かっている",d:"いま〜へ向かっている（定向）",k:"w"},{t:"往復・習慣・あちこち",d:"行ってきた・通っている・歩き回る（不定向）",k:"q"}];
+const FL={pa:"過去・男性",pr:"現在／未来・3人称単数",ip:"命令（вы）"};
+let bR="ход",bS=null,bC=null;
+function drawB(){
+  $("#b1").innerHTML=RG.map(([g,rs])=>`<div class="grp">${g}</div><div class="opts">${rs.filter(r=>byR[r]).map(r=>`<button data-r="${r}" aria-pressed="${r===bR}">${portrait(r)}<b lang="ru">-${r}-</b><small>${esc(byR[r][0].rkg||byR[r][0].rg||"")}</small></button>`).join("")}</div>`).join("")
+    +`<details style="margin-top:8px"><summary style="cursor:pointer">ほかの語根</summary><div class="opts" style="margin-top:8px">${RK.filter(r=>!RG.some(g=>g[1].includes(r))).map(r=>`<button data-r="${esc(r)}" aria-pressed="${r===bR}">${portrait(r)}<b lang="ru">-${esc(r)}-</b><small>${esc(byR[r][0].rkg||byR[r][0].rg||"")}</small></button>`).join("")}</div></details>`;
+  const L=byR[bR]||[], SS=[...new Set(L.map(senseOf))].sort((a,b)=>(PI[a.split(".")[0]]??99)-(PI[b.split(".")[0]]??99));
+  if(!bS||!SS.includes(bS)) bS=SS[0];
+  $("#b2").innerHTML=`<div class="opts">${SS.map(k=>`<button data-s="${esc(k)}" aria-pressed="${k===bS}">${compose(k,bR)}<b><span lang="ru">${k==="0"?"なし":esc(k.split(".")[0])+"-"}</span> ${esc(sLab(k))}</b><small lang="ru">${esc(FRAME[k]||FRAME[k.split(".")[0]]||"＋対格")}</small></button>`).join("")}</div>`;
+  const C=L.filter(v=>senseOf(v)===bS), v=C[0];
+  const md=v&&v.md;
+  const opts=md?MDS:SC;
+  if(bC===null||bC>=opts.length) bC=0;
+  $("#b3").innerHTML=(C.length>1?`<p class="grp">この組み合わせの動詞：${C.map(x=>`<span lang="ru">${esc(x.w)}</span>`).join("、")}（先頭を使います）</p>`:"")
+    +`<div class="opts">${opts.map((o,i)=>`<button data-c="${i}" aria-pressed="${i===bC}">${md?"":`<b class="ab ${o.a==="完"?"pf":"ipf"}">${o.a}</b>`}<b>${esc(o.t)}</b><small>${esc(o.d)}</small></button>`).join("")}</div>`;
+  if(!v){$("#b4").innerHTML="";$("#beq").innerHTML="";return;}
+  // 選んだ見方からアスペクトと形を決める
+  let word,asp,fk,why;
+  if(md){const o=MDS[bC]; word=o.k==="q"&&v.q?v.q:v.w; asp="不完"; fk="pa"; why=o.k==="q"?"往復・習慣・あちこち → 不定向動詞（ходить型）。":"一方向にいま向かっている → 定向動詞（идти型）。接頭辞が付くと、この区別は消えてアスペクトの区別になる（прийти／приходить）。";}
+  else{const o=SC[bC]; asp=o.a; fk=o.f; why=o.why; word=v.a===asp?v.w:(v.qa===asp?v.q:null);}
+  const fm=word&&v.fm&&v.fm[word]||{};
+  const A=md?"不完":asp, rgl=byR[bR][0].rkg||byR[bR][0].rg||"";
+  $("#beq").innerHTML=`<figure>${portrait(bR)}<figcaption>① <b lang="ru">-${esc(bR)}-</b><br>${esc(rgl)}</figcaption></figure><span class="op">＋</span>`
+    +`<figure>${compose(bS,null)}<figcaption>② <b lang="ru">${bS==="0"?"なし":esc(bS.split(".")[0])+"-"}</b><br>${esc(sLab(bS))}</figcaption></figure><span class="op">＋</span>`
+    +`<figure>${compose("asp",null,A)}<figcaption>③ <b class="ab ${A==="完"?"pf":"ipf"}">${A}</b><br>${esc(md?MDS[bC].t:SC[bC].t)}</figcaption></figure><span class="op eq2">＝</span>`
+    +`<figure class="res">${compose(bS,bR,A)}<figcaption><b lang="ru" style="font-size:20px">${esc(word||v.w)}</b><br><span lang="ru">${esc(FRAME[bS]||FRAME[bS.split(".")[0]]||"")}</span><br>${esc(v.j)}</figcaption></figure>`;
+  $("#b4").innerHTML=word?`<div class="form" lang="ru">${esc(fm[fk]||word)}</div><p style="margin:4px 0 0;color:var(--mute)">${esc(FL[fk])}　不定形 <span lang="ru">${esc(word)}</span>　<b class="ab ${asp==="完"?"pf":"ipf"}">${asp}</b></p><div class="why">${esc(why)}</div>${fm.pa?`<p style="margin:10px 0 0;font-size:15px">ほかの形：<span lang="ru">${esc(fm.pa)}</span>（過去）／<span lang="ru">${esc(fm.pr||"")}</span>（${asp==="完"?"未来":"現在"}）／<span lang="ru">${esc(fm.im||"")}・${esc(fm.ip||"")}</span>（命令）</p>`:""}${v.er?`<div class="why"><span lang="ru">${esc(v.er)}</span><br><span style="color:var(--mute)">${esc(v.ej||"")}</span></div>`:""}`
+    :`<div class="why">${esc(why)}<br>この見方には <b class="ab ${asp==="完"?"pf":"ipf"}">${asp}</b> の形が必要ですが、<span lang="ru">${esc(v.w)}</span> のペアがカードにまだありません。</div>`;
+}
+$("#b1").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bR=b.dataset.r;bS=null;bC=null;drawB();});
+$("#b2").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bS=b.dataset.s;bC=null;drawB();});
+$("#b3").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bC=+b.dataset.c;drawB();});
+// 似た意味を比べる
+let gSel=0,gA="";
+const VI=Object.fromEntries(V.map(v=>[v.w,v]));
+const GOF={};GR.forEach((g,i)=>g.w.forEach(w=>(GOF[w]??=[]).push(i)));
+function drawG(){
+  const f=norm($("#gq").value.trim());
+  const idx=GR.map((g,i)=>i).filter(i=>!f||norm(GR[i].l).includes(f)||GR[i].w.some(w=>norm(w).includes(f)||norm(VI[w].j).includes(f)));
+  if(!idx.includes(gSel)&&idx.length) gSel=idx[0];
+  $("#glist").innerHTML=idx.map(i=>`<button data-g="${i}" aria-pressed="${i===gSel}">${esc(GR[i].l.replace("形が似ている：","形が似ている "))}（${GR[i].w.length}）</button>`).join("")||`<span style="color:var(--mute)">見つかりません</span>`;
+  const g=GR[gSel]; if(!g){$("#gview").innerHTML="";return;}
+  const rows=g.w.map(w=>{const v=VI[w],sk=senseOf(v);return `<tr><td lang="ru"><div class="tv">${compose(sk,v.gk,v.a)}<div>${rl(v)}${v.q?`<br><small>${esc(v.q)}</small>`:""}</div></div></td><td>${esc(v.rkg||v.rg||"—")}</td><td>${v.pf[0]==="0"?"なし":`<span lang="ru">${esc(v.pf[0])}-</span> ${esc(sLab(sk))}`}</td><td lang="ru">${esc((FRAME[sk]||FRAME[sk.split(".")[0]]||"—").replace("—","—"))}</td><td>${esc(v.gt||v.c||"")}</td></tr>`;}).join("");
+  $("#gview").innerHTML=`<h2 style="margin:6px 0 0">${esc(g.l)}</h2>${g.x?`<div class="gx">${esc(g.x)}</div>`:""}<div class="scroll"><table class="ct stack"><thead><tr><th>動詞</th><th>動き方（語根）</th><th>道筋（接頭辞）</th><th>前置詞・格</th><th>決め手</th></tr></thead><tbody>${rows}</tbody></table></div><div class="cmpgrid">${g.w.map(w=>{const v=VI[w];
+    let word=v.w,a=v.a;if(gA&&v.a!==gA&&v.qa===gA){word=v.q;a=v.qa;}
+    const sk=senseOf(v),fr=FRAME[sk]||FRAME[sk.split(".")[0]]||"";
+    return `<div class="cv">${compose(sk,v.gk,a)}<div class="w" lang="ru">${rl(v,word)} <b class="ab ${a==="完"?"pf":"ipf"}">${esc(a||"?")}</b></div><div>${esc(v.j)}</div>${v.gt?`<div class="tag">${esc(v.gt)}</div>`:v.c?`<div class="tag">${esc(v.c)}</div>`:""}${decoHTML(v)}${fr&&fr!=="—"?`<div class="frame" lang="ru">${esc(fr)}</div>`:""}${v.er?`<div class="ex" style="font-size:14px"><span lang="ru">${esc(v.er)}</span><br><span style="color:var(--mute)">${esc(v.ej||"")}</span></div>`:""}</div>`;}).join("")}</div>`;
+}
+$("#gq").addEventListener("input",drawG);
+$("#glist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gSel=+b.dataset.g;drawG();});
+$("#ga").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gA=b.dataset.a;document.querySelectorAll("#ga button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawG();});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-grp]");if(!b)return;gSel=+b.dataset.grp;$("#gq").value="";drawG();show("cmp");$("#cmp").scrollIntoView({behavior:"smooth"});});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-root]");if(!b)return;selR=b.dataset.root;drawR();show("root");$("#q").value="";drawS();$("#rhead").scrollIntoView({behavior:"smooth"});});
+// 検索
+const TR={shch:"щ",sch:"щ",yo:"ё",zh:"ж",kh:"х",ts:"ц",ch:"ч",sh:"ш",ya:"я",yu:"ю",ja:"я",ju:"ю",a:"а",b:"б",v:"в",g:"г",d:"д",e:"е",z:"з",i:"и",j:"й",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",r:"р",s:"с",t:"т",u:"у",f:"ф",h:"х",c:"ц",y:"ы",w:"в",x:"кс","'":"ь"};
+const translit=t=>{let o="",i=0;while(i<t.length){let hit=false;for(const L of [4,3,2,1]){const k=t.substr(i,L);if(TR[k]){o+=TR[k];i+=L;hit=true;break;}}if(!hit){o+=t[i];i++;}}return o;};
+const QW="qwertyuiop[]asdfghjkl;'zxcvbnm,.`",JC="йцукенгшщзхъфывапролджэячсмитьбюё";
+const layout=t=>[...t].map(c=>{const k=QW.indexOf(c);return k<0?c:JC[k];}).join("");
+const norm=t=>t.toLowerCase().replace(/ё/g,"е");
+V.forEach(v=>{v._h=norm([v.w,v.q,v.p,v.j,v.c,...(v.d||[]).flatMap(d=>[d.w,d.j]),...(v.f||[]).map(d=>d.w),...Object.values(v.fm||{}).flatMap(f=>Object.values(f))].filter(Boolean).join(" | "));});
+V.forEach(v=>{v._t=new Set(v._h.split(/[\s|、，,（）()／]+/));});
+function search(raw){
+  const t=norm(raw.trim()); if(!t) return [];
+  const vs=/[a-z]/.test(t)?[t,norm(translit(t)),norm(layout(t))]:[t];
+  const sc=v=>{let b=0;for(const x of vs){if(norm(v.w)===x||norm(v.q||"")===x)b=Math.max(b,3);else if(norm(v.w).startsWith(x)||norm(v.q||"").startsWith(x))b=Math.max(b,2);else if(v._t.has(x))b=Math.max(b,2.5);else if(v._h.includes(x))b=Math.max(b,1);}return b;};
+  return V.map(v=>[sc(v),v]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1].w.length-b[1].w.length).map(x=>x[1]);
+}
+function drawS(){
+  const raw=$("#q").value, R_=search(raw);
+  $("#qx").hidden=!raw; $("#sres").hidden=!raw.trim();
+  if(!raw.trim()) return;
+  $("#sres").innerHTML=`<p style="margin:0;color:var(--mute)">${R_.length}件${R_.length>30?"（上位30件を表示）":""}</p><div class="vlist">${R_.slice(0,30).map(v=>(v.rk&&byR[v.rk]?vHTML(v).replace('<div class="v">',`<div class="v"><button class="openb" data-open="${esc(v.w)}">場面から言うで開く →</button>`):vHTML(v))).join("")}</div>`;
+}
+let st_;$("#q").addEventListener("input",()=>{clearTimeout(st_);st_=setTimeout(drawS,160);});
+$("#qx").addEventListener("click",()=>{$("#q").value="";drawS();$("#q").focus();});
+$("#sres").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;const v=V.find(x=>x.w===b.dataset.open);if(!v)return;
+  if(!v.rk||!byR[v.rk]){b.textContent="この動詞は語根の分類がないため開けません";return;}
+  bR=v.rk;bS=senseOf(v);bC=null;
+  const L=byR[bR].filter(x=>senseOf(x)===bS);const k=L.indexOf(v);if(k>0){byR[bR].splice(byR[bR].indexOf(v),1);byR[bR].unshift(v);}
+  drawB();show("build");$("#q").value="";drawS();$("#beq").scrollIntoView({behavior:"smooth"});});
+// タブ
+const show=t=>{document.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["pfx","root","build","cmp","quiz"].forEach(id=>$("#"+id).hidden=id!==t);if(t==="quiz"&&!q)newQ();};
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b){show(b.dataset.t);try{history.replaceState(null,"","#"+b.dataset.t);}catch(_){}}});
+$("#legend").innerHTML=`<figure>${compose("при","ход","完")}<figcaption><b class="ab pf">完</b> <span lang="ru">прийти</span>：到達して止まり、輪が広がる＝1回の完結</figcaption></figure><figure>${compose("при","ход","不完")}<figcaption><b class="ab ipf">不完</b> <span lang="ru">приходить</span>：止まらず流れ続け、道筋が点線で残る＝過程・くり返し</figcaption></figure>`;
+drawP();drawR();drawB();drawG();
+const h=location.hash.slice(1);if(["pfx","root","build","cmp","quiz"].includes(h))show(h);
+}
+</script>
+<script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(_){}</script>
+</body>
+</html>
