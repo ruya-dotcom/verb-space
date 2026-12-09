@@ -135,7 +135,8 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 </section>
 
 <style>
-.rchip{display:inline-flex;align-items:center;gap:4px}.rchip svg{width:24px;height:24px}
+.rchip{display:inline-flex;align-items:center;gap:4px}
+#rbtn{flex-wrap:wrap;max-height:260px;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card);scroll-snap-type:none}.rchip svg{width:24px;height:24px}
 .rhead{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:center;margin:6px 0 16px;padding:16px;border-radius:18px;background:var(--lmf)}
 .rhead svg{width:100%;height:auto;background:var(--bg);border-radius:14px}
 .bstage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start;margin:14px 0}
@@ -590,7 +591,7 @@ $("#pdet").addEventListener("click",e=>{const s_=e.target.closest("#ps button");
 $("#plist").addEventListener("click",e=>{if(e.target.closest("#more")){lim+=36;drawP();}});
 // 語根タブ
 const byR={};V.forEach(v=>{if(v.rk)(byR[v.rk]??=[]).push(v);});
-const RK=Object.keys(byR).filter(r=>byR[r].length>=3).sort((a,b)=>byR[b].length-byR[a].length);
+const RK=Object.keys(byR).filter(r=>byR[r].length>=3).sort((a,b)=>a.localeCompare(b,"ru"));
 let selR=RK[0];
 function drawR(){
   const rf=norm(($("#rq")||{}).value||"").trim();
