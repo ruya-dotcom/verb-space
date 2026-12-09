@@ -52,16 +52,17 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 </style>
 <header>
   <h1>動詞の空間イメージ</h1>
-  <p>ロシア語の動詞は「接頭辞＝どこへ動くか」と「語根＝どう動くか」の組み合わせです。灰色の形が接頭辞の基準になる物と道筋、橙の姿が語根の核イメージ（歩く・運ぶ・置く・握る…）。よく使う動詞約1,990語を、派生した名詞、分詞・副動詞、例文、似た意味の動詞との違いと一緒に見られます。</p>
+  <p>ロシア語の動詞は「接頭辞＝どこへ動くか」と「語根＝どう動くか」の組み合わせです。灰色の形が接頭辞の基準になる物と道筋、色のついた姿が語根の核イメージ（歩く・運ぶ・置く・握る…）。よく使う動詞約1,990語を、派生した名詞、分詞・副動詞、例文、似た意味の動詞との違いと一緒に見られます。</p>
   <p class="note-mini">※ 個人的な勉強用に作ったものなので、間違いがあるかもしれません。大目に見てください。</p>
   <details class="howto"><summary>使い方</summary>
     <ul>
       <li><b>接頭辞で見る</b>：в-, вы-, при-, за- など21の接頭辞の像。за- や с- のように像がいくつもある接頭辞は、動詞ごとに合う像を当てています。</li>
       <li><b>語根で見る</b>：同じ語根（-ход-, -став-, -лож- …）に接頭辞を付け替えると、動きの向きだけが変わる様子を並べます。</li>
-      <li><b>場面から言う</b>：話すときの順に、①何がどう動くか → ②どこへ（接頭辞と前置詞・格） → ③出来事をどう見るか（完了体・不完了体） → ④文の形、を選んで動詞を組み立てます。</li>
+      <li><b>場面から言う</b>：「どう動くか（語根）」×「どこへ（接頭辞）」の早見表。交わるマスに完了体と不完了体のペアが並びます。下には完了体・不完了体の使い分けの早見表。</li>
       <li><b>似た意味を比べる</b>：日本語にすると同じになる動詞の違いを、解説・比較表・図で見比べます。</li>
       <li><b>図から当てる</b>：接頭辞の道筋、語根、アスペクトを当てる練習。</li>
       <li>動詞名の下線をタップすると、その語根の一覧に移ります。検索はキリル文字のほか、ローマ字（prijti）や英字配列のまま（ghbqnb）でも探せます。</li>
+      <li>語根アイコンの色：<span style="color:#e03131">■</span>火・熱　<span style="color:#3bc9db">■</span>冷たさ　<span style="color:#228be6">■</span>水・液体　<span style="color:#f59f00">■</span>光　<span style="color:#37b24d">■</span>生命・育つ　<span style="color:#7950f2">■</span>声・音・ことば　<span style="color:#4263eb">■</span>知る・考える・見る・眠る　<span style="color:#e64980">■</span>気持ち　<span style="color:#12b886">■</span>お金・価値　<span style="color:#a9714b">■</span>土・建てる・壊す　<span style="color:#868e96">■</span>煙・消える　<span style="color:#e8590c">■</span>動き・手の動作など</li>
       <li><b>完</b>（完了体）は点が到達して止まり輪が広がる＝1回の完結、<b>不完</b>（不完了体）は止まらず流れ続ける＝過程・くり返し、と動きで描き分けています。</li>
     </ul>
     <div class="legend" id="legend"></div>
@@ -197,13 +198,33 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 @media(max-width:700px){.rhead,.bstage{grid-template-columns:1fr}}
 </style>
 <section id="build" role="tabpanel" hidden>
-  <p style="color:var(--mute);margin:0 0 6px">話すときの順番で選んでいきます。①何がどう動くか → ②どこへ → ③出来事をどう見るか → ④文の形。</p>
-  <div class="eqs" id="beq"></div>
-  <div class="step"><h3><span>1</span>何が、どう動く？（語根）</h3><div id="b1"></div></div>
-  <div class="step"><h3><span>2</span>基準の物に対して、どこへ？（接頭辞と前置詞）</h3><div id="b2"></div></div>
-  <div class="step"><h3><span>3</span>その出来事を、どう見る？（アスペクト）</h3><div id="b3"></div></div>
-  <div class="step"><h3><span>4</span>文の形にする</h3><div id="b4"></div></div>
+  <p style="color:var(--mute);margin:0 0 10px">言いたい場面の「どう動く（語根）」と「どこへ（接頭辞）」が交わるマスを見るだけ。<b class="ab pf">完</b> 太字＝完了体、<b class="ab ipf">不完</b> 細字＝不完了体。単語を押すと活用・例文が見られます。</p>
+  <div class="bqbar" id="bgrp"></div>
+  <div class="bqwrap" id="bmat"></div>
+  <h3 style="margin:22px 0 8px;font-size:18px">完了体？ 不完了体？ の早見表</h3>
+  <div class="bqwrap" id="basp"></div>
 </section>
+<style>
+.bqbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.bqbar button,.bqbar select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
+.bqbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bqwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.bq{border-collapse:separate;border-spacing:0;font-size:15px;min-width:100%}
+.bq th,.bq td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.bq tr>*:last-child{border-right:0}.bq tr:last-child>*{border-bottom:0}
+.bq tr:first-child th{position:sticky;top:0;background:var(--card);z-index:1}
+.bq .bq-c{position:sticky;left:0;background:var(--card);z-index:2;min-width:170px;max-width:200px;font-weight:400}
+.bq tr:first-child .bq-c{z-index:3;color:var(--mute);font-size:12px;vertical-align:bottom}
+.bq-r{display:grid;justify-items:center;text-align:center;min-width:96px}.bq-r svg{width:64px;height:auto}.bq-r small{color:var(--mute);font-size:11px;font-weight:400}
+.bq-p{display:flex;gap:6px;align-items:center}.bq-p svg{width:58px;flex:none;background:var(--lmf);border-radius:6px}.bq-p small{display:block;color:var(--mute);font-size:11px}
+.bq-v{display:grid;line-height:1.25;padding:2px 0}.bq-v+.bq-v{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+.bq-v small{color:var(--mute);font-size:11px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:130px}
+.bq .bq-pf{font-weight:700;font-size:16px;justify-self:start}.bq .bq-ipf{font-weight:400;font-size:14px;justify-self:start;color:var(--mute);text-decoration-thickness:1px}
+.bq-n{color:var(--line)}
+@media (max-width:560px){.bq .bq-c{min-width:96px;max-width:110px;padding:6px}.bq-p svg,.bq-p small{display:none}.bq-p b{display:block}.bq{font-size:14px}.bq-r{min-width:88px}.bq-v small{max-width:100px}}
+.bq2{border-collapse:collapse;width:100%;font-size:15px}.bq2 th,.bq2 td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.bq2 th{background:var(--card);color:var(--mute);font-size:13px}.bq2 tr:last-child td{border-bottom:0}.bq2 td small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.bq2 td:nth-child(2){white-space:nowrap}
+</style>
 <style>
 .cmpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
 .cv{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:5px;align-content:start}
@@ -549,11 +570,28 @@ const ALIAS={"плот":"стро","хваст":"глас","кус":"пи","ко
 const rg=rk=>R[rk]||R[ALIAS[rk]]||"";
 const KW=[[/怒|いら|腹が立/,"гнев"],[/恐|怖|おび|びくっ/,"страх"],[/置|入れ|載せ/,"лож"],[/言|話|呼|叫|歌|語|頼|尋|答|告|伝|約束|祈|唱|挨拶|謝/,"глас"],[/考|思|想|悟|理解|判断|決め/,"дум"],[/覚え|思い出|忘/,"помн"],[/知|分か|学|習|教/,"зна"],[/見|眺|観|気づ|覗|探/,"смотр"],[/聞|聴/,"слыш"],[/書|記|描|署名/,"пис"],[/読|数え|計算/,"чит"],[/笑|ほほえ/,"смех"],[/泣|悲|嘆/,"плач"],[/愛|好|恋|喜|怒|恐|怖|驚|恥|嫌|憎|心配|楽しむ|感じ|悩|苦し/,"чув"],[/食|飲|噛|味/,"пи"],[/料理|煮|焼|炒|茹|揚|蒸|沸/,"пот"],[/洗|掃除|拭|磨|濯/,"мыть"],[/眠|寝|休/,"сон"],[/燃|火|光|輝|照/,"огонь"],[/震|揺|ふる|まばた|うなず|身震|びくっ/,"дрож"],[/開け|開く|開/,"откр"],[/閉|鍵/,"ключ"],[/作|建|組|造|生産/,"стро"],[/切|割|刻|削/,"рез"],[/打|叩|殴|蹴|撃/,"би"],[/投|撃つ|射/,"кин"],[/つかむ|握|持/,"держ"],[/取|拾|受け取/,"бр"],[/与|渡|贈|払|売/,"да"],[/買|稼|得/,"цен"],[/引|引っ張|導/,"влек"],[/押/,"влек"],[/回|曲が|ねじ|巻/,"врат"],[/落|倒|転/,"пад"],[/生|育|咲|伸び/,"жив"],[/死|亡/,"пад"],[/変|替/,"мен"],[/始/,"чин"],[/終|やめ|止め|止ま/,"кон"],[/働|仕事|勤/,"работ"],[/待/,"жд"],[/守|保/,"щит"],[/戦|争|闘/,"раз"],[/遊|演/,"игр"],[/注|こぼ|濡/,"ли"],[/走|急/,"бег"],[/飛/,"лет"],[/泳|浮/,"плы"],[/這/,"полз"],[/登|昇/,"лез"],[/歩|行|来|通/,"ход"],[/運|届/,"нес"],[/置|入れ/,"лож"],[/座/,"сад"],[/掛|吊/,"вес"],[/立/,"став"],[/鳴|響|音/,"звон"],[/呼吸|息/,"дых"],[/信/,"вер"],[/測|量/,"шир"],[/凍|冷え|冷や/,"мороз"],[/夜|泊ま/,"ночь"],[/住|暮ら|生息/,"дом"],[/掘|埋め|植え/,"земля"],[/毒|中毒/,"яд"],[/葬/,"холм"],[/比べ|比較|裁|判定|評価/,"весы"],[/集ま|交流|協力|参加|仲良|結婚/,"люди"],[/触|撫で|手で|手伝|助け|世話/,"рука"],[/遅|時間|期限|間に合/,"часы"],[/狙|目指|集中/,"цель"],[/調べ|調査|分析|確かめ|確認/,"лупа"],[/嘘|だま|偽|ふり/,"маска"],[/治め|支配|指揮|率い|命じ|管理|統/,"корона"],[/強|鍛|勝|打ち勝|耐え|我慢/,"сила"],[/贈|寄付|ごちそう|おごる/,"дар"],[/旅|道を/,"путь"],[/部分|一部/,"часть"],[/支え|頼る|基づ|依存/,"опора"],[/印刷|登録|記録|署名|押す/,"печать"],[/緊張|張る|張り/,"пружина"],[/望|願|夢|憧|欲し|したい/,"звезда"],[/疑|問|迷|推測|当て|謎/,"вопрос"],[/合う|似合|適|ふさわ/,"пазл"],[/妨|防|禁|制限|拒|邪魔/,"стена"],[/治|癒|健康|病|薬/,"здоровье"],[/増|減|大き|小さ|縮|拡|伸ば/,"размер"],[/罰|責め|批判|非難|叱/,"молот"],[/会う|出会|迎え|対/,"встреча"],[/にやり|笑/,"смех"],[/目を|眉|顔/,"смотр"],[/つまず|沈め|溺れ|下げ|下が/,"пад"],[/慰め|許|気を悪く|うらや|満足|うんざり/,"чув"],[/祝う|表彰|歓迎|あいさつ/,"дар"],[/きしむ|さらさら|ささや|韻|鳴/,"звон"],[/着る|しまう|しまい|隠/,"кры"],[/留め|編む|縫/,"вяз"],[/飾|染め|装飾|きらめ|輝/,"ясн"],[/降る|塩|こす|しみ込|溶け|溶か/,"ли"],[/温め|焦げ|焚/,"огонь"],[/冷ま/,"мороз"],[/匂|唾/,"дых"],[/破る|ちぎ|壊|だめに|損な|傷め|蝕/,"лом"],[/混ぜ|更新/,"мен"],[/加え/,"полн"],[/なで|かく|アイロン|こす|すりおろ|研ぐ|振る|救う/,"рука"],[/突っ込/,"кин"],[/たたむ|まとめ|形づく|設計|編集|調整|調弦|準備|手続き/,"стро"],[/計画|予定|規定/,"пис"],[/征服/,"корона"],[/体現|擬人|象徴|示す|発揮|現れ|表に|起こる/,"яв"],[/値段|価値|借金/,"цен"],[/種|刈る|脱穀|挽く/,"земля"],[/上が/,"выс"],[/近づ/,"стиг"],[/広が|延長/,"шир"],[/動く|進む/,"кат"],[/消え|空に|廃止|清算|清め/,"пуст"],[/中断|さえぎ|抵抗|否定|ブロック/,"стена"],[/乗り越/,"лез"],[/盗/,"бр"],[/続く/,"путь"],[/スタート/,"чин"],[/踊/,"игр"],[/必要/,"влек"],[/勧め|任せ|反応|コメント|論評/,"глас"],[/判決/,"молот"],[/決心|決ま|実現/,"дел"],[/間違/,"вопрос"],[/危険/,"молния"],[/嫉妬/,"чув"],[/けんか/,"раз"],[/わめ|抗議/,"глас"],[/資金|節約|補償|賃貸/,"цен"],[/修理|設備|機能/,"стро"],[/写真/,"смотр"],[/ブレーキ|とどま/,"стена"],[/避難/,"бег"],[/無視/,"пуст"],[/混同|まね/,"мен"],[/しみ出/,"ли"],[/吐き気/,"дых"],[/合わせ/,"пазл"],[/方向/,"прав"],[/突き出/,"став"],[/やわらげ/,"перо"],[/単純/,"размер"],[/刺激/,"молния"],[/専門/,"цель"],[/特徴/,"знач"],[/デビュー/,"чин"],[/背中/,"пад"]];
 const iconFor=v=>{for(const [re,k] of KW) if(re.test(v.j||"")) return k; return "act";};
-const glyph=rk=>rg(rk)||`<circle r="7" ${T}/>`;
+// 語根アイコンの色：イメージに合わせて使い分ける（既定は橙＝動き・手の動作）
+const RCOL={
+ fire:["#e03131","#a51111","гор жг жиг пал пек жар пыл пых кал шпар топ2 гре тепл лихорад потн кип вар копт тле","燃|焼|熱|焦|温め|沸|煮"],
+ cold:["#3bc9db","#0c8599","студ холод хлад мерз зяб зноб сты","冷|凍|寒"],
+ water:["#228be6","#0b5394","ли тек плы мы тон топ кун цед черп хлын волн сок пи куп2 морос та плав плев","注ぐ|流れ|泳|洗|沈|浸|波|汁|飲|溶"],
+ light:["#f59f00","#b35c00","свет сия блеск сверк мерц ясн","光|輝|きらめ|明る|ちらつ"],
+ life:["#37b24d","#1e7a30","раст цвет се жн жив род корм пит здрав леч","育|咲|生き|生まれ|まく|刈|養|健|治す"],
+ speech:["#7950f2","#5030b5","говор каз рек реч слов глас голос зва пе крич ор шеп бормот болт ворч ответ обещ вет ещ бесед руг кля вел прос прош треб мол рифм шут хваст ссор спор звон звук гром стук скрип шурш журч тик хлоп слыш молч","話|言|声|呼|歌|叫|ささや|つぶや|告げ|頼|誓|罵|鳴|音|聞|黙"],
+ mind:["#4263eb","#2b3fa8","зна ум мысл дум мн помн уч чит счит числ гад вер суд реш план мечт ведать интерес анализ критик проб пыт иск рет обрет лич вид гляд смотр зр блюд сн сп буд","知|思|考|記憶|学|数|信じ|判断|決め|計画|夢|試|見る|見守|眠|目覚"],
+ heart:["#e64980","#a61e4d","люб жал рад серд зл бол страд мук тоск скорб груст плак рыд сме лыб хмыл весел бо пуг трев горд рев ревн скук тошн нрав чувств жел хот жажд бид тех чар див жертв мст скорб","愛|哀|喜|怒|痛|苦|憂|悲|泣|笑|恐|怖|不安|誇|嫉妬|退屈|感じ|望|欲|恨|慰|驚"],
+ money:["#12b886","#087f5b","плат куп торг цен дорог трат эконом финанс инвест аренд штраф компенс дар","買|支払|商|値|費|財|贈"],
+ earth:["#a9714b","#6b4226","земл коп стро зд руш лом вал твёрд груз снов","地|掘|組み立|崩|折る|倒す|固|荷|土台"],
+ smoke:["#868e96","#495057","кур дым гас туш чез","煙|消え|消す"]
+};
+const RCK={};Object.entries(RCOL).forEach(([k,[,,l]])=>l.split(" ").forEach(r=>{if(r&&!RCK[r])RCK[r]=k;}));
+const rcol=rk=>{if(!rk)return null;let k=RCK[rk]||RCK[ALIAS[rk]];if(!k){let v;try{v=(byR[rk]||[])[0];}catch(_){}const g=v?(v.rkg||v.rg||""):"";k=Object.keys(RCOL).find(c=>RCOL[c][3]&&g&&new RegExp(RCOL[c][3]).test(g));}return k?RCOL[k]:null;};
+const tint=(rk,s)=>{const c=rcol(rk);return c?`<g style="--tr:${c[0]};--trd:${c[1]}">${s}</g>`:s;};
+const glyph=rk=>tint(rk,rg(rk)||`<circle r="7" ${T}/>`);
 function endOf(path){const n=path.match(/-?[\d.]+/g).map(Number);return [n[n.length-2],n[n.length-1]];}
 function compose(p,rk,asp){
   const x=PX[p]; if(!x) return `<svg viewBox="0 0 200 120"></svg>`;
-  const g=x.g||glyph(rk), ipf=asp==="不完", pf=asp==="完", dur=x.dur||(ipf?"3.4s":D);
+  const g=x.g?tint(rk,x.g):glyph(rk), ipf=asp==="不完", pf=asp==="完", dur=x.dur||(ipf?"3.4s":D);
   const kt=d=>(x.loop||x.trip||ipf)?"":`keyPoints="0;0;1;1" keyTimes="0;${d||0};.65;1" calcMode="linear"`;
   const fdx=x.fade?`<animate attributeName="opacity" dur="${dur}" repeatCount="indefinite" values="${x.fade[0]}" keyTimes="${x.fade[1]}"/>`:"";
   const trail=path=>ipf?`<path d="${path}" fill="none" stroke="var(--tr)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".6"/>`:"";
@@ -838,36 +876,26 @@ const SC=[
 PX["asp"]={lm:ground,path:"M30,90 L170,90"};
 const MDS=[{t:"一方向に向かっている",d:"いま〜へ向かっている（定向）",k:"w"},{t:"往復・習慣・あちこち",d:"行ってきた・通っている・歩き回る（不定向）",k:"q"}];
 const FL={pa:"過去・男性",pr:"現在／未来・3人称単数",ip:"命令（вы）"};
-let bR="ход",bS=null,bC=null;
+let bG=0,bX="";
 function drawB(){
-  $("#b1").innerHTML=RG.map(([g,rs])=>`<div class="grp">${g}</div><div class="opts">${rs.filter(r=>byR[r]).map(r=>`<button data-r="${r}" aria-pressed="${r===bR}">${portrait(r)}<b lang="ru">-${r}-</b><small>${esc(byR[r][0].rkg||byR[r][0].rg||"")}</small></button>`).join("")}</div>`).join("")
-    +`<details style="margin-top:8px"><summary style="cursor:pointer">ほかの語根</summary><div class="opts" style="margin-top:8px">${RK.filter(r=>!RG.some(g=>g[1].includes(r))).map(r=>`<button data-r="${esc(r)}" aria-pressed="${r===bR}">${portrait(r)}<b lang="ru">-${esc(r)}-</b><small>${esc(byR[r][0].rkg||byR[r][0].rg||"")}</small></button>`).join("")}</div></details>`;
-  const L=byR[bR]||[], SS=[...new Set(L.map(senseOf))].sort((a,b)=>(PI[a.split(".")[0]]??99)-(PI[b.split(".")[0]]??99));
-  if(!bS||!SS.includes(bS)) bS=SS[0];
-  $("#b2").innerHTML=`<div class="opts">${SS.map(k=>`<button data-s="${esc(k)}" aria-pressed="${k===bS}">${compose(k,bR)}<b><span lang="ru">${k==="0"?"なし":esc(k.split(".")[0])+"-"}</span> ${esc(sLab(k))}</b><small lang="ru">${esc(FRAME[k]||FRAME[k.split(".")[0]]||"＋対格")}</small></button>`).join("")}</div>`;
-  const C=L.filter(v=>senseOf(v)===bS), v=C[0];
-  const md=v&&v.md;
-  const opts=md?MDS:SC;
-  if(bC===null||bC>=opts.length) bC=0;
-  $("#b3").innerHTML=(C.length>1?`<p class="grp">この組み合わせの動詞：${C.map(x=>`<span lang="ru">${esc(x.w)}</span>`).join("、")}（先頭を使います）</p>`:"")
-    +`<div class="opts">${opts.map((o,i)=>`<button data-c="${i}" aria-pressed="${i===bC}">${md?"":`<b class="ab ${o.a==="完"?"pf":"ipf"}">${o.a}</b>`}<b>${esc(o.t)}</b><small>${esc(o.d)}</small></button>`).join("")}</div>`;
-  if(!v){$("#b4").innerHTML="";$("#beq").innerHTML="";return;}
-  // 選んだ見方からアスペクトと形を決める
-  let word,asp,fk,why;
-  if(md){const o=MDS[bC]; word=o.k==="q"&&v.q?v.q:v.w; asp="不完"; fk="pa"; why=o.k==="q"?"往復・習慣・あちこち → 不定向動詞（ходить型）。":"一方向にいま向かっている → 定向動詞（идти型）。接頭辞が付くと、この区別は消えてアスペクトの区別になる（прийти／приходить）。";}
-  else{const o=SC[bC]; asp=o.a; fk=o.f; why=o.why; word=v.a===asp?v.w:(v.qa===asp?v.q:null);}
-  const fm=word&&v.fm&&v.fm[word]||{};
-  const A=md?"不完":asp, rgl=byR[bR][0].rkg||byR[bR][0].rg||"";
-  $("#beq").innerHTML=`<figure>${portrait(bR)}<figcaption>① <b lang="ru">-${esc(bR)}-</b><br>${esc(rgl)}</figcaption></figure><span class="op">＋</span>`
-    +`<figure>${compose(bS,null)}<figcaption>② <b lang="ru">${bS==="0"?"なし":esc(bS.split(".")[0])+"-"}</b><br>${esc(sLab(bS))}</figcaption></figure><span class="op">＋</span>`
-    +`<figure>${compose("asp",null,A)}<figcaption>③ <b class="ab ${A==="完"?"pf":"ipf"}">${A}</b><br>${esc(md?MDS[bC].t:SC[bC].t)}</figcaption></figure><span class="op eq2">＝</span>`
-    +`<figure class="res">${compose(bS,bR,A)}<figcaption><b lang="ru" style="font-size:20px">${esc(word||v.w)}</b><br><span lang="ru">${esc(FRAME[bS]||FRAME[bS.split(".")[0]]||"")}</span><br>${esc(v.j)}</figcaption></figure>`;
-  $("#b4").innerHTML=word?`<div class="form" lang="ru">${esc(fm[fk]||word)}</div><p style="margin:4px 0 0;color:var(--mute)">${esc(FL[fk])}　不定形 <span lang="ru">${esc(word)}</span>　<b class="ab ${asp==="完"?"pf":"ipf"}">${asp}</b></p><div class="why">${esc(why)}</div>${fm.pa?`<p style="margin:10px 0 0;font-size:15px">ほかの形：<span lang="ru">${esc(fm.pa)}</span>（過去）／<span lang="ru">${esc(fm.pr||"")}</span>（${asp==="完"?"未来":"現在"}）／<span lang="ru">${esc(fm.im||"")}・${esc(fm.ip||"")}</span>（命令）</p>`:""}${v.er?`<div class="why"><span lang="ru">${esc(v.er)}</span><br><span style="color:var(--mute)">${esc(v.ej||"")}</span></div>`:""}`
-    :`<div class="why">${esc(why)}<br>この見方には <b class="ab ${asp==="完"?"pf":"ipf"}">${asp}</b> の形が必要ですが、<span lang="ru">${esc(v.w)}</span> のペアがカードにまだありません。</div>`;
+  const groups=RG.map(([g,rs])=>[g,rs.filter(r=>byR[r])]);
+  const others=RK.filter(r=>!RG.some(g=>g[1].includes(r)));
+  $("#bgrp").innerHTML=groups.map(([g],i)=>`<button data-g="${i}" aria-pressed="${!bX&&i===bG}">${esc(g)}</button>`).join("")
+    +`<select id="bsel" aria-label="ほかの語根"><option value="">ほかの語根…</option>${others.map(r=>`<option value="${esc(r)}"${r===bX?" selected":""}>-${esc(r)}-　${esc(byR[r][0].rkg||byR[r][0].rg||"")}</option>`).join("")}</select>`;
+  const cols=bX?[bX]:groups[bG][1];
+  // 行＝接頭辞（基本の向き）。同じ接頭辞の別の意味は同じ行にまとめる
+  const cell=(r,p)=>{const L=(byR[r]||[]).filter(v=>v.pf[0]===p);const seen=new Set(),out=[];
+    L.sort((a,b)=>(senseOf(a)===p?0:1)-(senseOf(b)===p?0:1)).forEach(v=>{const MV=p==="0"&&!bX&&bG===0,pfw=MV?v.w:(v.a==="完"?v.w:v.q&&v.qa==="完"?v.q:null),ipw=MV?v.q:(v.a==="不完"?v.w:v.q&&v.qa==="不完"?v.q:null);const key=(pfw||"")+"/"+(ipw||"");if(seen.has(key)||seen.has(pfw)||seen.has(ipw))return;seen.add(key);pfw&&seen.add(pfw);ipw&&seen.add(ipw);out.push({v,pfw,ipw});});
+    return out.slice(0,2);};
+  const ps=P.map(p=>p[0]).filter(p=>cols.some(r=>cell(r,p).length));
+  const vb=(w,cls)=>{if(!w)return `<span class="bq-n">—</span>`;const v=VI[w];return v?`<button class="rlink ${cls}" data-verb="${esc(w)}" lang="ru">${esc(w)}</button>`:`<span class="${cls}" lang="ru">${esc(w)}</span>`;};
+  const head=`<tr><th class="bq-c">どこへ＼どう動く</th>${cols.map(r=>`<th><div class="bq-r">${portrait(r)}<b lang="ru">-${esc(r)}-</b><small>${esc(byR[r][0].rkg||byR[r][0].rg||"")}</small></div></th>`).join("")}</tr>`;
+  const rows=ps.map(p=>`<tr><th class="bq-c"><div class="bq-p">${p==="0"?"":compose(p,null)}<div><b lang="ru">${p==="0"?"なし":esc(p)+"-"}</b> ${p==="0"?"":esc(sLab(p))}<small lang="ru">${esc(p==="0"?(bG===0&&!bX?"上＝定向（一方向）／下＝不定向（往復・習慣）":""):(FRAME[p]||""))}</small></div></div></th>${cols.map(r=>{const c=cell(r,p);return `<td>${c.map(({v,pfw,ipw})=>`<div class="bq-v" title="${esc(v.j)}">${vb(pfw,"bq-pf")}${vb(ipw,"bq-ipf")}<small>${esc(v.j)}</small></div>`).join("")}</td>`;}).join("")}</tr>`).join("");
+  $("#bmat").innerHTML=`<table class="bq">${head}${rows}</table>`;
+  $("#basp").innerHTML=`<table class="bq2"><tr><th>言いたいこと</th><th>体</th><th>例</th></tr>${SC.map(o=>`<tr><td><b>${esc(o.t)}</b><small>${esc(o.why)}</small></td><td><b class="ab ${o.a==="完"?"pf":"ipf"}">${o.a}</b></td><td>${esc(o.d)}</td></tr>`).join("")}${MDS.map(o=>`<tr><td><b>${esc(o.t)}</b><small>接頭辞なしの移動動詞だけの区別</small></td><td><b class="ab ipf">不完</b></td><td>${esc(o.d)}</td></tr>`).join("")}</table>`;
 }
-$("#b1").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bR=b.dataset.r;bS=null;bC=null;drawB();});
-$("#b2").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bS=b.dataset.s;bC=null;drawB();});
-$("#b3").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bC=+b.dataset.c;drawB();});
+$("#bgrp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bG=+b.dataset.g;bX="";drawB();});
+$("#bgrp").addEventListener("change",e=>{if(e.target.id==="bsel"){bX=e.target.value;drawB();}});
 // 似た意味を比べる
 let gSel=0,gA="";
 const VI=Object.fromEntries(V.map(v=>[v.w,v]));
