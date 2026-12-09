@@ -142,6 +142,10 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 .dec button.pp,.dec button.rj{font:inherit;cursor:pointer;border:none}
 .dec button.rj{background:var(--card);color:var(--ink);border-radius:8px;padding:4px 8px;text-decoration:underline dotted;text-underline-offset:3px}
 .dec button.pp{text-decoration:none}
+.rfam{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
+.rfam h3{font-size:16px;margin:4px 0 6px}
+.rwords{list-style:none;padding:0;margin:0 0 8px;columns:2 260px;column-gap:24px}
+.rwords li{break-inside:avoid;padding:3px 0;font-size:15px}
 .rchip{display:inline-flex;align-items:center;gap:4px}
 #rbtn{flex-wrap:wrap;max-height:260px;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card);scroll-snap-type:none}.rchip svg{width:24px;height:24px}
 .rhead{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:center;margin:6px 0 16px;padding:16px;border-radius:18px;background:var(--lmf)}
@@ -654,7 +658,10 @@ function drawR(){
   $("#rbtn").innerHTML=(RK.includes(selR)?RK:[selR,...RK]).filter(r=>!rf||r.includes(rf)||norm(byR[r][0].rkg||byR[r][0].rg||"").includes(rf)||r===selR).map(r=>`<button data-r="${esc(r)}" aria-pressed="${r===selR}" class="rchip"><svg viewBox="-16 -16 32 32" aria-hidden="true">${glyph(r)}</svg><span lang="ru">-${esc(r)}-</span> ${esc(byR[r][0].rkg||byR[r][0].rg||"")}</button>`).join("");
   const L=byR[selR].slice().sort((a,b)=>(PI[a.pf[0]]??99)-(PI[b.pf[0]]??99));
   $("#rhead").innerHTML=`<div class="rhead">${portrait(selR)}<div><h2><span lang="ru">-${esc(selR)}-</span>＝${esc(L[0].rkg||L[0].rg||"")}</h2><p style="margin:6px 0 0;color:var(--mute)">これが語根の核イメージです。下では、同じ核イメージが接頭辞ごとに違う道筋をたどります（${L.length}語）。</p></div></div>`;
-  $("#rlist").innerHTML=L.slice(0,60).map(vHTML).join("");
+  const seen=new Set(),D=[];L.forEach(v=>(v.d||[]).forEach(d=>{if(!seen.has(d.w)){seen.add(d.w);D.push({...d,v});}}));
+  const DN=D.filter(d=>d.pos==="名詞"),DO=D.filter(d=>d.pos!=="名詞");
+  const dl=A=>`<ul class="rwords">${A.map(d=>`<li><span lang="ru"><b>${esc(d.w)}</b></span> ${d.pos!=="名詞"?`<small>${esc(d.pos)}</small> `:""}${esc(d.j||"")} <small>← <button class="rlink" data-verb="${esc(d.v.w)}">${esc(d.v.w)}</button></small></li>`).join("")}</ul>`;
+  $("#rlist").innerHTML=(D.length?`<div class="rfam"><h3>この語根の名詞（${DN.length}）</h3>${DN.length?dl(DN):`<p style="color:var(--mute)">なし</p>`}${DO.length?`<h3>形容詞・副詞（${DO.length}）</h3>${dl(DO)}`:""}</div>`:"")+L.slice(0,60).map(vHTML).join("");
 }
 $("#rq").addEventListener("input",()=>drawR());
 $("#rbtn").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;selR=b.dataset.r;drawR();});
