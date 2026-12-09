@@ -35,6 +35,7 @@ header p{color:var(--mute);margin:8px 0 0;max-width:62ch}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-top:14px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
 .tabs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note-mini{margin:8px 0 0;font-size:13px;color:var(--mute)}
 .howto{margin-top:12px;max-width:760px}.howto summary{cursor:pointer;font-weight:600;min-height:36px}.howto ul{margin:6px 0 0;padding-left:20px;color:var(--ink)}.howto li{margin:4px 0;font-size:15px}
 .foot{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 .rq{font:inherit;font-size:16px;width:100%;max-width:420px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:6px}
@@ -48,6 +49,7 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 <header>
   <h1>動詞の空間イメージ</h1>
   <p>ロシア語の動詞は「接頭辞＝どこへ動くか」と「語根＝どう動くか」の組み合わせです。灰色の形が接頭辞の基準になる物と道筋、橙の姿が語根の動き方（歩く・運ぶ・置く・握る…）。よく使う動詞約1,440語を、派生した名詞、分詞・副動詞、例文、似た意味の動詞との違いと一緒に見られます。</p>
+  <p class="note-mini">※ 個人的な勉強用に作ったものなので、間違いがあるかもしれません。大目に見てください。</p>
   <details class="howto"><summary>使い方</summary>
     <ul>
       <li><b>接頭辞で見る</b>：в-, вы-, при-, за- など21の接頭辞の像。за- や с- のように像がいくつもある接頭辞は、動詞ごとに合う像を当てています。</li>
@@ -219,7 +221,7 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 
 </main>
 <footer class="foot">
-  <p>語の分解、像の割り当て、例文、解説は学習用にまとめたもので、誤りが含まれる可能性があります。活用形・分詞は形態素解析辞書（pymorphy3／OpenCorpora、CC BY-SA）から、語の頻度は wordfreq（CC BY-SA 4.0）をもとに選んでいます。</p>
+  <p><b>おことわり：</b>これはロシア語を勉強中の一学習者が、自分の勉強用に作ったものです。語の分解や像の割り当て、例文、解説には間違いがたくさんあるかもしれません。どうか大目に見てください。気づいたことがあれば、こっそり教えてもらえるとうれしいです。</p><p>活用形・分詞は形態素解析辞書（pymorphy3／OpenCorpora、CC BY-SA）から、語の頻度は wordfreq（CC BY-SA 4.0）をもとに選んでいます。</p>
 </footer>
 <style>
 /* スマホ向け */
