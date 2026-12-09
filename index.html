@@ -32,11 +32,12 @@ button{font:inherit;color:inherit}
 <style>
 header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
 header p{color:var(--mute);margin:8px 0 0;max-width:62ch}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:14px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
 .tabs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .howto{margin-top:12px;max-width:760px}.howto summary{cursor:pointer;font-weight:600;min-height:36px}.howto ul{margin:6px 0 0;padding-left:20px;color:var(--ink)}.howto li{margin:4px 0;font-size:15px}
 .foot{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.rq{font:inherit;font-size:16px;width:100%;max-width:420px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:6px}
 .search{position:relative;margin-top:16px;max-width:620px}
 .search input{width:100%;font:inherit;font-size:16px;padding:11px 44px 11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .search button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--mute)}
@@ -57,8 +58,8 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
       <li>動詞名の下線をタップすると、その語根の一覧に移ります。検索はキリル文字のほか、ローマ字（prijti）や英字配列のまま（ghbqnb）でも探せます。</li>
       <li><b>完</b>（完了体）は点が到達して止まり輪が広がる＝1回の完結、<b>不完</b>（不完了体）は止まらず流れ続ける＝過程・くり返し、と動きで描き分けています。</li>
     </ul>
+    <div class="legend" id="legend"></div>
   </details>
-  <div class="legend" id="legend"></div>
   <div class="search"><input id="q" type="search" placeholder="検索：ロシア語・日本語・ローマ字（prijti）・英字配列（ghbqnb）" autocomplete="off" aria-label="動詞を検索"><button id="qx" aria-label="検索を消す" hidden>×</button></div>
   <div id="sres" hidden></div>
   <div class="tabs" role="tablist">
@@ -94,7 +95,7 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 </section>
 
 <style>
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.filters{display:flex;gap:6px;margin:6px 0 14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.filters button{flex:none;scroll-snap-align:start}
 .filters button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
@@ -125,6 +126,7 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 </style>
 <section id="root" role="tabpanel" hidden>
   <p style="color:var(--mute);margin:0 0 10px">同じ語根に接頭辞を付け替えると、動きの向きだけが変わります。語根を選んでください。</p>
+  <input id="rq" type="search" class="rq" placeholder="語根を絞り込む（例：ход、置く）" aria-label="語根を絞り込む">
   <div class="filters" id="rbtn"></div>
   <div id="rhead"></div>
   <div class="vlist" id="rlist"></div>
@@ -171,8 +173,8 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 .cv{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:5px;align-content:start}
 .cv>svg{width:100%;height:auto;background:var(--lmf);border-radius:10px}
 .cv .w{font-size:22px;font-weight:600}.cv .tag{font-size:15px;border-left:3px solid var(--tr);padding-left:8px}
-.glist{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity}
-.glist button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:14px;scroll-snap-align:start}
+.glist{display:flex;flex-wrap:wrap;gap:6px;padding:8px;max-height:240px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.glist button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;font-size:14px}
 .glist button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .cmpbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .cmpbar input{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0;flex:1 1 220px}
@@ -219,6 +221,30 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 <footer class="foot">
   <p>語の分解、像の割り当て、例文、解説は学習用にまとめたもので、誤りが含まれる可能性があります。活用形・分詞は形態素解析辞書（pymorphy3／OpenCorpora、CC BY-SA）から、語の頻度は wordfreq（CC BY-SA 4.0）をもとに選んでいます。</p>
 </footer>
+<style>
+/* スマホ向け */
+@media (max-width:600px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  header{padding-top:18px}
+  h1{font-size:28px}
+  header p{font-size:14px;line-height:1.6}
+  .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.06);overflow:visible}
+  .tabs button{flex:1 1 0;min-width:0;border:0;border-radius:12px;padding:7px 2px;min-height:52px;font-size:12px;line-height:1.25;white-space:normal}
+  .filters{flex-wrap:wrap;max-height:210px;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+  .filters button{min-height:38px}
+  .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0}
+  .opts>button{flex:none;padding:4px 5px 6px;font-size:12px}
+  .opts small{font-size:11px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tile{padding:6px 6px 8px}.tile b{font-size:17px}.tile small{font-size:12px}.tile i{font-size:11px}
+  .vlist{grid-template-columns:1fr}
+  .detail{padding:14px;gap:12px}.big{font-size:36px}
+  .eqs{top:0;padding:6px 0;gap:4px}.eqs figcaption{font-size:11px}.eqs .res figcaption{font-size:13px}
+  .senses{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .glist{max-height:200px}
+  .qopts button{min-height:56px}
+}
+</style>
 <script src="data.js"></script>
 <script>
 {
@@ -419,7 +445,7 @@ const R={
  "act":`<path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" ${T}/>`,
  "кон2":""
 };
-const ALIAS={"й":"ход","я":"ня","ня":"бр","стреч":"гон","бы":"круг","сут":"круг","общ":"един","готов":"вер","спе":"бег","хот":"зна","проб":"обрет","пыт":"обрет","реш":"дел","суд":"мен","вол":"пуст","крад":"бр","ес":"пи","почит":"верш","предел":"кон","гранич":"кон","простр":"шир","руш":"раз","лёгк":"воз","чез":"ник","ви":"кат","воев":"раз","треб":"зва","служ":"да","слад":"чув","слав":"ясн","слаб":"пуст","плат":"да","долг":"шир","нуд":"влек","прет":"стан","глав":"верш","польз":"бр","ст":"прав","вин":"знач","браз":"стро","люб":"жив","де":"лож","сн":"лож","вык":"круг","мир":"пад","игр":"игр","счит":"чит","ум":"зна","стар":"жд","род":"жив","страд":"чув","велич":"шир","вид":"смотр","печ":"вер","трат":"да","втор":"врат","мер":"шир","кас":"держ","свят":"ясн","нрав":"чув","организ":"стро","прош":"прос","ещ":"глас","встреч":"гон","арест":"держ","бор":"раз","план":"пис","лад":"держ","пе":"глас","блюд":"смотр","снов":"стро","ни":"ник","куп":"цен","знаком":"един","тер":"пуст","сме":"смех","стрем":"прав","плак":"плач","крич":"глас","мечт":"помн","свобод":"пуст","сет":"ход","пособ":"да","чувств":"чув","бол":"плач","гор":"огонь","нужд":"влек","скук":"сон","стрел":"кин","ран":"рез","контрол":"смотр","здрав":"чув","влад":"держ","молч":"сон","жен":"чув","лиш":"пуст","горд":"верш","лыб":"смех","регистр":"пис","гроз":"раз","кур":"дых","доб":"полн","терп":"твёрд","важ":"цен","меш":"мен","спеш":"бег","быв":"круг","сещ":"ход","жал":"глас","рук":"держ","хит":"бр","бед":"глас","форм":"стро","обещ":"глас","хран":"хран","сущ":"круг"};
+const ALIAS={"й":"ход","я":"ня","ня":"бр","стреч":"гон","бы":"круг","сут":"круг","общ":"един","готов":"вер","спе":"бег","хот":"зна","проб":"обрет","пыт":"обрет","реш":"дел","суд":"мен","вол":"пуст","крад":"бр","ес":"пи","почит":"верш","предел":"кон","гранич":"кон","простр":"шир","руш":"раз","лёгк":"воз","чез":"ник","ви":"кат","воев":"раз","треб":"зва","служ":"да","слад":"чув","слав":"ясн","слаб":"пуст","толк":"влек","стар":"жд","даль":"шир","дав":"лом","ведать":"зна","цвет":"жив","сек":"рез","сел":"сад","брос":"кин","брод":"ход","берег":"щит","рет":"обрет","добр":"вер","каз2":"лом","леч":"чув","чет":"един","лич":"смотр","лиш":"пуст","жим":"держ","жиг":"огонь","бед":"верш","вест":"глас","кач":"кат","пит":"жив","пер":"ключ","лучш":"выс","плат":"да","долг":"шир","нуд":"влек","прет":"стан","глав":"верш","польз":"бр","ст":"прав","вин":"знач","браз":"стро","люб":"жив","де":"лож","сн":"лож","вык":"круг","мир":"пад","игр":"игр","счит":"чит","ум":"зна","стар":"жд","род":"жив","страд":"чув","велич":"шир","вид":"смотр","печ":"вер","трат":"да","втор":"врат","мер":"шир","кас":"держ","свят":"ясн","нрав":"чув","организ":"стро","прош":"прос","ещ":"глас","встреч":"гон","арест":"держ","бор":"раз","план":"пис","лад":"держ","пе":"глас","блюд":"смотр","снов":"стро","ни":"ник","куп":"цен","знаком":"един","тер":"пуст","сме":"смех","стрем":"прав","плак":"плач","крич":"глас","мечт":"помн","свобод":"пуст","сет":"ход","пособ":"да","чувств":"чув","бол":"плач","гор":"огонь","нужд":"влек","скук":"сон","стрел":"кин","ран":"рез","контрол":"смотр","здрав":"чув","влад":"держ","молч":"сон","жен":"чув","лиш":"пуст","горд":"верш","лыб":"смех","регистр":"пис","гроз":"раз","кур":"дых","доб":"полн","терп":"твёрд","важ":"цен","меш":"мен","спеш":"бег","быв":"круг","сещ":"ход","жал":"глас","рук":"держ","хит":"бр","бед":"глас","форм":"стро","обещ":"глас","хран":"хран","сущ":"круг"};
 const rg=rk=>R[rk]||R[ALIAS[rk]]||"";
 const KW=[[/置|入れ|載せ/,"лож"],[/言|話|呼|叫|歌|語|頼|尋|答|告|伝|約束|祈|唱|挨拶|謝/,"глас"],[/考|思|想|悟|理解|判断|決め/,"дум"],[/覚え|思い出|忘/,"помн"],[/知|分か|学|習|教/,"зна"],[/見|眺|観|気づ|覗|探/,"смотр"],[/聞|聴/,"слыш"],[/書|記|描|署名/,"пис"],[/読|数え|計算/,"чит"],[/笑|ほほえ/,"смех"],[/泣|悲|嘆/,"плач"],[/愛|好|恋|喜|怒|恐|怖|驚|恥|嫌|憎|心配|楽しむ|感じ|悩|苦し/,"чув"],[/食|飲|噛|味/,"пи"],[/料理|煮|焼|炒|茹|揚|蒸|沸/,"пот"],[/洗|掃除|拭|磨|濯/,"мыть"],[/眠|寝|休/,"сон"],[/燃|火|光|輝|照/,"огонь"],[/震|揺|ふる|まばた|うなず|身震|びくっ/,"дрож"],[/開け|開く|開/,"откр"],[/閉|鍵/,"ключ"],[/作|建|組|造|生産/,"стро"],[/切|割|刻|削/,"рез"],[/打|叩|殴|蹴|撃/,"би"],[/投|撃つ|射/,"кин"],[/つかむ|握|持/,"держ"],[/取|拾|受け取/,"бр"],[/与|渡|贈|払|売/,"да"],[/買|稼|得/,"цен"],[/引|引っ張|導/,"влек"],[/押/,"влек"],[/回|曲が|ねじ|巻/,"врат"],[/落|倒|転/,"пад"],[/生|育|咲|伸び/,"жив"],[/死|亡/,"пад"],[/変|替/,"мен"],[/始/,"чин"],[/終|やめ|止め|止ま/,"кон"],[/働|仕事|勤/,"работ"],[/待/,"жд"],[/守|保/,"щит"],[/戦|争|闘/,"раз"],[/遊|演/,"игр"],[/注|こぼ|濡/,"ли"],[/走|急/,"бег"],[/飛/,"лет"],[/泳|浮/,"плы"],[/這/,"полз"],[/登|昇/,"лез"],[/歩|行|来|通/,"ход"],[/運|届/,"нес"],[/置|入れ/,"лож"],[/座/,"сад"],[/掛|吊/,"вес"],[/立/,"став"],[/鳴|響|音/,"звон"],[/呼吸|息/,"дых"],[/信/,"вер"],[/測|量/,"шир"]];
 const iconFor=v=>{for(const [re,k] of KW) if(re.test(v.j||"")) return k; return "act";};
@@ -484,11 +510,13 @@ const byR={};V.forEach(v=>{if(v.rk)(byR[v.rk]??=[]).push(v);});
 const RK=Object.keys(byR).filter(r=>byR[r].length>=3).sort((a,b)=>byR[b].length-byR[a].length);
 let selR=RK[0];
 function drawR(){
-  $("#rbtn").innerHTML=(RK.includes(selR)?RK:[selR,...RK]).map(r=>`<button data-r="${esc(r)}" aria-pressed="${r===selR}" class="rchip"><svg viewBox="-16 -16 32 32" aria-hidden="true">${glyph(r)}</svg><span lang="ru">-${esc(r)}-</span> ${esc(byR[r][0].rkg||byR[r][0].rg||"")}</button>`).join("");
+  const rf=norm(($("#rq")||{}).value||"").trim();
+  $("#rbtn").innerHTML=(RK.includes(selR)?RK:[selR,...RK]).filter(r=>!rf||r.includes(rf)||norm(byR[r][0].rkg||byR[r][0].rg||"").includes(rf)||r===selR).map(r=>`<button data-r="${esc(r)}" aria-pressed="${r===selR}" class="rchip"><svg viewBox="-16 -16 32 32" aria-hidden="true">${glyph(r)}</svg><span lang="ru">-${esc(r)}-</span> ${esc(byR[r][0].rkg||byR[r][0].rg||"")}</button>`).join("");
   const L=byR[selR].slice().sort((a,b)=>(PI[a.pf[0]]??99)-(PI[b.pf[0]]??99));
   $("#rhead").innerHTML=`<div class="rhead">${portrait(selR)}<div><h2><span lang="ru">-${esc(selR)}-</span>＝${esc(L[0].rkg||L[0].rg||"")}</h2><p style="margin:6px 0 0;color:var(--mute)">これが語根の「動き方」です。下では、同じ動き方が接頭辞ごとに違う道筋をたどります（${L.length}語）。</p></div></div>`;
   $("#rlist").innerHTML=L.slice(0,60).map(vHTML).join("");
 }
+$("#rq").addEventListener("input",()=>drawR());
 $("#rbtn").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;selR=b.dataset.r;drawR();});
 // 練習
 let mode="a",score=[0,0],q=null;
@@ -591,7 +619,7 @@ function drawG(){
     return `<div class="cv">${compose(sk,v.gk,a)}<div class="w" lang="ru">${rl(v,word)} <b class="ab ${a==="完"?"pf":"ipf"}">${esc(a||"?")}</b></div><div>${esc(v.j)}</div>${v.gt?`<div class="tag">${esc(v.gt)}</div>`:v.c?`<div class="tag">${esc(v.c)}</div>`:""}${decoHTML(v)}${fr&&fr!=="—"?`<div class="frame" lang="ru">${esc(fr)}</div>`:""}${v.er?`<div class="ex" style="font-size:14px"><span lang="ru">${esc(v.er)}</span><br><span style="color:var(--mute)">${esc(v.ej||"")}</span></div>`:""}</div>`;}).join("")}</div>`;
 }
 $("#gq").addEventListener("input",drawG);
-$("#glist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gSel=+b.dataset.g;drawG();});
+$("#glist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gSel=+b.dataset.g;drawG();$("#gview").scrollIntoView({behavior:"smooth",block:"start"});});
 $("#ga").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gA=b.dataset.a;document.querySelectorAll("#ga button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawG();});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-grp]");if(!b)return;gSel=+b.dataset.grp;$("#gq").value="";drawG();show("cmp");$("#cmp").scrollIntoView({behavior:"smooth"});});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-root]");if(!b)return;selR=b.dataset.root;drawR();show("root");$("#q").value="";drawS();$("#rhead").scrollIntoView({behavior:"smooth"});});
@@ -623,7 +651,7 @@ $("#sres").addEventListener("click",e=>{const b=e.target.closest("[data-open]");
   const L=byR[bR].filter(x=>senseOf(x)===bS);const k=L.indexOf(v);if(k>0){byR[bR].splice(byR[bR].indexOf(v),1);byR[bR].unshift(v);}
   drawB();show("build");$("#q").value="";drawS();$("#beq").scrollIntoView({behavior:"smooth"});});
 // タブ
-const show=t=>{document.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["pfx","root","build","cmp","quiz"].forEach(id=>$("#"+id).hidden=id!==t);if(t==="quiz"&&!q)newQ();};
+const show=t=>{try{window.scrollTo({top:Math.min(window.scrollY,(document.querySelector("main")?.offsetTop||0)-8),behavior:"smooth"});}catch(_){}document.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["pfx","root","build","cmp","quiz"].forEach(id=>$("#"+id).hidden=id!==t);if(t==="quiz"&&!q)newQ();};
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b){show(b.dataset.t);try{history.replaceState(null,"","#"+b.dataset.t);}catch(_){}}});
 $("#legend").innerHTML=`<figure>${compose("при","ход","完")}<figcaption><b class="ab pf">完</b> <span lang="ru">прийти</span>：到達して止まり、輪が広がる＝1回の完結</figcaption></figure><figure>${compose("при","ход","不完")}<figcaption><b class="ab ipf">不完</b> <span lang="ru">приходить</span>：止まらず流れ続け、道筋が点線で残る＝過程・くり返し</figcaption></figure>`;
 drawP();drawR();drawB();drawG();
