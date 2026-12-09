@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ruya-dotcom.github.io/verb-space/sitemap.xml
