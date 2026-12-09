@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#ffffff">
 <title>動詞の空間イメージ</title>
-<meta name="claude:search" content="ロシア語の動詞を、接頭辞の道筋と語根の核イメージを重ねた動く図で学ぶ日本語の学習ツール。約1,840語の動詞を接頭辞・語根・アスペクト（完了体と不完了体）で見られ、場面から動詞を組み立てる画面、似た意味の動詞の比較、派生名詞・分詞・例文、クイズ、検索がある。">
+<meta name="claude:search" content="ロシア語の動詞を、接頭辞の道筋と語根の核イメージを重ねた動く図で学ぶ日本語の学習ツール。約1,850語の動詞を接頭辞・語根・アスペクト（完了体と不完了体）で見られ、場面から動詞を組み立てる画面、似た意味の動詞の比較、派生名詞・分詞・例文、クイズ、検索がある。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,7 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 </style>
 <header>
   <h1>動詞の空間イメージ</h1>
-  <p>ロシア語の動詞は「接頭辞＝どこへ動くか」と「語根＝どう動くか」の組み合わせです。灰色の形が接頭辞の基準になる物と道筋、橙の姿が語根の核イメージ（歩く・運ぶ・置く・握る…）。よく使う動詞約1,840語を、派生した名詞、分詞・副動詞、例文、似た意味の動詞との違いと一緒に見られます。</p>
+  <p>ロシア語の動詞は「接頭辞＝どこへ動くか」と「語根＝どう動くか」の組み合わせです。灰色の形が接頭辞の基準になる物と道筋、橙の姿が語根の核イメージ（歩く・運ぶ・置く・握る…）。よく使う動詞約1,850語を、派生した名詞、分詞・副動詞、例文、似た意味の動詞との違いと一緒に見られます。</p>
   <p class="note-mini">※ 個人的な勉強用に作ったものなので、間違いがあるかもしれません。大目に見てください。</p>
   <details class="howto"><summary>使い方</summary>
     <ul>
@@ -70,6 +70,7 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
     <button role="tab" data-t="build" aria-selected="false">場面から言う</button>
     <button role="tab" data-t="cmp" aria-selected="false">似た意味を比べる</button>
     <button role="tab" data-t="quiz" aria-selected="false">図から当てる</button>
+    <button role="tab" data-t="gram" aria-selected="false">文法</button>
   </div>
 </header>
 
@@ -148,6 +149,21 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 .rwords li{break-inside:avoid;padding:3px 0;font-size:15px}
 .pnote{margin-top:10px;font-size:14px;line-height:1.7;border-left:3px solid var(--tr);padding:4px 0 4px 10px;color:var(--ink)}
 .filters{flex-wrap:wrap;max-height:200px;overflow-y:auto;overflow-x:hidden}
+.gnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.gnav button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;font-size:14px}
+.gnav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gsec{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px;background:var(--card)}
+.gsec h3{margin:0 0 6px;font-size:17px}
+.gsec p{margin:6px 0;line-height:1.7}
+.gtab{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+.gtab th,.gtab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.gex{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gex button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:14px}
+.gcount{color:var(--mute);font-size:13px}
+.vgram{font-size:14px;margin-top:6px}
+.vgram table{border-collapse:collapse;margin:4px 0}
+.vgram td{padding:2px 8px 2px 0}
+.sybadge{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13px;cursor:pointer;margin-top:6px}
 .rchip{display:inline-flex;align-items:center;gap:4px}
 #rbtn{flex-wrap:wrap;max-height:260px;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card);scroll-snap-type:none}.rchip svg{width:24px;height:24px}
 .rhead{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:center;margin:6px 0 16px;padding:16px;border-radius:18px;background:var(--lmf)}
@@ -223,6 +239,10 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 .qans{margin-top:14px}
 .next{margin-top:14px;border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer}
 </style>
+<section id="gram" role="tabpanel" hidden>
+  <div class="gnav" id="gnav"><button data-g="conj">活用の種類</button><button data-g="alt">子音の交替</button><button data-g="sya">-ся動詞の種類</button><button data-g="asp">体のペアの作り方</button><button data-g="new">新語・外来語と接頭辞</button></div>
+  <div id="gbody"></div>
+</section>
 <section id="quiz" role="tabpanel" hidden>
   <div class="quiz">
     <div class="qbar">
@@ -656,7 +676,11 @@ const surfPf=v=>{let w=v.w.toLowerCase();const r0=(v.r||"")[0];return v.pf.map((
 const decoHTML=v=>(v.pf[0]==="0"&&!(v.r||v.rk))?"":`<div class="dec">${(()=>{const S=surfPf(v);return v.pf.map((p,i)=>[p,S[i]]).filter(([p])=>p!=="0").map(([p,f])=>PX[p]?`<button class="pp" data-pjump="${esc(p)}" lang="ru" title="接頭辞 ${esc(p)}- の一覧へ">${esc(f)}-</button>`:`<span class="pp" lang="ru">${esc(f)}-</span>`).join("");})()}${byR[v.rk]?`<button class="rj" data-root="${esc(v.rk)}" title="語根 -${esc(v.r||v.rk)}- の一覧へ">`:"<span>"}<span lang="ru">${esc(v.r||v.rk)}-</span> ${esc(v.rg||v.rkg||"")}${byR[v.rk]?"</button>":"</span>"}${v.sn?`<span class="sn">${esc(sLab(v.sn))}</span>`:""}</div>`;
 const aOrder=v=>{const A=[[v.w,v.a]];if(v.q)A.push([v.q,v.qa]);return A.sort((x,y)=>(x[1]==="不完"?0:1)-(y[1]==="不完"?0:1));};
 const aspHTML=v=>`<div class="asp">${aOrder(v).map(([w,a])=>`<figure>${vimg(v,a)}<figcaption><b class="ab ${a==="完"?"pf":"ipf"}">${esc(a||"?")}</b> <span lang="ru">${esc(w)}</span></figcaption></figure>`).join("")}</div>`;
-const vHTML=v=>`<div class="v">${aspHTML(v)}<div class="w" lang="ru">${rl(v)} ${v.p&&v.p!==v.w?`<small>${esc(v.p)}</small>`:""}</div><div>${esc(v.j)}</div>${decoHTML(v)}${v.c?`<div class="core">＝${esc(v.c)}</div>`:""}${v.er?`<div class="ex"><span lang="ru">${esc(v.er)}</span><br>${esc(v.ej||"")}</div>`:v.x?`<div class="ex" lang="ru">${esc(v.x)}</div>`:""}${(GOF[v.w]||[]).map(i=>`<button class="cmpl" data-grp="${i}">似た意味と比べる：${esc(GR[i].l.replace("形が似ている：","形が似ている "))} →</button>`).join("")}${relHTML(v)}</div>`;
+const CJL={"I":"第I活用（-ешь）","II":"第II活用（-ишь）","不規則":"不規則"};
+const gramHTML=v=>{const E=Object.entries(v.cj||{});if(!E.length)return "";
+  const rows=E.map(([w,x])=>`<tr><td lang="ru"><b>${esc(w)}</b></td><td>${esc(CJL[x.c]||x.c)}${x.alt?`・<span lang="ru">${esc(x.alt)}</span>`:""}</td><td lang="ru">${[x.s1&&"я "+x.s1,x.s2&&"ты "+x.s2,x.p3&&"они "+x.p3].filter(Boolean).map(esc).join("、")}</td></tr><tr><td></td><td colspan="2" style="color:var(--mute);font-size:13px" lang="ru">${esc(x.k)}</td></tr>`).join("");
+  return `<details class="rel vgram"><summary>活用${v.sy?"・-ся の種類":""}</summary><table>${rows}</table>${v.sy?`<button class="sybadge" data-sy="${v.sy}">-ся：${esc(SYT[v.sy][0])} →</button>`:""}</details>`;};
+const vHTML=v=>`<div class="v">${aspHTML(v)}<div class="w" lang="ru">${rl(v)} ${v.p&&v.p!==v.w?`<small>${esc(v.p)}</small>`:""}</div><div>${esc(v.j)}</div>${decoHTML(v)}${v.c?`<div class="core">＝${esc(v.c)}</div>`:""}${v.er?`<div class="ex"><span lang="ru">${esc(v.er)}</span><br>${esc(v.ej||"")}</div>`:v.x?`<div class="ex" lang="ru">${esc(v.x)}</div>`:""}${(GOF[v.w]||[]).map(i=>`<button class="cmpl" data-grp="${i}">似た意味と比べる：${esc(GR[i].l.replace("形が似ている：","形が似ている "))} →</button>`).join("")}${gramHTML(v)}${relHTML(v)}</div>`;
 function relHTML(v){
   let h="";
   const N=(v.d||[]).filter(d=>d.pos==="名詞"), O=(v.d||[]).filter(d=>d.pos!=="名詞");
@@ -842,11 +866,84 @@ $("#sres").addEventListener("click",e=>{const b=e.target.closest("[data-open]");
   const L=byR[bR].filter(x=>senseOf(x)===bS);const k=L.indexOf(v);if(k>0){byR[bR].splice(byR[bR].indexOf(v),1);byR[bR].unshift(v);}
   drawB();show("build");$("#q").value="";drawS();$("#beq").scrollIntoView({behavior:"smooth"});});
 // タブ
-const show=t=>{try{window.scrollTo({top:Math.min(window.scrollY,(document.querySelector("main")?.offsetTop||0)-8),behavior:"smooth"});}catch(_){}document.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["pfx","root","build","cmp","quiz"].forEach(id=>$("#"+id).hidden=id!==t);if(t==="quiz"&&!q)newQ();};
+
+// ── 文法
+const SYT={R:["本来の再帰","自分自身に動作を向ける（自分を〜する）","мыть→мыться 体を洗う、одевать→одеваться 服を着る"],
+M:["相互","互いに〜し合う（主語は複数か с＋造格）","встречать→встречаться 会う、целовать→целоваться キスし合う"],
+A:["自動詞化（ひとりでに〜する）","他動詞の目的語が主語になり、「ひとりでにそうなる」","открыть дверь→дверь открылась ドアが開いた、начать→начаться 始まる"],
+E:["感情・心の状態","心の動きを主語の内側で起きることとして言う（原因は 与格・造格・за＋対格 など）","радовать→радоваться 喜ぶ、волновать→волноваться 心配する"],
+P:["受動（不完了体）","不完了体の受動。完了体の受動はふつう過去受動分詞（построен）を使う","строить→строиться 建てられる、обсуждать→обсуждаться 議論される"],
+N:["自分のために・自分の身に","動作の結果が自分に返ってくる、自分の利益・被害になる","погреть→погреться 暖をとる、обжечь→обжечься やけどする"],
+S:["やり尽くす（たっぷり・〜しきる）","на-/вы-/до- などと組んで「十分に・目的を果たすまで」","наесться 満腹になる、насмотреться 見飽きる、дождаться 待ちおおせる"],
+I:["無人称","主語なしで、感じる人を与格で言う","мне хочется 〜したい、мне не спится 眠れない、пришлось 〜せざるを得なかった"],
+O:["-ся専用（-ся なしでは使わない）","-ся のない形が存在しないか、ふつう使わない","бояться 恐れる、смеяться 笑う、надеяться 望む、нравиться 気に入る"],
+L:["意味が変わる（語彙化）","-ся が付くと別の意味になり、ひとつの単語として覚えるもの","оставить 残す→остаться 残る・とどまる、заниматься 従事する、добиться 達成する"]};
+const SYO="RMANESPIOL".split("");
+function exBtns(L,max){return `<div class="gex">${L.slice(0,max||40).map(w=>`<button data-verb="${esc(w)}" lang="ru">${esc(w)}</button>`).join("")}${L.length>(max||40)?`<span class="gcount">ほか${L.length-(max||40)}語</span>`:""}</div>`;}
+function cjAll(){const o=[];V.forEach(v=>Object.entries(v.cj||{}).forEach(([w,x])=>o.push([w,x,v])));return o;}
+function drawGram(g){
+  document.querySelectorAll("#gnav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===g));
+  let h="";
+  if(g==="conj"){
+    const A=cjAll(),byK={};A.forEach(([w,x,v])=>{if(VI[w]||v.w===w)(byK[x.k]??=[]).push(v.w===w?w:v.w);});
+    const K=Object.keys(byK).filter(Boolean).sort((a,b)=>byK[b].length-byK[a].length);
+    h+=`<div class="gsec"><h3>現在形（完了体なら未来形）の2つの活用</h3><p>ロシア語の動詞の人称変化は、語尾の母音で大きく2つに分かれます。見分けるには、2人称単数（ты の形）を見るのが確実です。</p>
+<table class="gtab"><tr><th></th><th>第I活用（е 型）</th><th>第II活用（и 型）</th></tr>
+<tr><td>я</td><td lang="ru">-у／-ю</td><td lang="ru">-у／-ю</td></tr><tr><td>ты</td><td lang="ru">-ешь（-ёшь）</td><td lang="ru">-ишь</td></tr><tr><td>он</td><td lang="ru">-ет（-ёт）</td><td lang="ru">-ит</td></tr><tr><td>мы</td><td lang="ru">-ем（-ём）</td><td lang="ru">-им</td></tr><tr><td>вы</td><td lang="ru">-ете（-ёте）</td><td lang="ru">-ите</td></tr><tr><td>они</td><td lang="ru">-ут／-ют</td><td lang="ru">-ат／-ят</td></tr>
+<tr><td>例</td><td lang="ru">читать：читаю, читаешь … читают</td><td lang="ru">говорить：говорю, говоришь … говорят</td></tr></table>
+<p><b>不定形からの見当のつけ方：</b><span lang="ru">-ить</span> で終わる動詞はほぼ第II活用（例外は <span lang="ru">брить, стелить</span> と <span lang="ru">жить, пить, бить, лить, шить, вить, гнить</span> などの一音節語幹）。それ以外は基本的に第I活用ですが、<span lang="ru">-еть・-ать</span> のうち次の語は第II活用です：<span lang="ru">смотреть, видеть, ненавидеть, обидеть, терпеть, вертеть, зависеть, гнать, держать, дышать, слышать</span>（＋ <span lang="ru">спать, стоять, бояться, молчать, кричать, лежать, звучать</span> など、-жать・-чать・-шать・-щать・-ять の一部）。</p>
+<p><b>不規則な動詞：</b><span lang="ru">быть</span>（буду）、<span lang="ru">есть</span>（ем, ешь, ест, едим, едите, едят）、<span lang="ru">дать</span>（дам, дашь, даст, дадим, дадите, дадут）、<span lang="ru">хотеть</span>（хочу, хочешь, хочет, хотим, хотите, хотят：単数は第I、複数は第II）、<span lang="ru">бежать</span>（бегу, бежишь … бегут：混合）。接頭辞が付いても同じ変化をします（<span lang="ru">продать, съесть, убежать</span>）。</p></div>`;
+    h+=`<div class="gsec"><h3>このサイトの動詞の型（${A.length}形）</h3><p>動詞の詳細の「活用」欄で、それぞれの型を確認できます。</p>${K.map(k=>`<p style="margin-top:12px"><b lang="ru">${esc(k)}</b> <span class="gcount">${byK[k].length}語</span></p>${exBtns([...new Set(byK[k])],24)}`).join("")}</div>`;
+  }else if(g==="alt"){
+    const A=cjAll(),byA={};A.forEach(([w,x,v])=>{if(x.alt)(byA[x.alt]??=[]).push(v.w);});
+    h+=`<div class="gsec"><h3>第II活用の1人称単数で起きる子音の交替</h3><p>第II活用の動詞では、<b>я の形だけ</b>語幹の最後の子音が変わります（ты 以降は元の子音）。不完了体の派生（<span lang="ru">-ать/-ять</span>）や過去受動分詞にも同じ交替が出ることが多いです。</p>
+<table class="gtab"><tr><th>交替</th><th>例</th></tr>
+<tr><td lang="ru">д → ж（жд）</td><td lang="ru">ходить → хожу；родить → рожу（рождение）</td></tr>
+<tr><td lang="ru">т → ч（щ）</td><td lang="ru">платить → плачу；осветить → освещу（освещение）</td></tr>
+<tr><td lang="ru">з → ж</td><td lang="ru">возить → вожу</td></tr><tr><td lang="ru">с → ш</td><td lang="ru">просить → прошу</td></tr><tr><td lang="ru">ст → щ</td><td lang="ru">пустить → пущу</td></tr>
+<tr><td lang="ru">б, п, в, ф, м → бл, пл, вл, фл, мл</td><td lang="ru">любить → люблю、купить → куплю、готовить → готовлю、кормить → кормлю</td></tr></table>
+<p><span lang="ru">т</span> が <span lang="ru">ч</span> になるか <span lang="ru">щ</span> になるかは、ふつうロシア語固有の語は ч、古教会スラブ語系の語は щ です（<span lang="ru">платить → плачу／запретить → запрещу</span>）。</p>
+${Object.keys(byA).sort((a,b)=>byA[b].length-byA[a].length).map(k=>`<p style="margin-top:12px"><b lang="ru">${esc(k)}</b> <span class="gcount">${byA[k].length}語</span></p>${exBtns([...new Set(byA[k])],24)}`).join("")}</div>`;
+  }else if(g==="sya"){
+    const by={};V.forEach(v=>{if(v.sy)(by[v.sy]??=[]).push(v.w);});
+    h+=`<div class="gsec"><h3>-ся動詞の種類</h3><p><span lang="ru">-ся</span>（母音の後では <span lang="ru">-сь</span>）はもともと「自分を」を意味する再帰代名詞 <span lang="ru">себя</span> の短い形です。そこから意味が広がり、いまは次のような働きがあります。ひとつの動詞が文脈によって複数の働きを持つこともあるので、ここでは代表的な使い方で分けています。</p></div>`;
+    h+=SYO.map(k=>`<div class="gsec" id="sy-${k}"><h3>${esc(SYT[k][0])} <span class="gcount">${(by[k]||[]).length}語</span></h3><p>${esc(SYT[k][1])}</p><p lang="ru" style="color:var(--mute)">${esc(SYT[k][2])}</p>${exBtns(by[k]||[],60)}</div>`).join("");
+  }else if(g==="asp"){
+    h+=`<div class="gsec"><h3>体のペアの作り方</h3><table class="gtab">
+<tr><th>作り方</th><th>例（不完了体 ／ 完了体）</th></tr>
+<tr><td>接頭辞を付ける（意味はほぼ変わらない「空の接頭辞」）</td><td lang="ru">писать ／ написать、делать ／ сделать、читать ／ прочитать、видеть ／ увидеть</td></tr>
+<tr><td>完了体に -ыва-／-ива- を付けて不完了体を作る</td><td lang="ru">переписать ／ переписывать（← 意味を足す接頭辞が付いた完了体から）</td></tr>
+<tr><td>-а-／-я- と -и- の交替</td><td lang="ru">решать ／ решить、изучать ／ изучить</td></tr>
+<tr><td>-ва- を付ける</td><td lang="ru">давать ／ дать、вставать ／ встать</td></tr>
+<tr><td>-нуть（1回だけ）</td><td lang="ru">кричать ／ крикнуть、прыгать ／ прыгнуть</td></tr>
+<tr><td>語幹ごと違う（補充法）</td><td lang="ru">брать ／ взять、говорить ／ сказать、класть ／ положить、ловить ／ поймать</td></tr>
+<tr><td>両体動詞（同じ形で両方）</td><td lang="ru">использовать、организовать、жениться、казнить（外来語の -ировать/-овать に多い）</td></tr></table>
+<p><b>ポイント：</b>意味を足す接頭辞（пере-、вы-、за- など）が付くと完了体の新しい動詞になり、その不完了体は -ыва-／-ива- などで作り直します（<span lang="ru">писать → переписать → переписывать</span>）。このサイトの接頭辞の図は、この「意味を足す接頭辞」の空間イメージです。</p></div>`;
+  }else if(g==="new"){
+    h+=`<div class="gsec"><h3>新語・外来語の動詞と接頭辞</h3><p>英語などから入った動詞は、まず <span lang="ru">-ить, -ать, -ировать</span> を付けて不完了体として取り込まれ、そこにロシア語の接頭辞を付けて完了体や意味の違う動詞を作ります。空間イメージは在来の動詞と同じです。</p>
+<table class="gtab"><tr><th>接頭辞</th><th>新語の例</th><th>働き</th></tr>
+<tr><td lang="ru">за-</td><td lang="ru">загуглить（ググる）、запостить（投稿する）、забанить（BANする）、залогиниться</td><td>完了・その状態に入れる</td></tr>
+<tr><td lang="ru">по-</td><td lang="ru">погуглить（ちょっとググる）、потусить（少し遊ぶ）</td><td>少し・ひとしきり</td></tr>
+<tr><td lang="ru">пере-</td><td lang="ru">перезагрузить（再起動する）、перепостить（リポストする）</td><td>やり直す・移し替える</td></tr>
+<tr><td lang="ru">с-</td><td lang="ru">скачать（ダウンロードする）、сфоткать（写真を撮る）、скопировать</td><td>完了（表面から取る）</td></tr>
+<tr><td lang="ru">от-</td><td lang="ru">отсканировать、отформатировать、отксерить（コピーする）</td><td>完了・仕上げる</td></tr>
+<tr><td lang="ru">раз-／рас-</td><td lang="ru">расшарить（共有する）、разбанить（BANを解く）、разлогиниться</td><td>広げる・元に戻す</td></tr>
+<tr><td lang="ru">вы-</td><td lang="ru">выложить（アップする）、выйти из аккаунта（ログアウトする）</td><td>外へ出す</td></tr>
+<tr><td lang="ru">под-</td><td lang="ru">подписаться（フォローする）、подгрузить（読み込む）</td><td>付け加える</td></tr>
+<tr><td lang="ru">про-</td><td lang="ru">прокачать（レベルを上げる）、проапгрейдить</td><td>通してやり切る</td></tr>
+<tr><td>-нуть</td><td lang="ru">лайкнуть（いいねする）、кликнуть（クリックする）</td><td>1回だけの動作</td></tr></table>
+<p>正式な文体では <span lang="ru">-ировать</span> 動詞が多く、完了体は <span lang="ru">с-, про-, от-</span> などで作られます（<span lang="ru">фотографировать ／ сфотографировать、анализировать ／ проанализировать</span>）。両体動詞のまま使われるものもあります（<span lang="ru">использовать, организовать</span>）。</p>
+<p>このサイトの外来語の動詞：</p>${exBtns(V.filter(v=>/外来語/.test(v.rg||"")).map(v=>v.w),80)}</div>`;
+  }
+  $("#gbody").innerHTML=h;
+}
+$("#gnav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)drawGram(b.dataset.g);});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sy]");if(!b)return;if($("#vdlg").open)$("#vdlg").close();show("gram");drawGram("sya");setTimeout(()=>{const el=document.getElementById("sy-"+b.dataset.sy);el&&el.scrollIntoView({behavior:"smooth",block:"start"});},60);});
+const show=t=>{try{window.scrollTo({top:Math.min(window.scrollY,(document.querySelector("main")?.offsetTop||0)-8),behavior:"smooth"});}catch(_){}document.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["pfx","root","build","cmp","quiz","gram"].forEach(id=>$("#"+id).hidden=id!==t);if(t==="gram"&&!$("#gbody").innerHTML)drawGram("conj");if(t==="quiz"&&!q)newQ();};
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b){show(b.dataset.t);try{history.replaceState(null,"","#"+b.dataset.t);}catch(_){}}});
 $("#legend").innerHTML=`<figure>${compose("при","ход","完")}<figcaption><b class="ab pf">完</b> <span lang="ru">прийти</span>：到達して止まり、輪が広がる＝1回の完結</figcaption></figure><figure>${compose("при","ход","不完")}<figcaption><b class="ab ipf">不完</b> <span lang="ru">приходить</span>：止まらず流れ続け、道筋が点線で残る＝過程・くり返し</figcaption></figure>`;
 drawP();drawR();drawB();drawG();
-const h=location.hash.slice(1);if(["pfx","root","build","cmp","quiz"].includes(h))show(h);
+const h=location.hash.slice(1);if(["pfx","root","build","cmp","quiz","gram"].includes(h))show(h);
 }
 </script>
 <script>try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(_){}</script>
