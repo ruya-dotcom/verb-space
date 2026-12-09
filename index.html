@@ -467,6 +467,81 @@ function compose(p,rk,asp){
   const ring=x.ring?`<circle cx="100" cy="60" r="38" fill="none" stroke="var(--tr)" stroke-width="4" stroke-dasharray="239" stroke-dashoffset="239" opacity=".45"><animate attributeName="stroke-dashoffset" dur="${dur}" repeatCount="indefinite" values="239;0;0" keyTimes="0;.7;1"/></circle>`:"";
   return `<svg viewBox="0 0 200 120" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="var(--mute)" stroke-width="1.8"/></marker></defs>${x.behind?ms+x.lm:x.lm+ring+ms}</svg>`;
 }
+// ── 動きの種類ごとの場面（移動以外は道筋に乗せない）
+const MOVE=new Set(["ход","бег","ех","вез","нес","вед","таск","гон","кат","лет","плы","лез","полз","кин","ли","пад","сыл","верг","влек","пуст","бр","да","став","лож","сад","вес","стиг","ступ","врат"]);
+const NOTX=new Map([["тосковать","feel"],["затянуться","state"],["звенеть","act"],["вонять","act"],["встретиться","move"],["звонить","speech"],["владеть","act"],["кататься","move"],["рискнуть","act"],["гордиться","feel"],["жалеть","feel"],["огрызаться","speech"],["пристроить","move"],["усесться","move"],["осесть","move"],["развести","move"],["лгать","speech"],["спровоцировать","act"],["пылать","state"],["включить","act"],["включать","act"],["выключить","act"],["отключить","act"],["подключить","act"],["переключить","act"],["исключить","act"],["заключить","act"],["заключаться","act"],["возобновить","act"],["кушать","act"],["грозить","speech"],["промолчать","static"],["сдержать","move"],["познакомить","act"],["сознаться","speech"]]);
+const STATIC_W=new Set(["стоять","лежать","сидеть","висеть","жить","быть","существовать","находиться","оставаться","торчать","валяться","бывать","пребывать","иметь","являться","принадлежать","значить","стоить","спать","молчать","ждать","обитать","числиться","равняться","подлежать","преобладать","доминировать","лидировать","состоять","зависеть","содержать","отсутствовать","присутствовать","длиться","продолжаться","покоиться","дремать","сохраняться","хранить","держать"]);
+function mtype(v){
+  if(v._mt) return v._mt;
+  const j=v.j||"", p=v.pf[0], k=v.rk||"";
+  let t="move";
+  const gk=R[v.gk]?v.gk:(ALIAS[v.gk]||v.gk);
+  if(NOTX.has(v.w)) t=NOTX.get(v.w);
+  else if(k==="кры"||/(?<!再)開(?!催|始|発|拓)|閉め|閉じ|閉ま|ふさぐ|覆|包む|包ま|隠|かぶせ|着せ|服を着/.test(j)) t="cover";
+  else if(p==="0"&&STATIC_W.has(v.w)) t="static";
+  else if(/眠り|寝つ|寝入|凍|溺|沈む|死ぬ|死者|枯れ|目覚|(^|、)起こす($|、)|燃え|火を|明かり|消え|乾|濡れ|疲れ|慣れ|治る|病気|太る|痩せ|老い|赤く|暗く|明るく|値上が|落ち着く|腐|壊れ|崩れ|生き残|酔/.test(j)) t="state";
+  else if(!["0","по","с","за"].includes(p)||(p!=="0"&&v.sn&&!/done|start/.test(v.sn)&&v.sn!=="с")) t="move";
+  else if(/言う|言い(?!方)|(?<!世)話|しゃべ|叫|わめ|怒鳴|歌|呼ぶ|答え|尋|頼む|謝|誓|嘘|ののし|叱|語|命じ|懇願|引用|おしゃべり|述べ|告げ|約束|祈|抗議|批判/.test(j)) t="speech";
+  else if(k==="дум"||k==="помн"||k==="зна"||k==="мысл"||/考え|思う|思い(?!切)|覚えて|知って|理解|夢|想像|望む|期待|願|信じ|疑|意味する|つもり/.test(j)) t="mind";
+  else if(/愛|好き|怒|恐|怖|喜|心配|嫉妬|憎|嫌|悲し|楽し|感じ|いら|恋|恥|驚|退屈|悩|苦し|同情|後悔|残念|感嘆|恋し|うらや|緊張/.test(j)) t="feel";
+  else if(p==="0"&&!MOVE.has(gk)) t="act";
+  return v._mt=t;
+}
+const covMode=v=>{const j=v.j||"",p=v.pf[0];
+  if(/包|覆|着せ|服を着|かぶせ/.test(j)&&!/開/.test(j)) return "cover";
+  if(/開(?!催|始|発|拓)/.test(j)||(v.rk==="кры"&&["от","раз","вс","вз"].includes(p))) return "open";
+  if(/閉|ふさ|締/.test(j)||p==="за") return "close";
+  if(/隠|秘/.test(j)||(v.rk==="кры"&&["с","у"].includes(p))) return "hide";
+  return "cover";};
+const ringAt=(cx,cy,on)=>on?`<circle cx="${cx}" cy="${cy}" r="0" fill="none" stroke="var(--tr)" stroke-width="3"><animate attributeName="r" values="0;0;17;17" keyTimes="0;.62;.82;1" dur="${D}" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.62;.66;.9;1" dur="${D}" repeatCount="indefinite"/></circle>`:"";
+const SV=b=>`<svg viewBox="0 0 200 120" aria-hidden="true">${b}</svg>`;
+const G=(g,x,y,s,extra="")=>`<g transform="translate(${x},${y}) scale(${s})">${g}</g>${extra}`;
+function head(x,y,c="var(--lm)"){return `<circle cx="${x}" cy="${y}" r="13" fill="${c}"/><path d="M${x-16} 104 Q${x-16} ${y+18} ${x} ${y+18} Q${x+16} ${y+18} ${x+16} 104Z" fill="${c}"/>`;}
+function scene(v,a){
+  const t=mtype(v), ipf=a==="不完", pf=a==="完", g=glyph(v.gk);
+  const trailNote=ipf?`<path d="M30 112 H170" stroke="var(--tr)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".6"><animate attributeName="stroke-dashoffset" values="0;-18" dur="1s" repeatCount="indefinite"/></path>`:"";
+  if(t==="cover"){
+    const m=covMode(v);
+    if(m==="open"||m==="close"){
+      const from=m==="open"?0:-115, to=m==="open"?-115:0;
+      const lidA=ipf?`<animateTransform attributeName="transform" type="rotate" values="${from} 64 58;${to} 64 58;${from} 64 58" dur="3.4s" repeatCount="indefinite"/>`:`<animateTransform attributeName="transform" type="rotate" values="${from} 64 58;${from} 64 58;${to} 64 58;${to} 64 58" keyTimes="0;.15;.6;1" dur="${D}" repeatCount="indefinite"/>`;
+      const glowV=m==="open"?"0;0;1;1":"1;1;0;0", glowA=ipf?`<animate attributeName="opacity" values="${m==="open"?"0;1;0":"1;0;1"}" dur="3.4s" repeatCount="indefinite"/>`:`<animate attributeName="opacity" values="${glowV}" keyTimes="0;.15;.6;1" dur="${D}" repeatCount="indefinite"/>`;
+      return SV(ground+`<g>${G(g,100,84,1.1)}${glowA}</g><rect x="66" y="58" width="68" height="46" fill="var(--lmf)" stroke="var(--lm)" stroke-width="2.5" fill-opacity=".55"/><g><rect x="62" y="50" width="76" height="8" rx="2" fill="var(--lm)"/>${lidA}</g>`+ringAt(100,72,pf&&m==="open")+ringAt(100,54,pf&&m==="close")+trailNote);
+    }
+    if(m==="hide"){
+      const sx=ipf?`<animateTransform attributeName="transform" type="translate" values="60 0;0 0;60 0" dur="3.4s" repeatCount="indefinite"/>`:`<animateTransform attributeName="transform" type="translate" values="60 0;60 0;0 0;0 0" keyTimes="0;.15;.6;1" dur="${D}" repeatCount="indefinite"/>`;
+      return SV(ground+G(g,100,78,1.6)+`<g><rect x="72" y="34" width="56" height="70" rx="3" fill="var(--lm)"/>${sx}</g>`+ringAt(100,68,pf)+trailNote);
+    }
+    const dy=ipf?`<animateTransform attributeName="transform" type="translate" values="0 -46;0 0;0 -46" dur="3.4s" repeatCount="indefinite"/>`:`<animateTransform attributeName="transform" type="translate" values="0 -46;0 -46;0 0;0 0" keyTimes="0;.15;.6;1" dur="${D}" repeatCount="indefinite"/>`;
+    return SV(ground+G(g,100,82,1.5)+`<g><path d="M62 104 V70 Q62 50 100 48 Q138 50 138 70 V104" fill="var(--lm)" fill-opacity=".8"/>${dy}</g>`+ringAt(100,62,pf)+trailNote);
+  }
+  if(t==="static"){
+    const br=`<animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="2.4s" repeatCount="indefinite" additive="sum"/>`;
+    return SV(ground+`<g transform="translate(100,76)"><g transform="scale(1.7)">${g}</g>${br}</g>`+(ipf?trailNote:ringAt(100,70,pf)));
+  }
+  if(t==="state"){
+    const op=ipf?`<animate attributeName="opacity" values="0;1;0" dur="3.4s" repeatCount="indefinite"/>`:`<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.15;.6;1" dur="${D}" repeatCount="indefinite"/>`;
+    return SV(ground+`<g opacity=".28" style="filter:grayscale(1)">${G(g,100,76,1.7)}</g><g>${G(g,100,76,1.7)}${op}</g>`+`<text x="30" y="30" font-size="11" fill="var(--mute)">前</text><text x="160" y="30" font-size="11" fill="var(--tr)">後</text><path d="M44 26 H152" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#ah2)" opacity=".6"/><defs><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="var(--mute)" stroke-width="1.8"/></marker></defs>`+ringAt(100,70,pf)+trailNote);
+  }
+  if(t==="mind"){
+    const b=(cx,cy,r,d)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--tr)"><animate attributeName="opacity" values="${ipf?"0;1;0":"0;0;1;1"}" ${ipf?`begin="${d}s"`:`keyTimes="0;${(.1+d).toFixed(2)};${(.2+d).toFixed(2)};1"`} dur="${ipf?"1.8s":D}" repeatCount="indefinite"/></circle>`;
+    const cl=`<g><ellipse cx="138" cy="40" rx="40" ry="26" fill="var(--lmf)" stroke="var(--tr)" stroke-width="2.5"/>${G(g,138,42,1.05)}${ipf?"":`<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.4;.55;1" dur="${D}" repeatCount="indefinite"/>`}</g>`;
+    return SV(ground+head(58,68)+b(80,58,3,0)+b(90,50,4.5,.15)+b(102,46,6,.3)+cl+ringAt(138,40,pf));
+  }
+  if(t==="speech"){
+    const w=(d)=>`<path d="M0 -12 Q8 0 0 12" fill="none" stroke="var(--tr)" stroke-width="3" stroke-linecap="round"><animateMotion path="M84,72 L136,72" dur="${ipf?"1.6s":D}" ${ipf?`begin="${d}s"`:`keyPoints="0;0;1;1" keyTimes="0;${(.1+d).toFixed(2)};.6;1" calcMode="linear"`} repeatCount="indefinite"/><animate attributeName="opacity" values="${ipf?"0;1;1;0":"0;0;1;0"}" ${ipf?`begin="${d}s"`:`keyTimes="0;${(.1+d).toFixed(2)};.55;.7"`} dur="${ipf?"1.6s":D}" repeatCount="indefinite"/></path>`;
+    return SV(ground+head(62,70)+head(156,70,"var(--line)")+`<path d="M141 66 h6" stroke="var(--lm)"/>`+w(0)+w(ipf?.5:.08)+w(ipf?1:.16)+G(g,100,30,.9)+ringAt(150,64,pf));
+  }
+  if(t==="feel"){
+    const r=d=>`<circle cx="100" cy="68" r="10" fill="none" stroke="var(--tr)" stroke-width="2.5"><animate attributeName="r" values="10;40" dur="${ipf?"1.8s":D}" ${ipf?`begin="${d}s"`:""} repeatCount="indefinite"/><animate attributeName="opacity" values="${ipf?".9;0":"0;.9;0;0"}" ${ipf?`begin="${d}s"`:`keyTimes="0;.2;.6;1"`} dur="${ipf?"1.8s":D}" repeatCount="indefinite"/></circle>`;
+    return SV(ground+head(100,44,"var(--line)")+`<g transform="translate(100,74)"><g transform="scale(1.3)">${g}</g><animateTransform attributeName="transform" type="scale" values="1;1.15;1" dur="${ipf?"1.2s":D}" repeatCount="indefinite" additive="sum"/></g>`+r(0)+(ipf?r(.9):"")+ringAt(100,74,pf&&false));
+  }
+  // act：その場で行う動作（滑らない）
+  const pop=ipf?`<animateTransform attributeName="transform" type="rotate" values="-8;8;-8" dur="1.2s" repeatCount="indefinite" additive="sum"/>`:`<animateTransform attributeName="transform" type="scale" values="1;1;1.25;1;1" keyTimes="0;.3;.5;.65;1" dur="${D}" repeatCount="indefinite" additive="sum"/>`;
+  const orbit=ipf?`<circle cx="100" cy="74" r="30" fill="none" stroke="var(--tr)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".6"><animateTransform attributeName="transform" type="rotate" values="0 100 74;360 100 74" dur="6s" repeatCount="indefinite"/></circle>`:"";
+  return SV(ground+orbit+`<g transform="translate(100,76)"><g transform="scale(1.7)">${g}</g>${pop}</g>`+ringAt(100,74,pf));
+}
+const vimg=(v,a)=>mtype(v)==="move"?compose(senseOf(v),v.gk,a):scene(v,a);
 function portrait(rk){return `<svg viewBox="0 0 200 120" aria-hidden="true">${ground}<g transform="translate(100,74) scale(2.4)">${glyph(rk)}</g></svg>`;}
 const svg=p=>compose(p,null);
 
@@ -478,7 +553,7 @@ const sensesOf=p=>[p,...Object.keys(SX).filter(k=>k.startsWith(p+"."))];
 const sLab=k=>SX[k]?SX[k].lab:(P[PI[k]]||[])[1]||"";
 const decoHTML=v=>(v.pf[0]==="0"&&!(v.r||v.rk))?"":`<div class="dec">${v.pf.filter(p=>p!=="0").map(p=>`<span class="pp" lang="ru">${esc(p)}-</span>`).join("")}<span><span lang="ru">${esc(v.r||v.rk)}-</span> ${esc(v.rg||v.rkg||"")}</span>${v.sn?`<span class="sn">${esc(sLab(v.sn))}</span>`:""}</div>`;
 const aOrder=v=>{const A=[[v.w,v.a]];if(v.q)A.push([v.q,v.qa]);return A.sort((x,y)=>(x[1]==="不完"?0:1)-(y[1]==="不完"?0:1));};
-const aspHTML=v=>`<div class="asp">${aOrder(v).map(([w,a])=>`<figure>${compose(senseOf(v),v.gk,a)}<figcaption><b class="ab ${a==="完"?"pf":"ipf"}">${esc(a||"?")}</b> <span lang="ru">${esc(w)}</span></figcaption></figure>`).join("")}</div>`;
+const aspHTML=v=>`<div class="asp">${aOrder(v).map(([w,a])=>`<figure>${vimg(v,a)}<figcaption><b class="ab ${a==="完"?"pf":"ipf"}">${esc(a||"?")}</b> <span lang="ru">${esc(w)}</span></figcaption></figure>`).join("")}</div>`;
 const vHTML=v=>`<div class="v">${aspHTML(v)}<div class="w" lang="ru">${rl(v)} ${v.p&&v.p!==v.w?`<small>${esc(v.p)}</small>`:""}</div><div>${esc(v.j)}</div>${decoHTML(v)}${v.c?`<div class="core">＝${esc(v.c)}</div>`:""}${v.er?`<div class="ex"><span lang="ru">${esc(v.er)}</span><br>${esc(v.ej||"")}</div>`:v.x?`<div class="ex" lang="ru">${esc(v.x)}</div>`:""}${(GOF[v.w]||[]).map(i=>`<button class="cmpl" data-grp="${i}">似た意味と比べる：${esc(GR[i].l.replace("形が似ている：","形が似ている "))} →</button>`).join("")}${relHTML(v)}</div>`;
 function relHTML(v){
   let h="";
@@ -619,11 +694,11 @@ function drawG(){
   if(!idx.includes(gSel)&&idx.length) gSel=idx[0];
   $("#glist").innerHTML=idx.map(i=>`<button data-g="${i}" aria-pressed="${i===gSel}">${esc(GR[i].l.replace("形が似ている：","形が似ている "))}（${GR[i].w.length}）</button>`).join("")||`<span style="color:var(--mute)">見つかりません</span>`;
   const g=GR[gSel]; if(!g){$("#gview").innerHTML="";return;}
-  const rows=g.w.map(w=>{const v=VI[w],sk=senseOf(v);return `<tr><td lang="ru"><div class="tv">${compose(sk,v.gk,v.a)}<div>${rl(v)}${v.q?`<br><small>${esc(v.q)}</small>`:""}</div></div></td><td>${esc(v.rkg||v.rg||"—")}</td><td>${v.pf[0]==="0"?"なし":`<span lang="ru">${esc(v.pf[0])}-</span> ${esc(sLab(sk))}`}</td><td lang="ru">${esc((FRAME[sk]||FRAME[sk.split(".")[0]]||"—").replace("—","—"))}</td><td>${esc(v.gt||v.c||"")}</td></tr>`;}).join("");
+  const rows=g.w.map(w=>{const v=VI[w],sk=senseOf(v);return `<tr><td lang="ru"><div class="tv">${vimg(v,v.a)}<div>${rl(v)}${v.q?`<br><small>${esc(v.q)}</small>`:""}</div></div></td><td>${esc(v.rkg||v.rg||"—")}</td><td>${v.pf[0]==="0"?"なし":`<span lang="ru">${esc(v.pf[0])}-</span> ${esc(sLab(sk))}`}</td><td lang="ru">${esc((FRAME[sk]||FRAME[sk.split(".")[0]]||"—").replace("—","—"))}</td><td>${esc(v.gt||v.c||"")}</td></tr>`;}).join("");
   $("#gview").innerHTML=`<h2 style="margin:6px 0 0">${esc(g.l)}</h2>${g.x?`<div class="gx">${esc(g.x)}</div>`:""}<div class="scroll"><table class="ct stack"><thead><tr><th>動詞</th><th>動き方（語根）</th><th>道筋（接頭辞）</th><th>前置詞・格</th><th>決め手</th></tr></thead><tbody>${rows}</tbody></table></div><div class="cmpgrid">${g.w.map(w=>{const v=VI[w];
     let word=v.w,a=v.a;if(gA&&v.a!==gA&&v.qa===gA){word=v.q;a=v.qa;}
     const sk=senseOf(v),fr=FRAME[sk]||FRAME[sk.split(".")[0]]||"";
-    return `<div class="cv">${compose(sk,v.gk,a)}<div class="w" lang="ru">${rl(v,word)} <b class="ab ${a==="完"?"pf":"ipf"}">${esc(a||"?")}</b></div><div>${esc(v.j)}</div>${v.gt?`<div class="tag">${esc(v.gt)}</div>`:v.c?`<div class="tag">${esc(v.c)}</div>`:""}${decoHTML(v)}${fr&&fr!=="—"?`<div class="frame" lang="ru">${esc(fr)}</div>`:""}${v.er?`<div class="ex" style="font-size:14px"><span lang="ru">${esc(v.er)}</span><br><span style="color:var(--mute)">${esc(v.ej||"")}</span></div>`:""}</div>`;}).join("")}</div>`;
+    return `<div class="cv">${vimg(v,a)}<div class="w" lang="ru">${rl(v,word)} <b class="ab ${a==="完"?"pf":"ipf"}">${esc(a||"?")}</b></div><div>${esc(v.j)}</div>${v.gt?`<div class="tag">${esc(v.gt)}</div>`:v.c?`<div class="tag">${esc(v.c)}</div>`:""}${decoHTML(v)}${fr&&fr!=="—"?`<div class="frame" lang="ru">${esc(fr)}</div>`:""}${v.er?`<div class="ex" style="font-size:14px"><span lang="ru">${esc(v.er)}</span><br><span style="color:var(--mute)">${esc(v.ej||"")}</span></div>`:""}</div>`;}).join("")}</div>`;
 }
 $("#gq").addEventListener("input",drawG);
 $("#glist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gSel=+b.dataset.g;drawG();$("#gview").scrollIntoView({behavior:"smooth",block:"start"});});
