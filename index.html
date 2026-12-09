@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#ffffff">
 <title>動詞の空間イメージ</title>
-<meta name="claude:search" content="ロシア語の動詞を、接頭辞の道筋と語根の動き方を重ねた動く図で学ぶ日本語の学習ツール。約1,760語の動詞を接頭辞・語根・アスペクト（完了体と不完了体）で見られ、場面から動詞を組み立てる画面、似た意味の動詞の比較、派生名詞・分詞・例文、クイズ、検索がある。">
+<meta name="claude:search" content="ロシア語の動詞を、接頭辞の道筋と語根の核イメージを重ねた動く図で学ぶ日本語の学習ツール。約1,760語の動詞を接頭辞・語根・アスペクト（完了体と不完了体）で見られ、場面から動詞を組み立てる画面、似た意味の動詞の比較、派生名詞・分詞・例文、クイズ、検索がある。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,7 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 </style>
 <header>
   <h1>動詞の空間イメージ</h1>
-  <p>ロシア語の動詞は「接頭辞＝どこへ動くか」と「語根＝どう動くか」の組み合わせです。灰色の形が接頭辞の基準になる物と道筋、橙の姿が語根の動き方（歩く・運ぶ・置く・握る…）。よく使う動詞約1,760語を、派生した名詞、分詞・副動詞、例文、似た意味の動詞との違いと一緒に見られます。</p>
+  <p>ロシア語の動詞は「接頭辞＝どこへ動くか」と「語根＝どう動くか」の組み合わせです。灰色の形が接頭辞の基準になる物と道筋、橙の姿が語根の核イメージ（歩く・運ぶ・置く・握る…）。よく使う動詞約1,760語を、派生した名詞、分詞・副動詞、例文、似た意味の動詞との違いと一緒に見られます。</p>
   <p class="note-mini">※ 個人的な勉強用に作ったものなので、間違いがあるかもしれません。大目に見てください。</p>
   <details class="howto"><summary>使い方</summary>
     <ul>
@@ -189,7 +189,7 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 .cmpl{justify-self:start;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0;min-height:32px}
 </style>
 <section id="cmp" role="tabpanel" hidden>
-  <p style="color:var(--mute);margin:0 0 6px">日本語にすると同じ意味になる動詞を並べて、像の違いを見比べます。上の解説で違いの要点を、表で動き方・道筋・前置詞と格を、図で動きの違いを確かめられます。</p>
+  <p style="color:var(--mute);margin:0 0 6px">日本語にすると同じ意味になる動詞を並べて、像の違いを見比べます。上の解説で違いの要点を、表で核イメージ・道筋・前置詞と格を、図で動きの違いを確かめられます。</p>
   <div class="cmpbar"><input id="gq" type="search" placeholder="グループを絞り込む（例：置く、行く、取る）" aria-label="グループを絞り込む"><div class="seg" id="ga"><button data-a="" aria-pressed="true">そのまま</button><button data-a="不完" aria-pressed="false">不完で</button><button data-a="完" aria-pressed="false">完で</button></div></div>
   <div class="glist" id="glist"></div>
   <div id="gview"></div>
@@ -471,7 +471,7 @@ function compose(p,rk,asp){
 }
 // ── 動きの種類ごとの場面（移動以外は道筋に乗せない）
 const MOVE=new Set(["ход","бег","ех","вез","нес","вед","таск","гон","кат","лет","плы","лез","полз","кин","ли","пад","сыл","верг","влек","пуст","бр","да","став","лож","сад","вес","стиг","ступ","врат"]);
-const NOTX=new Map([["тосковать","feel"],["затянуться","state"],["звенеть","act"],["вонять","act"],["встретиться","move"],["звонить","speech"],["владеть","act"],["кататься","move"],["рискнуть","act"],["гордиться","feel"],["жалеть","feel"],["огрызаться","speech"],["пристроить","move"],["усесться","move"],["осесть","move"],["развести","move"],["лгать","speech"],["спровоцировать","act"],["пылать","state"],["включить","act"],["включать","act"],["выключить","act"],["отключить","act"],["подключить","act"],["переключить","act"],["исключить","act"],["заключить","act"],["заключаться","act"],["возобновить","act"],["кушать","act"],["грозить","speech"],["промолчать","static"],["сдержать","move"],["познакомить","act"],["сознаться","speech"]]);
+const NOTX=new Map([["тосковать","feel"],["затянуться","state"],["звенеть","act"],["вонять","act"],["встретиться","move"],["звонить","speech"],["владеть","act"],["кататься","move"],["рискнуть","act"],["гордиться","feel"],["жалеть","feel"],["огрызаться","speech"],["пристроить","move"],["усесться","move"],["осесть","move"],["развести","move"],["лгать","speech"],["спровоцировать","act"],["пылать","state"],["возобновить","act"],["кушать","act"],["грозить","speech"],["промолчать","static"],["сдержать","move"],["познакомить","act"],["сознаться","speech"]]);
 const STATIC_W=new Set(["стоять","лежать","сидеть","висеть","жить","быть","существовать","находиться","оставаться","торчать","валяться","бывать","пребывать","иметь","являться","принадлежать","значить","стоить","спать","молчать","ждать","обитать","числиться","равняться","подлежать","преобладать","доминировать","лидировать","состоять","зависеть","содержать","отсутствовать","присутствовать","длиться","продолжаться","покоиться","дремать","сохраняться","хранить","держать"]);
 function mtype(v){
   if(v._mt) return v._mt;
@@ -596,7 +596,7 @@ function drawR(){
   const rf=norm(($("#rq")||{}).value||"").trim();
   $("#rbtn").innerHTML=(RK.includes(selR)?RK:[selR,...RK]).filter(r=>!rf||r.includes(rf)||norm(byR[r][0].rkg||byR[r][0].rg||"").includes(rf)||r===selR).map(r=>`<button data-r="${esc(r)}" aria-pressed="${r===selR}" class="rchip"><svg viewBox="-16 -16 32 32" aria-hidden="true">${glyph(r)}</svg><span lang="ru">-${esc(r)}-</span> ${esc(byR[r][0].rkg||byR[r][0].rg||"")}</button>`).join("");
   const L=byR[selR].slice().sort((a,b)=>(PI[a.pf[0]]??99)-(PI[b.pf[0]]??99));
-  $("#rhead").innerHTML=`<div class="rhead">${portrait(selR)}<div><h2><span lang="ru">-${esc(selR)}-</span>＝${esc(L[0].rkg||L[0].rg||"")}</h2><p style="margin:6px 0 0;color:var(--mute)">これが語根の「動き方」です。下では、同じ動き方が接頭辞ごとに違う道筋をたどります（${L.length}語）。</p></div></div>`;
+  $("#rhead").innerHTML=`<div class="rhead">${portrait(selR)}<div><h2><span lang="ru">-${esc(selR)}-</span>＝${esc(L[0].rkg||L[0].rg||"")}</h2><p style="margin:6px 0 0;color:var(--mute)">これが語根の核イメージです。下では、同じ核イメージが接頭辞ごとに違う道筋をたどります（${L.length}語）。</p></div></div>`;
   $("#rlist").innerHTML=L.slice(0,60).map(vHTML).join("");
 }
 $("#rq").addEventListener("input",()=>drawR());
@@ -627,7 +627,7 @@ function drawQ(){
   const v=q.v;
   $("#qscore").textContent=`${score[0]} / ${score[1]} 問正解`;
   let head;
-  if(mode==="a") head=`<div class="qw" lang="ru">${esc(v.w)}</div><div style="margin-top:4px">${esc(v.j)}</div><p style="color:var(--mute);margin:10px 0 0">語根の動き（${esc(v.rkg||v.rg||"")}）がどの道筋をたどる？</p>`;
+  if(mode==="a") head=`<div class="qw" lang="ru">${esc(v.w)}</div><div style="margin-top:4px">${esc(v.j)}</div><p style="color:var(--mute);margin:10px 0 0">語根の核イメージ（${esc(v.rkg||v.rg||"")}）がどの道筋をたどる？</p>`;
   else if(mode==="b") head=`<div style="display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:16px;align-items:center">${compose(senseOf(v),v.gk,v.a)}<div><div>語根 <b lang="ru">-${esc(v.rk)}-</b>（${esc(v.rkg||v.rg||"")}）がこの向きに動くと…</div><div style="margin-top:6px;font-size:20px">${esc(v.j)}</div></div></div>`;
   else if(mode==="d") head=`<div class="qw" lang="ru">${esc(q.n.w)}</div><div style="margin-top:4px">${esc(q.n.j||"")}</div><p style="color:var(--mute);margin:10px 0 0">この名詞はどの動詞から来ている？</p>`;
   else head=`<div class="qw" lang="ru">${esc(q.word)}</div><div style="margin-top:4px">${esc(v.j)}</div><p style="color:var(--mute);margin:10px 0 0">完了体（1回の完結）？ 不完了体（過程・くり返し）？</p>`;
@@ -701,7 +701,7 @@ function drawG(){
   $("#glist").innerHTML=idx.map(i=>`<button data-g="${i}" aria-pressed="${i===gSel}">${esc(GR[i].l.replace("形が似ている：","形が似ている "))}（${GR[i].w.length}）</button>`).join("")||`<span style="color:var(--mute)">見つかりません</span>`;
   const g=GR[gSel]; if(!g){$("#gview").innerHTML="";return;}
   const rows=g.w.map(w=>{const v=VI[w],sk=senseOf(v);return `<tr><td lang="ru"><div class="tv">${vimg(v,v.a)}<div>${rl(v)}${v.q?`<br><small>${esc(v.q)}</small>`:""}</div></div></td><td>${esc(v.rkg||v.rg||"—")}</td><td>${v.pf[0]==="0"?"なし":`<span lang="ru">${esc(v.pf[0])}-</span> ${esc(sLab(sk))}`}</td><td lang="ru">${esc((FRAME[sk]||FRAME[sk.split(".")[0]]||"—").replace("—","—"))}</td><td>${esc(v.gt||v.c||"")}</td></tr>`;}).join("");
-  $("#gview").innerHTML=`<h2 style="margin:6px 0 0">${esc(g.l)}</h2>${g.x?`<div class="gx">${esc(g.x)}</div>`:""}<div class="scroll"><table class="ct stack"><thead><tr><th>動詞</th><th>動き方（語根）</th><th>道筋（接頭辞）</th><th>前置詞・格</th><th>決め手</th></tr></thead><tbody>${rows}</tbody></table></div><div class="cmpgrid">${g.w.map(w=>{const v=VI[w];
+  $("#gview").innerHTML=`<h2 style="margin:6px 0 0">${esc(g.l)}</h2>${g.x?`<div class="gx">${esc(g.x)}</div>`:""}<div class="scroll"><table class="ct stack"><thead><tr><th>動詞</th><th>核イメージ（語根）</th><th>道筋（接頭辞）</th><th>前置詞・格</th><th>決め手</th></tr></thead><tbody>${rows}</tbody></table></div><div class="cmpgrid">${g.w.map(w=>{const v=VI[w];
     let word=v.w,a=v.a;if(gA&&v.a!==gA&&v.qa===gA){word=v.q;a=v.qa;}
     const sk=senseOf(v),fr=FRAME[sk]||FRAME[sk.split(".")[0]]||"";
     return `<div class="cv">${vimg(v,a)}<div class="w" lang="ru">${rl(v,word)} <b class="ab ${a==="完"?"pf":"ipf"}">${esc(a||"?")}</b></div><div>${esc(v.j)}</div>${v.gt?`<div class="tag">${esc(v.gt)}</div>`:v.c?`<div class="tag">${esc(v.c)}</div>`:""}${decoHTML(v)}${fr&&fr!=="—"?`<div class="frame" lang="ru">${esc(fr)}</div>`:""}${v.er?`<div class="ex" style="font-size:14px"><span lang="ru">${esc(v.er)}</span><br><span style="color:var(--mute)">${esc(v.ej||"")}</span></div>`:""}</div>`;}).join("")}</div>`;
