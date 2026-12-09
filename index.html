@@ -754,7 +754,7 @@ let mode="a",score=[0,0],q=null;
 const pick=(arr,n)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);};
 function newQ(){
   if(mode==="a"){
-    const v=pick(V.filter(v=>v.pf[0]!=="0"&&PX[v.pf[0]]),1)[0], ps=pick(P.map(p=>p[0]).filter(p=>p!=="0"&&p!==v.pf[0]&&PX[p]),3).concat(v.pf[0]);
+    const QA=V.filter(v=>v.pf[0]!=="0"&&PX[v.pf[0]]&&!vxKey(v)&&mtype(v)==="move"&&senseOf(v).split(".")[0]===v.pf[0]), v=pick(QA,1)[0], ps=pick(P.map(p=>p[0]).filter(p=>p!=="0"&&p!==v.pf[0]&&PX[p]),3).concat(v.pf[0]);
     q={v,opts:pick(ps,4),ans:v.pf[0],done:false};
   }else if(mode==="b"){
     const r=pick(RK,1)[0], L=byR[r].filter((v,i,a)=>a.findIndex(x=>x.pf[0]===v.pf[0])===i);
@@ -776,7 +776,7 @@ function drawQ(){
   $("#qscore").textContent=`${score[0]} / ${score[1]} 問正解`;
   let head;
   if(mode==="a") head=`<div class="qw" lang="ru">${esc(v.w)}</div><div style="margin-top:4px">${esc(v.j)}</div><p style="color:var(--mute);margin:10px 0 0">語根の核イメージ（${esc(v.rkg||v.rg||"")}）がどの道筋をたどる？</p>`;
-  else if(mode==="b") head=`<div style="display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:16px;align-items:center">${compose(senseOf(v),v.gk,v.a)}<div><div>語根 <b lang="ru">-${esc(v.rk)}-</b>（${esc(v.rkg||v.rg||"")}）がこの向きに動くと…</div><div style="margin-top:6px;font-size:20px">${esc(v.j)}</div></div></div>`;
+  else if(mode==="b") head=`<div style="display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:16px;align-items:center">${vimg(v,v.a)}<div><div>語根 <b lang="ru">-${esc(v.rk)}-</b>（${esc(v.rkg||v.rg||"")}）${!vxKey(v)&&mtype(v)==="move"?"がこの向きに動くと…":"を使って、この図の場面を表すと…"}</div><div style="margin-top:6px;font-size:20px">${esc(v.j)}</div></div></div>`;
   else if(mode==="d") head=`<div class="qw" lang="ru">${esc(q.n.w)}</div><div style="margin-top:4px">${esc(q.n.j||"")}</div><p style="color:var(--mute);margin:10px 0 0">この名詞はどの動詞から来ている？</p>`;
   else head=`<div class="qw" lang="ru">${esc(q.word)}</div><div style="margin-top:4px">${esc(v.j)}</div><p style="color:var(--mute);margin:10px 0 0">完了体（1回の完結）？ 不完了体（過程・くり返し）？</p>`;
   const opts=q.opts.map(o=>{let cl="";if(q.done){if(o===q.ans)cl="ok";else if(o===q.pick)cl="ng";}
