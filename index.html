@@ -777,9 +777,12 @@ const gramHTML=v=>{const E=Object.entries(v.cj||{});if(!E.length)return "";
 const vHTML=v=>`<div class="v">${aspHTML(v)}<div class="w" lang="ru">${rl(v)} ${v.p&&v.p!==v.w?`<small>${esc(v.p)}</small>`:""}</div><div>${esc(v.j)}</div>${decoHTML(v)}${v.c?`<div class="core">＝${esc(v.c)}</div>`:""}${v.er?`<div class="ex"><span lang="ru">${esc(v.er)}</span><br>${esc(v.ej||"")}</div>`:v.x?`<div class="ex" lang="ru">${esc(v.x)}</div>`:""}${(GOF[v.w]||[]).map(i=>`<button class="cmpl" data-grp="${i}">似た意味と比べる：${esc(GR[i].l.replace("形が似ている：","形が似ている "))} →</button>`).join("")}${gramHTML(v)}${relHTML(v)}</div>`;
 function relHTML(v){
   let h="";
-  const N=(v.d||[]).filter(d=>d.pos==="名詞"), O=(v.d||[]).filter(d=>d.pos!=="名詞");
-  if(N.length) h+=`<details class="rel" open><summary>派生した名詞（${N.length}）</summary><ul>${N.map(d=>`<li><span lang="ru">${esc(d.w)}</span> ${esc(d.j)}</li>`).join("")}</ul></details>`;
-  if(O.length) h+=`<details class="rel"><summary>仲間の形容詞・副詞（${O.length}）</summary><ul>${O.map(d=>`<li><span lang="ru">${esc(d.w)}</span> <small>${esc(d.pos)}</small> ${esc(d.j)}</li>`).join("")}</ul></details>`;
+  // 同じ接頭辞＋語根の動詞（体のペアなど）の派生語もまとめて出す
+  const key=v.pf&&v.pf[0]!=="0"&&v.rk?v.pf.join("|")+"#"+v.rk:null, seen=new Set(), D=[];
+  [v,...(key?V.filter(x=>x!==v&&x.rk===v.rk&&x.pf.join("|")+"#"+x.rk===key):[])].forEach(x=>(x.d||[]).forEach(d=>{if(!seen.has(d.w)){seen.add(d.w);D.push(d);}}));
+  const N=D.filter(d=>d.pos==="名詞"), O=D.filter(d=>d.pos!=="名詞");
+  if(N.length) h+=`<details class="rel" open><summary>同じ形の名詞（${N.length}）</summary><ul>${N.map(d=>`<li><span lang="ru">${esc(d.w)}</span> ${esc(d.j)}</li>`).join("")}</ul></details>`;
+  if(O.length) h+=`<details class="rel" open><summary>同じ形の形容詞・副詞（${O.length}）</summary><ul>${O.map(d=>`<li><span lang="ru">${esc(d.w)}</span> <small>${esc(d.pos)}</small> ${esc(d.j)}</li>`).join("")}</ul></details>`;
   if(v.f&&v.f.length) h+=`<details class="rel"><summary>分詞・副動詞（${v.f.length}）</summary><ul>${v.f.map(d=>`<li><span lang="ru">${esc(d.w)}</span> <small>${esc(d.pos)}</small></li>`).join("")}</ul></details>`;
   return h;
 }
