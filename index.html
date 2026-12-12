@@ -265,7 +265,7 @@ main{max-width:1240px;margin:auto;padding:12px max(5vw,16px) 48px}
 .next{margin-top:14px;border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 22px;min-height:44px;cursor:pointer}
 </style>
 <section id="gram" role="tabpanel" hidden>
-  <div class="gnav" id="gnav"><button data-g="conj">活用の種類</button><button data-g="alt">子音の交替</button><button data-g="sya">-ся動詞の種類</button><button data-g="asp">体のペアの作り方</button><button data-g="new">新語・外来語と接頭辞</button></div>
+  <div class="gnav" id="gnav"><button data-g="conj">活用の種類</button><button data-g="alt">子音の交替</button><button data-g="sya">-ся動詞の種類</button><button data-g="asp">体のペアの作り方</button><button data-g="new">新語・外来語と接頭辞</button><button data-g="prep">接頭辞と前置詞</button><button data-g="trans">自動詞・他動詞</button></div>
   <div id="gbody"></div>
 </section>
 <section id="quiz" role="tabpanel" hidden>
@@ -1030,6 +1030,51 @@ ${Object.keys(byA).sort((a,b)=>byA[b].length-byA[a].length).map(k=>`<p style="ma
 <tr><td>語幹ごと違う（補充法）</td><td lang="ru">брать ／ взять、говорить ／ сказать、класть ／ положить、ловить ／ поймать</td></tr>
 <tr><td>両体動詞（同じ形で両方）</td><td lang="ru">использовать、организовать、жениться、казнить（外来語の -ировать/-овать に多い）</td></tr></table>
 <p><b>ポイント：</b>意味を足す接頭辞（пере-、вы-、за- など）が付くと完了体の新しい動詞になり、その不完了体は -ыва-／-ива- などで作り直します（<span lang="ru">писать → переписать → переписывать</span>）。このサイトの接頭辞の図は、この「意味を足す接頭辞」の空間イメージです。</p></div>`;
+  }else if(g==="prep"){
+    h+=`<div class="gsec"><h3>接頭辞と前置詞の呼応</h3><p>接頭辞の多くはもともと前置詞と同じ語なので、接頭辞つきの動詞は<b>同じ形の前置詞</b>と組むことが多い。新しい動詞に出会ったら、まず接頭辞と同じ前置詞を予想する。</p>
+<table class="gtab"><tr><th>接頭辞</th><th>前置詞＋格</th><th>例</th></tr>
+<tr><td lang="ru">в-</td><td lang="ru">в＋対格</td><td lang="ru">войти в комнату、влюбиться в неё、вмешаться в спор</td></tr>
+<tr><td lang="ru">с-（下へ・離れて）</td><td lang="ru">с＋生格</td><td lang="ru">сойти с поезда、снять с полки、сойти с ума</td></tr>
+<tr><td lang="ru">с-（寄り集まる）</td><td lang="ru">с＋造格</td><td lang="ru">согласиться с ним、справиться с задачей</td></tr>
+<tr><td lang="ru">от-</td><td lang="ru">от＋生格</td><td lang="ru">отойти от окна、отказаться от помощи、отличаться от брата</td></tr>
+<tr><td lang="ru">до-</td><td lang="ru">до＋生格／生格だけ</td><td lang="ru">дойти до дома、добиться успеха、достичь цели</td></tr>
+<tr><td lang="ru">на-</td><td lang="ru">на＋対格</td><td lang="ru">наступить на ногу、напасть на врага、надеяться на друга</td></tr>
+<tr><td lang="ru">за-</td><td lang="ru">за＋対格／造格</td><td lang="ru">зайти за угол、заглянуть за занавеску</td></tr>
+<tr><td lang="ru">под-（下へ）</td><td lang="ru">под＋対格</td><td lang="ru">подлезть под стол、подложить под голову</td></tr>
+<tr><td lang="ru">из-</td><td lang="ru">из＋生格</td><td lang="ru">исходить из опыта、извлечь из текста</td></tr></table>
+<h3>形がずれる組み合わせ</h3><p>前置詞の方が別の意味に変わったため、接頭辞と前置詞の形が一致しない。</p>
+<table class="gtab"><tr><th>接頭辞</th><th>呼応する前置詞</th><th>理由</th><th>例</th></tr>
+<tr><td lang="ru">вы-</td><td lang="ru">из</td><td>вы- は前置詞として存在しない</td><td lang="ru">выйти из дома</td></tr>
+<tr><td lang="ru">при-</td><td lang="ru">в／на／к</td><td>前置詞 при は「〜の面前で」</td><td lang="ru">прийти в школу／на работу／к врачу</td></tr>
+<tr><td lang="ru">под-（近づく）</td><td lang="ru">к</td><td>前置詞 под は「下」だけ</td><td lang="ru">подойти к двери</td></tr>
+<tr><td lang="ru">у-（離れ去る）</td><td lang="ru">из／от</td><td>前置詞 у は「〜のそば」</td><td lang="ru">уйти из дома／от мужа</td></tr>
+<tr><td lang="ru">про-（通り過ぎる）</td><td lang="ru">мимо／через／сквозь</td><td>前置詞 про は「〜について」</td><td lang="ru">пройти мимо театра</td></tr>
+<tr><td lang="ru">пере-</td><td lang="ru">через／対格だけ</td><td>前置詞 пере は消えた</td><td lang="ru">перейти через улицу ／ перейти улицу</td></tr>
+<tr><td lang="ru">раз-…-ся</td><td lang="ru">по＋与格</td><td>散らばる先を по で示す</td><td lang="ru">разойтись по домам</td></tr>
+<tr><td lang="ru">об-（回る）</td><td lang="ru">вокруг／対格だけ</td><td>前置詞 о／об は「〜について」</td><td lang="ru">обойти вокруг дома ／ обойти дом</td></tr></table>
+<h3>前置詞が消えて他動詞になる型</h3><p>接頭辞が「越える・回る・通る」道筋を受け持つと、場所が対格の直接目的語になる（場所が丸ごと横切られる・巡られる）。</p>
+<table class="gtab"><tr><th>接頭辞なし（自動詞＋前置詞）</th><th>接頭辞つき（他動詞＋対格）</th></tr>
+<tr><td lang="ru">идти через улицу</td><td lang="ru">перейти улицу</td></tr>
+<tr><td lang="ru">ходить вокруг дома</td><td lang="ru">обойти дом</td></tr>
+<tr><td lang="ru">прыгать через лужу</td><td lang="ru">перепрыгнуть лужу</td></tr>
+<tr><td lang="ru">плыть через реку</td><td lang="ru">переплыть реку</td></tr></table>
+<p><b>比喩でも呼応は残る：</b><span lang="ru">вникнуть в суть、отказаться от、согласиться с、наткнуться на</span>。例外は <span lang="ru">зависеть от</span>（за- なのに от）、<span lang="ru">обратиться к</span>（об- なのに к）など。</p></div>`;
+  }else if(g==="trans"){
+    h+=`<div class="gsec"><h3>自動詞と他動詞</h3><p>他動詞は<b>前置詞なしの対格</b>を直接目的語に取れる動詞。目的語を省いても他動詞のまま（<span lang="ru">Он читает.</span>）。否定の生格・部分の生格を取るときも他動詞。</p>
+<p><b>-ся が付いたら対格の目的語は取れない。</b>日本語で「〜が…する」なら -ся、「〜を…する」なら -ся なし、とまず疑う（トルコ語の <i>açmak → açılmak</i> に近い）。</p>
+<table class="gtab"><tr><th>他動詞（〜を）</th><th>自動詞（〜が）</th></tr>
+<tr><td lang="ru">открыть дверь</td><td lang="ru">дверь открылась</td></tr>
+<tr><td lang="ru">начать урок</td><td lang="ru">урок начался</td></tr>
+<tr><td lang="ru">вернуть книгу</td><td lang="ru">вернуться домой</td></tr>
+<tr><td lang="ru">остановить машину</td><td lang="ru">машина остановилась</td></tr>
+<tr><td lang="ru">сушить（乾かす）</td><td lang="ru">сохнуть（乾く）</td></tr>
+<tr><td lang="ru">топить（沈める）</td><td lang="ru">тонуть（沈む）</td></tr>
+<tr><td lang="ru">ставить／класть／сажать／вешать</td><td lang="ru">стоять／лежать／сидеть／висеть</td></tr></table>
+<h3>対格以外の格を取る自動詞</h3><p>格は補語の役割で決まることが多い。</p>
+<table class="gtab"><tr><th>格</th><th>補語の役割</th><th>例</th></tr>
+<tr><td>与格</td><td>行為を向ける相手（相手は変わらない）</td><td lang="ru">помогать маме、звонить другу、мешать брату、верить, завидовать</td></tr>
+<tr><td>造格</td><td>道具・操るもの・心の中身</td><td lang="ru">пользоваться телефоном、руководить компанией、гордиться сыном、интересоваться музыкой</td></tr>
+<tr><td>生格</td><td>身を引く元／まだ届かない目標</td><td lang="ru">бояться собаки、избегать встреч ／ желать успеха、достичь цели</td></tr></table></div>`;
   }else if(g==="new"){
     h+=`<div class="gsec"><h3>新語・外来語の動詞と接頭辞</h3><p>英語などから入った動詞は、まず <span lang="ru">-ить, -ать, -ировать</span> を付けて不完了体として取り込まれ、そこにロシア語の接頭辞を付けて完了体や意味の違う動詞を作ります。空間イメージは在来の動詞と同じです。</p>
 <table class="gtab"><tr><th>接頭辞</th><th>新語の例</th><th>働き</th></tr>
