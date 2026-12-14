@@ -623,8 +623,16 @@ const rcol=rk=>{if(!rk)return null;let k=RCK[rk]||RCK[ALIAS[rk]];if(!k){let v;tr
 const tint=(rk,s)=>{const c=rcol(rk);return c?`<g style="--tr:${c[0]};--trd:${c[1]}">${s}</g>`:s;};
 const glyph=rk=>tint(rk,rg(rk)||`<circle r="7" ${T}/>`);
 function endOf(path){const n=path.match(/-?[\d.]+/g).map(Number);return [n[n.length-2],n[n.length-1]];}
+const WATERK=new Set(["тек","ли","лив","мок","плы","плав","тон"]);
+const SEA=(x0,x1)=>`<path d="M${x0} 104 V84 Q${x0+10} 78 ${x0+20} 84 T${x0+40} 84 T${x0+60} 84 T${x0+80} 84 V104Z" fill="var(--lmf)" stroke="var(--lm)" stroke-width="2.5"/><path d="M${x0+8} 94 q6 -4 12 0 t12 0 M${x0+34} 98 q6 -4 12 0 t12 0" stroke="var(--lm)" stroke-width="1.5" fill="none" opacity=".6"/>`;
+const WLM={"в":{lm:`<path d="M0 104 H112" stroke="var(--line)" stroke-width="2"/>`+SEA(112),path:"M14,90 L150,90"},
+ "при":{lm:`<path d="M0 104 H120" stroke="var(--line)" stroke-width="2"/>`+SEA(120),path:"M14,90 L124,90"},
+ "вы":{lm:SEA(4)+`<path d="M84 104 H200" stroke="var(--line)" stroke-width="2"/>`,path:"M50,90 L186,90"},
+ "у":{lm:SEA(4)+`<path d="M84 104 H200" stroke="var(--line)" stroke-width="2"/>`,path:"M50,90 L190,90"}};
 function compose(p,rk,asp){
-  const x=PX[p]; if(!x) return `<svg viewBox="0 0 200 120"></svg>`;
+  let x=PX[p]; if(!x) return `<svg viewBox="0 0 200 120"></svg>`;
+  // 液体の語根では、家の代わりに水たまり・海を目印にする
+  if(WATERK.has(rk)&&WLM[p]) x={...x,...WLM[p]};
   const g=x.g?tint(rk,x.g):glyph(rk), ipf=asp==="不完", pf=asp==="完", dur=x.dur||(ipf?"3.4s":D);
   const kt=d=>(x.loop||x.trip||ipf)?"":`keyPoints="0;0;1;1" keyTimes="0;${d||0};.65;1" calcMode="linear"`;
   const fdx=x.fade?`<animate attributeName="opacity" dur="${dur}" repeatCount="indefinite" values="${x.fade[0]}" keyTimes="${x.fade[1]}"/>`:"";
@@ -797,6 +805,9 @@ Object.assign(VX,{
  const L1="M24 70 H84 C106 34 130 50 110 76",L2="M12 76 H70 C82 76 90 74 96 72",R1="M110 76 C94 96 74 82 88 58 C98 42 126 70 176 70",R2="M106 72 C112 72 116 72 122 72 C130 72 160 76 190 76";
  return `<path d="${L2}" stroke="var(--tr)" stroke-width="4" fill="none" stroke-linecap="round">${A(L2,L1)}</path><path d="${R2}" stroke="var(--tr)" stroke-width="4" fill="none" stroke-linecap="round">${A(R2,R1)}</path><path d="M20 92 L40 92 M32 86 L40 92 L32 98 M180 92 L160 92 M168 86 L160 92 L168 98" stroke="var(--lm)" stroke-width="2" fill="none" opacity="0"><animate attributeName="opacity" values="0;0;.8;.8;0" keyTimes="0;.2;.4;.95;1" dur="3s" repeatCount="indefinite"/></path>`;})(),path:"M-60,-60 L-60,-60"},
 "повязать":"завязать",
+"вскочить":{lab:"跳ね起きる",sp:"寝ていた所から、勢いよく跳ねるように起き上がる",ab:"跳び起きる、飛び乗る",g:WALK,lm:ground+`<rect x="30" y="80" width="90" height="12" rx="3" fill="var(--lmf)" stroke="var(--lm)" stroke-width="2.5"/><path d="M30 92 V104 M120 92 V104" stroke="var(--lm)" stroke-width="3"/><rect x="34" y="72" width="22" height="9" rx="3" fill="var(--lmf)" stroke="var(--lm)" stroke-width="2"/>`,path:"M60,62 Q100,10 150,84"},
+"вылезти":{lab:"這い出す、降りる",sp:"狭い所（車の中など）から、体をかがめて外へ出てくる",ab:"這い出る、（車から）降りる",g:CL,lm:ground+`<path d="M20 98 V76 Q24 66 40 64 L56 48 H98 L114 64 Q126 66 128 76 V98Z" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3" stroke-linejoin="round"/><circle cx="44" cy="100" r="8" fill="var(--lm)"/><circle cx="106" cy="100" r="8" fill="var(--lm)"/><path d="M62 52 H92 L102 64 H58Z" fill="var(--bg)" stroke="var(--lm)" stroke-width="2"/>`,path:"M80,66 Q120,40 166,86"},
+"выполнить":{lab:"最後まで満たしてやり遂げる",sp:"やるべきことの目盛りが、最後のマスまでいっぱいに満ちる",ab:"実行する、果たす",g:`<g/>`,dur:"3s",trip:1,lm:`<rect x="24" y="48" width="152" height="24" rx="6" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"/><rect x="28" y="52" width="0" height="16" rx="3" fill="var(--tr)"><animate attributeName="width" values="0;144;144;0" keyTimes="0;.6;.95;1" dur="3s" repeatCount="indefinite"/></rect>${[62,100,138].map(x=>`<path d="M${x} 48 V72" stroke="var(--lm)" stroke-width="1.5" opacity=".5"/>`).join("")}<path d="M88 92 L98 102 L116 82" stroke="var(--tr)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.66;.95;1" dur="3s" repeatCount="indefinite"/></path>`,path:"M-60,-60 L-60,-60"},
 "разобрать":{lab:"ばらばらに分ける",sp:"組み上がった物を、手で部品ごとに分ける",ab:"分解する・整理する・読み解く",g:HAND,lm:ground+[[-26,0],[0,-10],[26,0]].map(([dx,dy],i)=>`<rect x="${72+i*28}" y="70" width="27" height="34" fill="var(--lmf)" stroke="var(--lm)" stroke-width="3"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;${dx} ${dy};${dx} ${dy};0 0" keyTimes="0;.3;.6;.95;1" dur="3s" repeatCount="indefinite"/></rect>`).join(""),trip:1,dur:"3s",path:"M100,20 L100,46 L100,20"}
 });}
 Object.entries(VX).forEach(([w,x])=>{PX["@"+w]=typeof x==="string"?VX[x]:x;});
